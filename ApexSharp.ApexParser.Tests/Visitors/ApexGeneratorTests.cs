@@ -94,10 +94,10 @@ namespace ApexSharp.ApexParser.Tests.Visitors
         public void ApexTypesAreSupported()
         {
             var apexVoid = new TypeSyntax(ApexKeywords.Void);
-            Assert.AreEqual("void", apexVoid.ToApex());
+            Assert.That(apexVoid.ToApex(), Is.EqualTo("void"));
 
             var apexContact = new TypeSyntax("MyApp", "Dto", "Contact");
-            Assert.AreEqual("MyApp.Dto.Contact", apexContact.ToApex());
+            Assert.That(apexContact.ToApex(), Is.EqualTo("MyApp.Dto.Contact"));
 
             var apexList = new TypeSyntax("List")
             {
@@ -107,10 +107,10 @@ namespace ApexSharp.ApexParser.Tests.Visitors
                 },
             };
 
-            Assert.AreEqual("List<Custom.Class>", apexList.ToApex());
+            Assert.That(apexList.ToApex(), Is.EqualTo("List<Custom.Class>"));
 
             var apexArray = new TypeSyntax("String") { IsArray = true };
-            Assert.AreEqual("String[]", apexArray.ToApex());
+            Assert.That(apexArray.ToApex(), Is.EqualTo("String[]"));
         }
 
         [Test]
@@ -177,7 +177,7 @@ namespace ApexSharp.ApexParser.Tests.Visitors
         public void UnknownGenericStatementIsEmittedAsIs()
         {
             var st = new StatementSyntax("UnknownGenericStatement()");
-            Assert.AreEqual("UnknownGenericStatement();", st.ToApex().Trim());
+            Assert.That(st.ToApex().Trim(), Is.EqualTo("UnknownGenericStatement();"));
         }
 
         [Test]
@@ -1280,8 +1280,8 @@ namespace ApexSharp.ApexParser.Tests.Visitors
             }";
 
             var formatted = ApexSharpParser.IndentApex(apex);
-            Assert.IsFalse(formatted.Contains("trigger new"));
-            Assert.IsFalse(formatted.Contains("GROUPBY"));
+            Assert.That(formatted.Contains("trigger new"), Is.False);
+            Assert.That(formatted.Contains("GROUPBY"), Is.False);
         }
     }
 }

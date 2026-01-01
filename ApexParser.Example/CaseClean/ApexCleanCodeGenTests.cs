@@ -14,12 +14,12 @@ namespace ApexSharpDemo.CaseClean
         [Test]
         public void NormalizeWorksAsExpected()
         {
-            Assert.AreEqual(null, Normalize(null));
-            Assert.AreEqual(string.Empty, Normalize(string.Empty));
-            Assert.AreEqual("  ", Normalize("  "));
-            Assert.AreEqual("FooBar+123", Normalize("FooBar+123"));
-            Assert.AreEqual("AbstractRecordField", Normalize("abstractrecordfield"));
-            Assert.AreEqual("getContext or fooBar + setRecord", Normalize("GetContext or fooBar + setrecord"));
+            Assert.That(Normalize(null), Is.EqualTo(null));
+            Assert.That(Normalize(string.Empty), Is.EqualTo(string.Empty));
+            Assert.That(Normalize("  "), Is.EqualTo("  "));
+            Assert.That(Normalize("FooBar+123"), Is.EqualTo("FooBar+123"));
+            Assert.That(Normalize("abstractrecordfield"), Is.EqualTo("AbstractRecordField"));
+            Assert.That(Normalize("GetContext or fooBar + setrecord"), Is.EqualTo("getContext or fooBar + setRecord"));
         }
 
         [Test]
@@ -43,8 +43,8 @@ namespace ApexSharpDemo.CaseClean
 
             var parsed = ApexSharpParser.GetApexAst(apex);
             var generated = ApexCleanCodeGen.GenerateApex(parsed);
-            Assert.NotNull(generated);
-            Assert.AreEqual(@"class Something
+            Assert.That(generated, Is.Not.Null);
+            Assert.That(generated, Is.EqualTo(@"class Something
 {
     @IsTest
     public static void testPluckDecimals()
@@ -58,7 +58,7 @@ namespace ApexSharpDemo.CaseClean
         System.debug(150.0, revenues[3]);
     }
 }
-", generated);
+"));
         }
     }
 }

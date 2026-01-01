@@ -19,12 +19,12 @@ namespace ApexSharp.ApexParser.Tests
 
             for (int i = 0; i < Min(expectedList.Length, actualList.Length); i++)
             {
-                Assert.AreEqual(expectedList[i].Trim(), actualList[i].Trim());
+                Assert.That(actualList[i].Trim(), Is.EqualTo(expectedList[i].Trim()));
             }
 
             if (Abs(expectedList.Length - actualList.Length) > 1)
             {
-                Assert.Fail("Too many difference in lines: expected {0}, actual {1}", expectedList.Length, actualList.Length);
+                Assert.Fail($"Too many difference in lines: expected {expectedList.Length}, actual {actualList.Length}");
             }
         }
     }

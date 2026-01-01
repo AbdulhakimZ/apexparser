@@ -17,11 +17,11 @@ namespace ApexSharp.ApexParser.Tests.Parser
         {
             var syntax = ApexParser.ApexSharpParser.GetApexAst(ClassEnum);
             var nodes = syntax.DescendantNodesAndSelf().ToArray();
-            Assert.AreEqual(4, nodes.Length);
-            Assert.IsInstanceOf<EnumDeclarationSyntax>(nodes[0]);
-            Assert.IsInstanceOf<EnumMemberDeclarationSyntax>(nodes[1]);
-            Assert.IsInstanceOf<EnumMemberDeclarationSyntax>(nodes[2]);
-            Assert.IsInstanceOf<EnumMemberDeclarationSyntax>(nodes[3]);
+            Assert.That(nodes.Length, Is.EqualTo(4));
+            Assert.That(nodes[0], Is.InstanceOf<EnumDeclarationSyntax>());
+            Assert.That(nodes[1], Is.InstanceOf<EnumMemberDeclarationSyntax>());
+            Assert.That(nodes[2], Is.InstanceOf<EnumMemberDeclarationSyntax>());
+            Assert.That(nodes[3], Is.InstanceOf<EnumMemberDeclarationSyntax>());
         }
 
         [Test]
@@ -29,10 +29,10 @@ namespace ApexSharp.ApexParser.Tests.Parser
         {
             var syntax = ApexParser.ApexSharpParser.GetApexAst(ClassEnum);
             var nodes = syntax.DescendantNodes().ToArray();
-            Assert.AreEqual(3, nodes.Length);
-            Assert.IsInstanceOf<EnumMemberDeclarationSyntax>(nodes[0]);
-            Assert.IsInstanceOf<EnumMemberDeclarationSyntax>(nodes[1]);
-            Assert.IsInstanceOf<EnumMemberDeclarationSyntax>(nodes[2]);
+            Assert.That(nodes.Length, Is.EqualTo(3));
+            Assert.That(nodes[0], Is.InstanceOf<EnumMemberDeclarationSyntax>());
+            Assert.That(nodes[1], Is.InstanceOf<EnumMemberDeclarationSyntax>());
+            Assert.That(nodes[2], Is.InstanceOf<EnumMemberDeclarationSyntax>());
         }
 
         [Test]
@@ -40,19 +40,19 @@ namespace ApexSharp.ApexParser.Tests.Parser
         {
             var syntax = ApexParser.ApexSharpParser.GetApexAst(ClassInterface);
             var nodes = syntax.DescendantNodesAndSelf().ToArray();
-            Assert.AreEqual(12, nodes.Length);
-            Assert.IsInstanceOf<ClassDeclarationSyntax>(nodes[0]);
-            Assert.IsInstanceOf<TypeSyntax>(nodes[1]);
-            Assert.IsInstanceOf<MethodDeclarationSyntax>(nodes[2]);
-            Assert.IsInstanceOf<TypeSyntax>(nodes[3]);
-            Assert.IsInstanceOf<BlockSyntax>(nodes[4]);
-            Assert.IsInstanceOf<ReturnStatementSyntax>(nodes[5]);
-            Assert.IsInstanceOf<ExpressionSyntax>(nodes[6]);
-            Assert.IsInstanceOf<MethodDeclarationSyntax>(nodes[7]);
-            Assert.IsInstanceOf<TypeSyntax>(nodes[8]);
-            Assert.IsInstanceOf<BlockSyntax>(nodes[9]);
-            Assert.IsInstanceOf<ReturnStatementSyntax>(nodes[10]);
-            Assert.IsInstanceOf<ExpressionSyntax>(nodes[11]);
+            Assert.That(nodes.Length, Is.EqualTo(12));
+            Assert.That(nodes[0], Is.InstanceOf<ClassDeclarationSyntax>());
+            Assert.That(nodes[1], Is.InstanceOf<TypeSyntax>());
+            Assert.That(nodes[2], Is.InstanceOf<MethodDeclarationSyntax>());
+            Assert.That(nodes[3], Is.InstanceOf<TypeSyntax>());
+            Assert.That(nodes[4], Is.InstanceOf<BlockSyntax>());
+            Assert.That(nodes[5], Is.InstanceOf<ReturnStatementSyntax>());
+            Assert.That(nodes[6], Is.InstanceOf<ExpressionSyntax>());
+            Assert.That(nodes[7], Is.InstanceOf<MethodDeclarationSyntax>());
+            Assert.That(nodes[8], Is.InstanceOf<TypeSyntax>());
+            Assert.That(nodes[9], Is.InstanceOf<BlockSyntax>());
+            Assert.That(nodes[10], Is.InstanceOf<ReturnStatementSyntax>());
+            Assert.That(nodes[11], Is.InstanceOf<ExpressionSyntax>());
         }
 
         [Test]
@@ -60,18 +60,18 @@ namespace ApexSharp.ApexParser.Tests.Parser
         {
             var syntax = ApexParser.ApexSharpParser.GetApexAst(ClassInterface);
             var nodes = syntax.DescendantNodes().ToArray();
-            Assert.AreEqual(11, nodes.Length);
-            Assert.IsInstanceOf<TypeSyntax>(nodes[0]);
-            Assert.IsInstanceOf<MethodDeclarationSyntax>(nodes[1]);
-            Assert.IsInstanceOf<TypeSyntax>(nodes[2]);
-            Assert.IsInstanceOf<BlockSyntax>(nodes[3]);
-            Assert.IsInstanceOf<ReturnStatementSyntax>(nodes[4]);
-            Assert.IsInstanceOf<ExpressionSyntax>(nodes[5]);
-            Assert.IsInstanceOf<MethodDeclarationSyntax>(nodes[6]);
-            Assert.IsInstanceOf<TypeSyntax>(nodes[7]);
-            Assert.IsInstanceOf<BlockSyntax>(nodes[8]);
-            Assert.IsInstanceOf<ReturnStatementSyntax>(nodes[9]);
-            Assert.IsInstanceOf<ExpressionSyntax>(nodes[10]);
+            Assert.That(nodes.Length, Is.EqualTo(11));
+            Assert.That(nodes[0], Is.InstanceOf<TypeSyntax>());
+            Assert.That(nodes[1], Is.InstanceOf<MethodDeclarationSyntax>());
+            Assert.That(nodes[2], Is.InstanceOf<TypeSyntax>());
+            Assert.That(nodes[3], Is.InstanceOf<BlockSyntax>());
+            Assert.That(nodes[4], Is.InstanceOf<ReturnStatementSyntax>());
+            Assert.That(nodes[5], Is.InstanceOf<ExpressionSyntax>());
+            Assert.That(nodes[6], Is.InstanceOf<MethodDeclarationSyntax>());
+            Assert.That(nodes[7], Is.InstanceOf<TypeSyntax>());
+            Assert.That(nodes[8], Is.InstanceOf<BlockSyntax>());
+            Assert.That(nodes[9], Is.InstanceOf<ReturnStatementSyntax>());
+            Assert.That(nodes[10], Is.InstanceOf<ExpressionSyntax>());
         }
 
         [Test]
@@ -79,15 +79,15 @@ namespace ApexSharp.ApexParser.Tests.Parser
         {
             var syntax = ApexParser.ApexSharpParser.GetApexAst(ClassInterface);
             var nodes = syntax.DescendantNodesAndSelf(x => !(x is BlockSyntax)).ToArray();
-            Assert.AreEqual(8, nodes.Length);
-            Assert.IsInstanceOf<ClassDeclarationSyntax>(nodes[0]);
-            Assert.IsInstanceOf<TypeSyntax>(nodes[1]);
-            Assert.IsInstanceOf<MethodDeclarationSyntax>(nodes[2]);
-            Assert.IsInstanceOf<TypeSyntax>(nodes[3]);
-            Assert.IsInstanceOf<BlockSyntax>(nodes[4]);
-            Assert.IsInstanceOf<MethodDeclarationSyntax>(nodes[5]);
-            Assert.IsInstanceOf<TypeSyntax>(nodes[6]);
-            Assert.IsInstanceOf<BlockSyntax>(nodes[7]);
+            Assert.That(nodes.Length, Is.EqualTo(8));
+            Assert.That(nodes[0], Is.InstanceOf<ClassDeclarationSyntax>());
+            Assert.That(nodes[1], Is.InstanceOf<TypeSyntax>());
+            Assert.That(nodes[2], Is.InstanceOf<MethodDeclarationSyntax>());
+            Assert.That(nodes[3], Is.InstanceOf<TypeSyntax>());
+            Assert.That(nodes[4], Is.InstanceOf<BlockSyntax>());
+            Assert.That(nodes[5], Is.InstanceOf<MethodDeclarationSyntax>());
+            Assert.That(nodes[6], Is.InstanceOf<TypeSyntax>());
+            Assert.That(nodes[7], Is.InstanceOf<BlockSyntax>());
         }
 
         [Test]
@@ -95,17 +95,17 @@ namespace ApexSharp.ApexParser.Tests.Parser
         {
             var syntax = ApexParser.ApexSharpParser.GetApexAst(ClassTwo);
             var nodes = syntax.DescendantNodesAndSelf().ToArray();
-            Assert.AreEqual(10, nodes.Length);
-            Assert.IsInstanceOf<ClassDeclarationSyntax>(nodes[0]);
-            Assert.IsInstanceOf<ConstructorDeclarationSyntax>(nodes[1]);
-            Assert.IsInstanceOf<TypeSyntax>(nodes[2]);
-            Assert.IsInstanceOf<BlockSyntax>(nodes[3]);
-            Assert.IsInstanceOf<StatementSyntax>(nodes[4]);
-            Assert.IsInstanceOf<MethodDeclarationSyntax>(nodes[5]);
-            Assert.IsInstanceOf<TypeSyntax>(nodes[6]);
-            Assert.IsInstanceOf<ParameterSyntax>(nodes[7]);
-            Assert.IsInstanceOf<TypeSyntax>(nodes[8]);
-            Assert.IsInstanceOf<BlockSyntax>(nodes[9]);
+            Assert.That(nodes.Length, Is.EqualTo(10));
+            Assert.That(nodes[0], Is.InstanceOf<ClassDeclarationSyntax>());
+            Assert.That(nodes[1], Is.InstanceOf<ConstructorDeclarationSyntax>());
+            Assert.That(nodes[2], Is.InstanceOf<TypeSyntax>());
+            Assert.That(nodes[3], Is.InstanceOf<BlockSyntax>());
+            Assert.That(nodes[4], Is.InstanceOf<StatementSyntax>());
+            Assert.That(nodes[5], Is.InstanceOf<MethodDeclarationSyntax>());
+            Assert.That(nodes[6], Is.InstanceOf<TypeSyntax>());
+            Assert.That(nodes[7], Is.InstanceOf<ParameterSyntax>());
+            Assert.That(nodes[8], Is.InstanceOf<TypeSyntax>());
+            Assert.That(nodes[9], Is.InstanceOf<BlockSyntax>());
         }
 
         [Test]
@@ -115,16 +115,16 @@ namespace ApexSharp.ApexParser.Tests.Parser
             var nodes = syntax.DescendantNodesAndSelf().ToArray();
 
             var deleteWorked = nodes.OfType<StatementSyntax>().FirstOrDefault(n => n.Body == "System.debug('Delete Worked')");
-            Assert.NotNull(deleteWorked);
-            Assert.AreEqual(1, deleteWorked.DescendantNodesAndSelf().Count());
+            Assert.That(deleteWorked, Is.Not.Null);
+            Assert.That(deleteWorked.DescendantNodesAndSelf().Count(), Is.EqualTo(1));
 
             var forEachOverSoql = nodes.OfType<ForEachStatementSyntax>().FirstOrDefault(n => n.Expression.ExpressionString.Contains("SELECT"));
-            Assert.NotNull(forEachOverSoql);
-            Assert.AreEqual(6, forEachOverSoql.DescendantNodesAndSelf().Count());
+            Assert.That(forEachOverSoql, Is.Not.Null);
+            Assert.That(forEachOverSoql.DescendantNodesAndSelf().Count(), Is.EqualTo(6));
 
             var runAsStatement = nodes.OfType<RunAsStatementSyntax>().SingleOrDefault();
-            Assert.NotNull(runAsStatement);
-            Assert.AreEqual(21, runAsStatement.DescendantNodesAndSelf().Count());
+            Assert.That(runAsStatement, Is.Not.Null);
+            Assert.That(runAsStatement.DescendantNodesAndSelf().Count(), Is.EqualTo(21));
         }
     }
 }

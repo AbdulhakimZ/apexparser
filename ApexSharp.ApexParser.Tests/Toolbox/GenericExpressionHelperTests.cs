@@ -17,21 +17,21 @@ namespace ApexSharp.ApexParser.Tests.Toolbox
         private void Check(string expr, int count)
         {
             var parts = GenericExpressionHelper.Split(expr);
-            Assert.AreEqual(expr ?? string.Empty, string.Concat(parts));
-            Assert.AreEqual(count, parts.Length);
+            Assert.That(string.Concat(parts), Is.EqualTo(expr ?? string.Empty));
+            Assert.That(parts.Length, Is.EqualTo(count));
         }
 
         private void Check(string expr, params string[] expectedParts)
         {
             var parts = GenericExpressionHelper.Split(expr);
-            Assert.AreEqual(expr, string.Concat(parts));
+            Assert.That(string.Concat(parts), Is.EqualTo(expr));
 
             if (!expectedParts.IsNullOrEmpty())
             {
-                Assert.AreEqual(expectedParts.Length, parts.Length);
+                Assert.That(parts.Length, Is.EqualTo(expectedParts.Length));
                 foreach (var part in parts.Zip(expectedParts, (p, e) => new { p, e }))
                 {
-                    Assert.AreEqual(part.e, part.p);
+                    Assert.That(part.p, Is.EqualTo(part.e));
                 }
             }
         }
@@ -111,31 +111,31 @@ namespace ApexSharp.ApexParser.Tests.Toolbox
         [Test]
         public void GetSoqlTableNameForInvalidInputDoesntThrowExpressions()
         {
-            Assert.DoesNotThrow(() =>
+            Assert.That(() =>
             {
-                Assert.True(string.IsNullOrEmpty(GetTableName(null)));
-                Assert.True(string.IsNullOrEmpty(GetTableName(string.Empty)));
-                Assert.True(string.IsNullOrEmpty(GetTableName("Hello World")));
-            });
+                Assert.That(string.IsNullOrEmpty(GetTableName(null)), Is.True);
+                Assert.That(string.IsNullOrEmpty(GetTableName(string.Empty)), Is.True);
+                Assert.That(string.IsNullOrEmpty(GetTableName("Hello World")), Is.True);
+            }, Throws.Nothing);
         }
 
         [Test]
         public void GetSoqlTableNameForValidSoqlQueriesReturnsTableNameSpecifiedAfterFromKeyword() =>
-            Assert.AreEqual("Contact", GetTableName(@"SELECT Id, Email, Phone
+            Assert.That(GetTableName(@"SELECT Id, Email, Phone
                 FROM
-                Contact WHERE Email = :email"));
+                Contact WHERE Email = :email"), Is.EqualTo("Contact"));
 
         private string[] GetParameters(string soqlQuery) => GenericExpressionHelper.GetSoqlParameters(soqlQuery);
 
         [Test]
         public void GetSoqlParametersForInvalidInputDoesntThrowExpressions()
         {
-            Assert.DoesNotThrow(() =>
+            Assert.That(() =>
             {
-                Assert.True(GetParameters(null).IsNullOrEmpty());
-                Assert.True(GetParameters(string.Empty).IsNullOrEmpty());
-                Assert.True(GetParameters("Hello World").IsNullOrEmpty());
-            });
+                Assert.That(GetParameters(null).IsNullOrEmpty(), Is.True);
+                Assert.That(GetParameters(string.Empty).IsNullOrEmpty(), Is.True);
+                Assert.That(GetParameters("Hello World").IsNullOrEmpty(), Is.True);
+            }, Throws.Nothing);
         }
 
         [Test]
@@ -144,15 +144,15 @@ namespace ApexSharp.ApexParser.Tests.Toolbox
             var args = GetParameters(@"SELECT Id, Email, Phone
                 FROM
                 Contact WHERE Email = :email");
-            Assert.NotNull(args);
-            Assert.AreEqual(1, args.Length);
-            Assert.AreEqual("email", args[0]);
+            Assert.That(args, Is.Not.Null);
+            Assert.That(args.Length, Is.EqualTo(1));
+            Assert.That(args[0], Is.EqualTo("email"));
 
             args = GetParameters("SELECT Id, Email FROM Contact WHERE Id = :contactNew.Id or Email = :email");
-            Assert.NotNull(args);
-            Assert.AreEqual(2, args.Length);
-            Assert.AreEqual("contactNew.Id", args[0]);
-            Assert.AreEqual("email", args[1]);
+            Assert.That(args, Is.Not.Null);
+            Assert.That(args.Length, Is.EqualTo(2));
+            Assert.That(args[0], Is.EqualTo("contactNew.Id"));
+            Assert.That(args[1], Is.EqualTo("email"));
         }
 
         private string[] GetFields(string soqlQuery) => GenericExpressionHelper.GetSoqlFields(soqlQuery);
@@ -160,12 +160,12 @@ namespace ApexSharp.ApexParser.Tests.Toolbox
         [Test]
         public void GetSoqlFieldsForInvalidInputDoesntThrowExpressions()
         {
-            Assert.DoesNotThrow(() =>
+            Assert.That(() =>
             {
-                Assert.True(GetFields(null).IsNullOrEmpty());
-                Assert.True(GetFields(string.Empty).IsNullOrEmpty());
-                Assert.True(GetFields("Hello World").IsNullOrEmpty());
-            });
+                Assert.That(GetFields(null).IsNullOrEmpty(), Is.True);
+                Assert.That(GetFields(string.Empty).IsNullOrEmpty(), Is.True);
+                Assert.That(GetFields("Hello World").IsNullOrEmpty(), Is.True);
+            }, Throws.Nothing);
         }
 
         [Test]
@@ -175,26 +175,26 @@ namespace ApexSharp.ApexParser.Tests.Toolbox
                 Phone
                 FROM
                 Contact WHERE Email = :email");
-            Assert.NotNull(fields);
-            Assert.AreEqual(3, fields.Length);
-            Assert.AreEqual("Id", fields[0]);
-            Assert.AreEqual("Email", fields[1]);
-            Assert.AreEqual("Phone", fields[2]);
+            Assert.That(fields, Is.Not.Null);
+            Assert.That(fields.Length, Is.EqualTo(3));
+            Assert.That(fields[0], Is.EqualTo("Id"));
+            Assert.That(fields[1], Is.EqualTo("Email"));
+            Assert.That(fields[2], Is.EqualTo("Phone"));
 
             fields = GetFields("SELECT Id, Email FROM Contact WHERE Id = :contactNew.Id or Email = :email");
-            Assert.NotNull(fields);
-            Assert.AreEqual(2, fields.Length);
-            Assert.AreEqual("Id", fields[0]);
-            Assert.AreEqual("Email", fields[1]);
+            Assert.That(fields, Is.Not.Null);
+            Assert.That(fields.Length, Is.EqualTo(2));
+            Assert.That(fields[0], Is.EqualTo("Id"));
+            Assert.That(fields[1], Is.EqualTo("Email"));
 
             fields = GetFields("SELECT A,b,something, 123, c from COntacts");
-            Assert.NotNull(fields);
-            Assert.AreEqual(5, fields.Length);
-            Assert.AreEqual("A", fields[0]);
-            Assert.AreEqual("b", fields[1]);
-            Assert.AreEqual("something", fields[2]);
-            Assert.AreEqual("123", fields[3]);
-            Assert.AreEqual("c", fields[4]);
+            Assert.That(fields, Is.Not.Null);
+            Assert.That(fields.Length, Is.EqualTo(5));
+            Assert.That(fields[0], Is.EqualTo("A"));
+            Assert.That(fields[1], Is.EqualTo("b"));
+            Assert.That(fields[2], Is.EqualTo("something"));
+            Assert.That(fields[3], Is.EqualTo("123"));
+            Assert.That(fields[4], Is.EqualTo("c"));
         }
 
         [Test]
@@ -202,13 +202,13 @@ namespace ApexSharp.ApexParser.Tests.Toolbox
         {
             var text = "List<Contact> contacts = Soql.Query<Contact>(\"SELECT Id, Email, Phone FROM Contact\");";
             var expr = GenericExpressionHelper.ExtractSoqlQueries(text);
-            Assert.AreEqual(1, expr.Length);
-            Assert.AreEqual("SELECT Id, Email, Phone FROM Contact", expr[0]);
+            Assert.That(expr.Length, Is.EqualTo(1));
+            Assert.That(expr[0], Is.EqualTo("SELECT Id, Email, Phone FROM Contact"));
 
             text = "Soql.Query<Contact>(\"SELECT Id, Email, Phone FROM Contact WHERE Email = :email\", email);";
             expr = GenericExpressionHelper.ExtractSoqlQueries(text);
-            Assert.AreEqual(1, expr.Length);
-            Assert.AreEqual("SELECT Id, Email, Phone FROM Contact WHERE Email = :email", expr[0]);
+            Assert.That(expr.Length, Is.EqualTo(1));
+            Assert.That(expr[0], Is.EqualTo("SELECT Id, Email, Phone FROM Contact WHERE Email = :email"));
         }
 
         [Test]
@@ -216,11 +216,11 @@ namespace ApexSharp.ApexParser.Tests.Toolbox
         {
             var text = "List<Contact> contacts = Soql.Query<Contact>(\"SELECT Id, Email, Phone FROM Contact\");";
             var expr = GenericExpressionHelper.ConvertSoqlQueriesToApex(text);
-            Assert.AreEqual("List<Contact> contacts = [SELECT Id, Email, Phone FROM Contact];", expr);
+            Assert.That(expr, Is.EqualTo("List<Contact> contacts = [SELECT Id, Email, Phone FROM Contact];"));
 
             text = @"List<Contact> contacts = Soql.Query<Contact>(""SELECT Id, Email, Phone FROM Contact WHERE Email = :email"", email);";
             expr = GenericExpressionHelper.ConvertSoqlQueriesToApex(text);
-            Assert.AreEqual("List<Contact> contacts = [SELECT Id, Email, Phone FROM Contact WHERE Email = :email];", expr);
+            Assert.That(expr, Is.EqualTo("List<Contact> contacts = [SELECT Id, Email, Phone FROM Contact WHERE Email = :email];"));
         }
 
         [Test]
@@ -228,19 +228,19 @@ namespace ApexSharp.ApexParser.Tests.Toolbox
         {
             var text = "Soql.Insert(contact);";
             var apex = GenericExpressionHelper.ConvertSoqlStatementsToApex(text);
-            Assert.AreEqual("insert contact;", apex);
+            Assert.That(apex, Is.EqualTo("insert contact;"));
 
             text = "Soql.Update(contact);";
             apex = GenericExpressionHelper.ConvertSoqlStatementsToApex(text);
-            Assert.AreEqual("update contact;", apex);
+            Assert.That(apex, Is.EqualTo("update contact;"));
 
             text = "Soql.Upsert(contact);";
             apex = GenericExpressionHelper.ConvertSoqlStatementsToApex(text);
-            Assert.AreEqual("upsert contact;", apex);
+            Assert.That(apex, Is.EqualTo("upsert contact;"));
 
             text = "Soql.Delete(contact);";
             apex = GenericExpressionHelper.ConvertSoqlStatementsToApex(text);
-            Assert.AreEqual("delete contact;", apex);
+            Assert.That(apex, Is.EqualTo("delete contact;"));
         }
 
         [Test]
@@ -248,11 +248,11 @@ namespace ApexSharp.ApexParser.Tests.Toolbox
         {
             var text = "string.class";
             var csharp = GenericExpressionHelper.ConvertTypeofExpressionsToCSharp(text);
-            Assert.AreEqual("typeof(string)", csharp);
+            Assert.That(csharp, Is.EqualTo("typeof(string)"));
 
             text = "mock(MyLittleClass.class)";
             csharp = GenericExpressionHelper.ConvertTypeofExpressionsToCSharp(text);
-            Assert.AreEqual("mock(typeof(MyLittleClass))", csharp);
+            Assert.That(csharp, Is.EqualTo("mock(typeof(MyLittleClass))"));
         }
 
         [Test]
@@ -260,52 +260,52 @@ namespace ApexSharp.ApexParser.Tests.Toolbox
         {
             var text = "Map<string, string>.class";
             var csharp = GenericExpressionHelper.ConvertTypeofExpressionsToCSharp(text);
-            Assert.AreEqual("typeof(Map<string, string>)", csharp);
+            Assert.That(csharp, Is.EqualTo("typeof(Map<string, string>)"));
 
             text = "string12.class";
             csharp = GenericExpressionHelper.ConvertTypeofExpressionsToCSharp(text);
-            Assert.AreEqual("typeof(string12)", csharp);
+            Assert.That(csharp, Is.EqualTo("typeof(string12)"));
 
             text = "Some.New.Stuff.class";
             csharp = GenericExpressionHelper.ConvertTypeofExpressionsToCSharp(text);
-            Assert.AreEqual("typeof(Some.New.Stuff)", csharp);
+            Assert.That(csharp, Is.EqualTo("typeof(Some.New.Stuff)"));
 
             text = "List<string>.class";
             csharp = GenericExpressionHelper.ConvertTypeofExpressionsToCSharp(text);
-            Assert.AreEqual("typeof(List<string>)", csharp);
+            Assert.That(csharp, Is.EqualTo("typeof(List<string>)"));
 
             text = "List<System.string1>.class";
             csharp = GenericExpressionHelper.ConvertTypeofExpressionsToCSharp(text);
-            Assert.AreEqual("typeof(List<System.string1>)", csharp);
+            Assert.That(csharp, Is.EqualTo("typeof(List<System.string1>)"));
 
             text = "System.List<string>.class";
             csharp = GenericExpressionHelper.ConvertTypeofExpressionsToCSharp(text);
-            Assert.AreEqual("typeof(System.List<string>)", csharp);
+            Assert.That(csharp, Is.EqualTo("typeof(System.List<string>)"));
 
             text = "System.Map<string, string, string>.class";
             csharp = GenericExpressionHelper.ConvertTypeofExpressionsToCSharp(text);
-            Assert.AreEqual("typeof(System.Map<string, string, string>)", csharp);
+            Assert.That(csharp, Is.EqualTo("typeof(System.Map<string, string, string>)"));
 
             text = "Map<List<string>, string>.class";
             csharp = GenericExpressionHelper.ConvertTypeofExpressionsToCSharp(text);
-            Assert.AreEqual("typeof(Map<List<string>, string>)", csharp);
+            Assert.That(csharp, Is.EqualTo("typeof(Map<List<string>, string>)"));
 
             text = "Map<string, System.List<string>>.class";
             csharp = GenericExpressionHelper.ConvertTypeofExpressionsToCSharp(text);
-            Assert.AreEqual("typeof(Map<string, System.List<string>>)", csharp);
+            Assert.That(csharp, Is.EqualTo("typeof(Map<string, System.List<string>>)"));
 
             text = "Map<List<string>, System.List<string>>.class";
             csharp = GenericExpressionHelper.ConvertTypeofExpressionsToCSharp(text);
-            Assert.AreEqual("typeof(Map<List<string>, System.List<string>>)", csharp);
+            Assert.That(csharp, Is.EqualTo("typeof(Map<List<string>, System.List<string>>)"));
 
             text = "Map<System.Map<int , string> , System.List<string, int>>.class";
             csharp = GenericExpressionHelper.ConvertTypeofExpressionsToCSharp(text);
-            Assert.AreEqual("typeof(Map<System.Map<int , string> , System.List<string, int>>)", csharp);
+            Assert.That(csharp, Is.EqualTo("typeof(Map<System.Map<int , string> , System.List<string, int>>)"));
 
             // more than two levels deep — cannot be supported by regular expressions
             text = "Map<List<Set<string>>, System.List<string>>.class";
             csharp = GenericExpressionHelper.ConvertTypeofExpressionsToCSharp(text);
-            Assert.AreEqual("Map<List<Set<string>>, System.List<string>>.class", csharp);
+            Assert.That(csharp, Is.EqualTo("Map<List<Set<string>>, System.List<string>>.class"));
         }
 
         [Test]
@@ -313,16 +313,16 @@ namespace ApexSharp.ApexParser.Tests.Toolbox
         {
             var text = "typeof(string)";
             var apex = GenericExpressionHelper.ConvertTypeofExpressionsToApex(text);
-            Assert.AreEqual("string.class", apex);
+            Assert.That(apex, Is.EqualTo("string.class"));
 
             text = "mock(typeof(MyLittleClass))";
             apex = GenericExpressionHelper.ConvertTypeofExpressionsToApex(text);
-            Assert.AreEqual("mock(MyLittleClass.class)", apex);
+            Assert.That(apex, Is.EqualTo("mock(MyLittleClass.class)"));
 
             // backward conversion is supported
             text = "typeof(Map<string, string>)";
             apex = GenericExpressionHelper.ConvertTypeofExpressionsToApex(text);
-            Assert.AreEqual("Map<string, string>.class", apex);
+            Assert.That(apex, Is.EqualTo("Map<string, string>.class"));
         }
 
         [Test]
@@ -330,20 +330,20 @@ namespace ApexSharp.ApexParser.Tests.Toolbox
         {
             var text = "string.valueOf(1)";
             var csharp = GenericExpressionHelper.ConvertStringValueofToString(text);
-            Assert.AreEqual("1.ToString()", csharp);
+            Assert.That(csharp, Is.EqualTo("1.ToString()"));
 
             text = "string.valueOf(something)";
             csharp = GenericExpressionHelper.ConvertStringValueofToString(text);
-            Assert.AreEqual("something.ToString()", csharp);
+            Assert.That(csharp, Is.EqualTo("something.ToString()"));
 
             text = "string.valueOf(something+1)";
             csharp = GenericExpressionHelper.ConvertStringValueofToString(text);
-            Assert.AreEqual("(something+1).ToString()", csharp);
+            Assert.That(csharp, Is.EqualTo("(something+1).ToString()"));
 
             // not supported by regex-based expression helper
             text = "string.valueOf(method())";
             csharp = GenericExpressionHelper.ConvertStringValueofToString(text);
-            Assert.AreEqual("string.valueOf(method())", csharp);
+            Assert.That(csharp, Is.EqualTo("string.valueOf(method())"));
         }
 
         [Test]
@@ -351,19 +351,19 @@ namespace ApexSharp.ApexParser.Tests.Toolbox
         {
             var text = "Datetime.now()";
             var csharp = GenericExpressionHelper.ConvertApexDateTimeNowToCSharp(text);
-            Assert.AreEqual("DateTime.Now", csharp);
+            Assert.That(csharp, Is.EqualTo("DateTime.Now"));
 
             text = "Date.today()";
             csharp = GenericExpressionHelper.ConvertApexDateTodayToCSharp(text);
-            Assert.AreEqual("DateTime.Today", csharp);
+            Assert.That(csharp, Is.EqualTo("DateTime.Today"));
 
             text = "DateTime.Now";
             var apex = GenericExpressionHelper.ConvertCSharpDateTimeNowToApex(text);
-            Assert.AreEqual("Datetime.now()", apex);
+            Assert.That(apex, Is.EqualTo("Datetime.now()"));
 
             text = "DateTime.Today";
             apex = GenericExpressionHelper.ConvertCSharpDateTimeTodayToApex(text);
-            Assert.AreEqual("Date.today()", apex);
+            Assert.That(apex, Is.EqualTo("Date.today()"));
         }
 
         [Test]
@@ -374,19 +374,19 @@ namespace ApexSharp.ApexParser.Tests.Toolbox
 
             var text = "new Something(Property = 1)";
             var csharp = Convert(text);
-            Assert.AreEqual("new Something { Property = 1 }", csharp);
+            Assert.That(csharp, Is.EqualTo("new Something { Property = 1 }"));
 
             text = @"new MyClass (Email = 'some\'@example.com', Name = 'Hello')";
             csharp = Convert(text);
-            Assert.AreEqual(@"new MyClass { Email = 'some\'@example.com', Name = 'Hello' }", csharp);
+            Assert.That(csharp, Is.EqualTo(@"new MyClass { Email = 'some\'@example.com', Name = 'Hello' }"));
 
             text = @"int c = new Contact(ID = 'Hello', Date = Date.NewInstance(1,2,3), Name='y@e\mail.com') + 2";
             csharp = Convert(text);
-            Assert.AreEqual(@"int c = new Contact { ID = 'Hello', Date = Date.NewInstance(1,2,3), Name='y@e\mail.com' } + 2", csharp);
+            Assert.That(csharp, Is.EqualTo(@"int c = new Contact { ID = 'Hello', Date = Date.NewInstance(1,2,3), Name='y@e\mail.com' } + 2"));
 
             text = @"int c = new Contact(ID = 'Hello', Stuff = [SELECT ID FROM DUAL]), int y = 10";
             csharp = Convert(text);
-            Assert.AreEqual(@"int c = new Contact { ID = 'Hello', Stuff = [SELECT ID FROM DUAL] }, int y = 10", csharp);
+            Assert.That(csharp, Is.EqualTo(@"int c = new Contact { ID = 'Hello', Stuff = [SELECT ID FROM DUAL] }, int y = 10"));
         }
 
         [Test]
@@ -397,19 +397,19 @@ namespace ApexSharp.ApexParser.Tests.Toolbox
 
             var text = "Property = 1";
             var csharp = Convert(text);
-            Assert.AreEqual("Property = 1", csharp);
+            Assert.That(csharp, Is.EqualTo("Property = 1"));
 
             text = @"Email = 'some\'@example.com' Name = 'Hello'";
             csharp = Convert(text);
-            Assert.AreEqual(@"Email = 'some\'@example.com', Name = 'Hello'", csharp);
+            Assert.That(csharp, Is.EqualTo(@"Email = 'some\'@example.com', Name = 'Hello'"));
 
             text = @"ID = 'Hello' Date = Date.NewInstance(1,2,3) Name='y@e\mail.com'";
             csharp = Convert(text);
-            Assert.AreEqual(@"ID = 'Hello', Date = Date.NewInstance(1,2,3), Name='y@e\mail.com'", csharp);
+            Assert.That(csharp, Is.EqualTo(@"ID = 'Hello', Date = Date.NewInstance(1,2,3), Name='y@e\mail.com'"));
 
             text = @"ID='Hello'Date=Date.NewInstance(1,2,3)TestAll=true Value=10.12e+11Name='y@e\mail.com'";
             csharp = Convert(text);
-            Assert.AreEqual(@"ID='Hello', Date=Date.NewInstance(1,2,3), TestAll=true, Value=10.12e+11, Name='y@e\mail.com'", csharp);
+            Assert.That(csharp, Is.EqualTo(@"ID='Hello', Date=Date.NewInstance(1,2,3), TestAll=true, Value=10.12e+11, Name='y@e\mail.com'"));
         }
 
         [Test]
@@ -420,17 +420,17 @@ namespace ApexSharp.ApexParser.Tests.Toolbox
 
             var text = "Property instanceof int";
             var csharp = ToCSharp(text);
-            Assert.AreEqual("Property is int", csharp);
+            Assert.That(csharp, Is.EqualTo("Property is int"));
 
             var apex = ToApex(csharp);
-            Assert.AreEqual(text, apex);
+            Assert.That(apex, Is.EqualTo(text));
 
             text = @"int a = Value instanceof Map<string, string> ? 10 : 20";
             csharp = ToCSharp(text);
-            Assert.AreEqual(@"int a = Value is Map<string, string> ? 10 : 20", csharp);
+            Assert.That(csharp, Is.EqualTo(@"int a = Value is Map<string, string> ? 10 : 20"));
 
             apex = ToApex(csharp);
-            Assert.AreEqual(text, apex);
+            Assert.That(apex, Is.EqualTo(text));
         }
 
         [Test]
@@ -439,17 +439,17 @@ namespace ApexSharp.ApexParser.Tests.Toolbox
             string ToCSharp(string type) => GenericExpressionHelper.ConvertApexTypeToCSharp(type);
             string ToApex(string type) => GenericExpressionHelper.ConvertCSharpTypeToApex(type);
 
-            Assert.AreEqual("bool", ToCSharp(ApexKeywords.Boolean));
-            Assert.AreEqual("bool", ToCSharp("boolean"));
-            Assert.AreEqual("bool", ToCSharp("BOOLEAN"));
-            Assert.AreEqual("string", ToCSharp(ApexKeywords.String));
-            Assert.AreEqual("string", ToCSharp("string"));
-            Assert.AreEqual("int", ToCSharp(ApexKeywords.Integer));
+            Assert.That(ToCSharp(ApexKeywords.Boolean), Is.EqualTo("bool"));
+            Assert.That(ToCSharp("boolean"), Is.EqualTo("bool"));
+            Assert.That(ToCSharp("BOOLEAN"), Is.EqualTo("bool"));
+            Assert.That(ToCSharp(ApexKeywords.String), Is.EqualTo("string"));
+            Assert.That(ToCSharp("string"), Is.EqualTo("string"));
+            Assert.That(ToCSharp(ApexKeywords.Integer), Is.EqualTo("int"));
 
-            Assert.AreEqual(ApexKeywords.Integer, ToApex("int"));
-            Assert.AreEqual(ApexKeywords.String, ToApex("string"));
-            Assert.AreEqual(ApexKeywords.Datetime, ToApex("Datetime")); // not sure if we convert System.DateTime to Apex.System.Datetime?
-            Assert.AreEqual(ApexKeywords.Time, ToApex("Time"));
+            Assert.That(ToApex("int"), Is.EqualTo(ApexKeywords.Integer));
+            Assert.That(ToApex("string"), Is.EqualTo(ApexKeywords.String));
+            Assert.That(ToApex("Datetime"), Is.EqualTo(ApexKeywords.Datetime));
+            Assert.That(ToApex("Time"), Is.EqualTo(ApexKeywords.Time));
         }
 
         [Test]
@@ -458,8 +458,8 @@ namespace ApexSharp.ApexParser.Tests.Toolbox
             string ToCSharp(string expr) => GenericExpressionHelper.ConvertApexTypesToCSharp(expr);
             string ToApex(string expr) => GenericExpressionHelper.ConvertCSharpTypesToApex(expr);
 
-            Assert.AreEqual("Map<string, string>", ToCSharp("Map<String, String>"));
-            Assert.AreEqual("Map<String, String>", ToApex("Map<string, string>"));
+            Assert.That(ToCSharp("Map<String, String>"), Is.EqualTo("Map<string, string>"));
+            Assert.That(ToApex("Map<string, string>"), Is.EqualTo("Map<String, String>"));
         }
 
         [Test]
@@ -468,11 +468,11 @@ namespace ApexSharp.ApexParser.Tests.Toolbox
             string ToCSharp(string expr) => GenericExpressionHelper.ConvertApexTypesToCSharp(expr);
             string ToApex(string expr) => GenericExpressionHelper.ConvertCSharpTypesToApex(expr);
 
-            Assert.AreEqual("a = (int)b", ToCSharp("a = (Integer)b"));
-            Assert.AreEqual("a = Integer.valueOf(b)", ToCSharp("a = Integer.valueOf(b)"));
+            Assert.That(ToCSharp("a = (Integer)b"), Is.EqualTo("a = (int)b"));
+            Assert.That(ToCSharp("a = Integer.valueOf(b)"), Is.EqualTo("a = Integer.valueOf(b)"));
 
-            Assert.AreEqual("a = (Integer)b", ToApex("a = (int)b"));
-            Assert.AreEqual("a = Integer.valueOf(b)", ToApex("a = Integer.valueOf(b)"));
+            Assert.That(ToApex("a = (int)b"), Is.EqualTo("a = (Integer)b"));
+            Assert.That(ToApex("a = Integer.valueOf(b)"), Is.EqualTo("a = Integer.valueOf(b)"));
         }
 
         [Test]
@@ -481,12 +481,12 @@ namespace ApexSharp.ApexParser.Tests.Toolbox
             string ToCSharp(string expr) => GenericExpressionHelper.ConvertApexTypesToCSharp(expr);
             string ToApex(string expr) => GenericExpressionHelper.ConvertCSharpTypesToApex(expr);
 
-            Assert.AreEqual("a = (Date)x", ToCSharp("a = (date)x"));
-            Assert.AreEqual("a = new Date(x)", ToCSharp("a = new date(x)"));
-            Assert.AreEqual("a = new Date(x).date()", ToCSharp("a = new Date(x).date()"));
+            Assert.That(ToCSharp("a = (date)x"), Is.EqualTo("a = (Date)x"));
+            Assert.That(ToCSharp("a = new date(x)"), Is.EqualTo("a = new Date(x)"));
+            Assert.That(ToCSharp("a = new Date(x).date()"), Is.EqualTo("a = new Date(x).date()"));
 
-            Assert.AreEqual("a = new Date(x)", ToApex("a = new Date(x)"));
-            Assert.AreEqual("a = new Date(x).date()", ToApex("a = new Date(x).date()"));
+            Assert.That(ToApex("a = new Date(x)"), Is.EqualTo("a = new Date(x)"));
+            Assert.That(ToApex("a = new Date(x).date()"), Is.EqualTo("a = new Date(x).date()"));
         }
 
         [Test]
@@ -495,26 +495,26 @@ namespace ApexSharp.ApexParser.Tests.Toolbox
             string ToCSharp(string expr) => GenericExpressionHelper.ConvertApexDoubleLiteralsToDecimals(expr);
             string ToApex(string expr) => GenericExpressionHelper.ConvertCSharpDecimalLiteralsToDoubles(expr);
 
-            Assert.AreEqual("a = 123.45m", ToCSharp("a = 123.45"));
-            Assert.AreEqual("a = .45m", ToCSharp("a = .45"));
-            Assert.AreEqual("a = 1.0m", ToCSharp("a = 1.0"));
-            Assert.AreEqual("a123.45", ToCSharp("a123.45"));
-            Assert.AreEqual("a.", ToCSharp("a."));
+            Assert.That(ToCSharp("a = 123.45"), Is.EqualTo("a = 123.45m"));
+            Assert.That(ToCSharp("a = .45"), Is.EqualTo("a = .45m"));
+            Assert.That(ToCSharp("a = 1.0"), Is.EqualTo("a = 1.0m"));
+            Assert.That(ToCSharp("a123.45"), Is.EqualTo("a123.45"));
+            Assert.That(ToCSharp("a."), Is.EqualTo("a."));
 
-            Assert.AreEqual("a = 123.45", ToApex("a = 123.45m"));
-            Assert.AreEqual("a = .45", ToApex("a = .45M"));
-            Assert.AreEqual("a = 1.0", ToApex("a = 1.0m"));
-            Assert.AreEqual("a123.45m", ToApex("a123.45m"));
-            Assert.AreEqual("a.m", ToCSharp("a.m"));
+            Assert.That(ToApex("a = 123.45m"), Is.EqualTo("a = 123.45"));
+            Assert.That(ToApex("a = .45M"), Is.EqualTo("a = .45"));
+            Assert.That(ToApex("a = 1.0m"), Is.EqualTo("a = 1.0"));
+            Assert.That(ToApex("a123.45m"), Is.EqualTo("a123.45m"));
+            Assert.That(ToCSharp("a.m"), Is.EqualTo("a.m"));
         }
 
         [Test]
         public void ToCSharpStringLiteralTests()
         {
-            Assert.AreEqual(@"""hello""", @"hello".ToCSharpStringLiteral());
-            Assert.AreEqual(@"""he\\llo""", @"he\llo".ToCSharpStringLiteral());
-            Assert.AreEqual(@"""hel\""lo""", @"hel""lo".ToCSharpStringLiteral());
-            Assert.AreEqual(@"""hel\n\r\t\vlo""", "hel\n\r\t\vlo".ToCSharpStringLiteral());
+            Assert.That(@"hello".ToCSharpStringLiteral(), Is.EqualTo(@"""hello"""));
+            Assert.That(@"he\llo".ToCSharpStringLiteral(), Is.EqualTo(@"""he\\llo"""));
+            Assert.That(@"hel""lo".ToCSharpStringLiteral(), Is.EqualTo(@"""hel\""lo"""));
+            Assert.That("hel\n\r\t\vlo".ToCSharpStringLiteral(), Is.EqualTo(@"""hel\n\r\t\vlo"""));
         }
     }
 }

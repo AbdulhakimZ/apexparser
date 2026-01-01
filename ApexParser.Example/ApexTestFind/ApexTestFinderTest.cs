@@ -14,174 +14,174 @@ namespace ApexSharpDemo
         public void GetApexClassesReferencingAGivenClassReturnsEmptyArrayForEmptyList()
         {
             var result = ApexTestFinder.GetApexClassesReferencingAGivenClass((string[])null, "Something");
-            Assert.NotNull(result);
-            Assert.IsEmpty(result);
+            Assert.That(result, Is.Not.Null);
+            Assert.That(result, Is.Empty);
 
             result = ApexTestFinder.GetApexClassesReferencingAGivenClass(Array.Empty<string>(), "Something");
-            Assert.NotNull(result);
-            Assert.IsEmpty(result);
+            Assert.That(result, Is.Not.Null);
+            Assert.That(result, Is.Empty);
         }
 
         [Test]
         public void GetCSharpClassesReferencingAGivenClassReturnsEmptyArrayForEmptyList()
         {
             var result = ApexTestFinder.GetApexClassesReferencingAGivenClass((MemberDeclarationSyntax[])null, "Something");
-            Assert.NotNull(result);
-            Assert.IsEmpty(result);
+            Assert.That(result, Is.Not.Null);
+            Assert.That(result, Is.Empty);
 
             result = ApexTestFinder.GetApexClassesReferencingAGivenClass(Array.Empty<MemberDeclarationSyntax>(), "Something");
-            Assert.NotNull(result);
-            Assert.IsEmpty(result);
+            Assert.That(result, Is.Not.Null);
+            Assert.That(result, Is.Empty);
         }
 
         private static ClassDeclarationSyntax ParseClass(string apexClass)
         {
             var result = ApexSharpParser.GetApexAst(apexClass) as ClassDeclarationSyntax;
-            Assert.NotNull(result);
+            Assert.That(result, Is.Not.Null);
             return result;
         }
 
         [Test]
         public void IsTestClassReturnsFalseForNullOrEmptyClass()
         {
-            Assert.IsFalse(ApexTestFinder.IsTestClass(null));
+            Assert.That(ApexTestFinder.IsTestClass(null), Is.False);
 
             var emptyClass = new ClassDeclarationSyntax { Identifier = "EmptyClass" };
-            Assert.IsFalse(ApexTestFinder.IsTestClass(emptyClass));
+            Assert.That(ApexTestFinder.IsTestClass(emptyClass), Is.False);
 
             var sampleClass = ParseClass("class SampleClass {}");
-            Assert.IsFalse(ApexTestFinder.IsTestClass(sampleClass));
+            Assert.That(ApexTestFinder.IsTestClass(sampleClass), Is.False);
         }
 
         [Test]
         public void IsTestClassReturnsTrueForClassDecoratedWithTestAttribute()
         {
             var testFixture = ParseClass("@TestFixture class NUnitSample {}");
-            Assert.NotNull(testFixture);
-            Assert.IsTrue(ApexTestFinder.IsTestClass(testFixture));
+            Assert.That(testFixture, Is.Not.Null);
+            Assert.That(ApexTestFinder.IsTestClass(testFixture), Is.True);
 
             testFixture = ParseClass("@Test class MSTestSample {}");
-            Assert.NotNull(testFixture);
-            Assert.IsTrue(ApexTestFinder.IsTestClass(testFixture));
+            Assert.That(testFixture, Is.Not.Null);
+            Assert.That(ApexTestFinder.IsTestClass(testFixture), Is.True);
 
             testFixture = ParseClass("@isTest class ApexSample {}");
-            Assert.NotNull(testFixture);
-            Assert.IsTrue(ApexTestFinder.IsTestClass(testFixture));
+            Assert.That(testFixture, Is.Not.Null);
+            Assert.That(ApexTestFinder.IsTestClass(testFixture), Is.True);
 
             testFixture = ParseClass("@Dummy class NotATestSample {}");
-            Assert.NotNull(testFixture);
-            Assert.IsFalse(ApexTestFinder.IsTestClass(testFixture));
+            Assert.That(testFixture, Is.Not.Null);
+            Assert.That(ApexTestFinder.IsTestClass(testFixture), Is.False);
         }
 
         [Test]
         public void TextReferencesAClass()
         {
-            Assert.IsFalse(ApexTestFinder.TextReferencesAClass(null, "Foo"));
-            Assert.IsFalse(ApexTestFinder.TextReferencesAClass(" ", "Foo"));
-            Assert.IsFalse(ApexTestFinder.TextReferencesAClass("Foo", null));
-            Assert.IsFalse(ApexTestFinder.TextReferencesAClass("Foo", " "));
-            Assert.IsTrue(ApexTestFinder.TextReferencesAClass("Foo.Bar()", "Foo"));
-            Assert.IsFalse(ApexTestFinder.TextReferencesAClass("NonFoo.Bar()", "Foo"));
+            Assert.That(ApexTestFinder.TextReferencesAClass(null, "Foo"), Is.False);
+            Assert.That(ApexTestFinder.TextReferencesAClass(" ", "Foo"), Is.False);
+            Assert.That(ApexTestFinder.TextReferencesAClass("Foo", null), Is.False);
+            Assert.That(ApexTestFinder.TextReferencesAClass("Foo", " "), Is.False);
+            Assert.That(ApexTestFinder.TextReferencesAClass("Foo.Bar()", "Foo"), Is.True);
+            Assert.That(ApexTestFinder.TextReferencesAClass("NonFoo.Bar()", "Foo"), Is.False);
         }
 
         [Test]
         public void HasReferencesToReturnsFalseForNullOrEmptyClass()
         {
-            Assert.IsFalse(ApexTestFinder.HasReferencesTo(null, "Foo"));
+            Assert.That(ApexTestFinder.HasReferencesTo(null, "Foo"), Is.False);
 
             var emptyClass = new ClassDeclarationSyntax { Identifier = "EmptyClass" };
-            Assert.IsFalse(ApexTestFinder.HasReferencesTo(emptyClass, "Foo"));
+            Assert.That(ApexTestFinder.HasReferencesTo(emptyClass, "Foo"), Is.False);
 
             var sampleClass = ParseClass("class SampleClass {}");
-            Assert.IsFalse(ApexTestFinder.HasReferencesTo(sampleClass, "Foo"));
+            Assert.That(ApexTestFinder.HasReferencesTo(sampleClass, "Foo"), Is.False);
         }
 
         [Test]
         public void HasReferencesToReturnsTrueForStaticMethodCallReferences()
         {
             var sampleClass = ParseClass("class SampleClass { void Test() { Foo.Bar(); } }");
-            Assert.IsTrue(ApexTestFinder.HasReferencesTo(sampleClass, "Foo"));
+            Assert.That(ApexTestFinder.HasReferencesTo(sampleClass, "Foo"), Is.True);
 
             // commented out
             sampleClass = ParseClass("class SampleClass { void Test() { /* Foo.Bar(); */ } }");
-            Assert.IsFalse(ApexTestFinder.HasReferencesTo(sampleClass, "Foo"));
+            Assert.That(ApexTestFinder.HasReferencesTo(sampleClass, "Foo"), Is.False);
         }
 
         [Test]
         public void HasReferencesToReturnsTrueForTheVariableDeclarations()
         {
             var sampleClass = ParseClass("class SampleClass { void Test() { Foo x; } }");
-            Assert.IsTrue(ApexTestFinder.HasReferencesTo(sampleClass, "Foo"));
+            Assert.That(ApexTestFinder.HasReferencesTo(sampleClass, "Foo"), Is.True);
 
             // commented out
             sampleClass = ParseClass("class SampleClass { void Test() { /* Foo x; */ } }");
-            Assert.IsFalse(ApexTestFinder.HasReferencesTo(sampleClass, "Foo"));
+            Assert.That(ApexTestFinder.HasReferencesTo(sampleClass, "Foo"), Is.False);
         }
 
         [Test]
         public void HasReferencesToReturnsTrueForTheVariableInitializationExpressions()
         {
             var sampleClass = ParseClass("class SampleClass { void Test() { object x = new Foo(); } }");
-            Assert.IsTrue(ApexTestFinder.HasReferencesTo(sampleClass, "Foo"));
+            Assert.That(ApexTestFinder.HasReferencesTo(sampleClass, "Foo"), Is.True);
 
             // commented out
             sampleClass = ParseClass("class SampleClass { void Test() { /* object x = new Foo(); */ } }");
-            Assert.IsFalse(ApexTestFinder.HasReferencesTo(sampleClass, "Foo"));
+            Assert.That(ApexTestFinder.HasReferencesTo(sampleClass, "Foo"), Is.False);
         }
 
         [Test]
         public void HasReferencesToReturnsTrueForTheConstructorExpressions()
         {
             var sampleClass = ParseClass("class SampleClass { void Test() { new Foo(); } }");
-            Assert.IsTrue(ApexTestFinder.HasReferencesTo(sampleClass, "Foo"));
+            Assert.That(ApexTestFinder.HasReferencesTo(sampleClass, "Foo"), Is.True);
 
             // commented out
             sampleClass = ParseClass("class SampleClass { void Test() { /* new Foo(); */ } }");
-            Assert.IsFalse(ApexTestFinder.HasReferencesTo(sampleClass, "Foo"));
+            Assert.That(ApexTestFinder.HasReferencesTo(sampleClass, "Foo"), Is.False);
         }
 
         [Test]
         public void HasReferencesToReturnsTrueForTheFieldDeclarations()
         {
             var sampleClass = ParseClass("class SampleClass { Foo f; }");
-            Assert.IsTrue(ApexTestFinder.HasReferencesTo(sampleClass, "Foo"));
+            Assert.That(ApexTestFinder.HasReferencesTo(sampleClass, "Foo"), Is.True);
 
             // commented out
             sampleClass = ParseClass("class SampleClass { /* Foo f; */ }");
-            Assert.IsFalse(ApexTestFinder.HasReferencesTo(sampleClass, "Foo"));
+            Assert.That(ApexTestFinder.HasReferencesTo(sampleClass, "Foo"), Is.False);
         }
 
         [Test]
         public void HasReferencesToReturnsTrueForTheFieldInitializationExpressions()
         {
             var sampleClass = ParseClass("class SampleClass { object x = new Foo(); }");
-            Assert.IsTrue(ApexTestFinder.HasReferencesTo(sampleClass, "Foo"));
+            Assert.That(ApexTestFinder.HasReferencesTo(sampleClass, "Foo"), Is.True);
 
             // commented out
             sampleClass = ParseClass("class SampleClass { /* object x = new Foo(); */ }");
-            Assert.IsFalse(ApexTestFinder.HasReferencesTo(sampleClass, "Foo"));
+            Assert.That(ApexTestFinder.HasReferencesTo(sampleClass, "Foo"), Is.False);
         }
 
         [Test]
         public void HasReferencesToReturnsTrueForThePropertyDeclarations()
         {
             var sampleClass = ParseClass("class SampleClass { Foo f { get; } }");
-            Assert.IsTrue(ApexTestFinder.HasReferencesTo(sampleClass, "Foo"));
+            Assert.That(ApexTestFinder.HasReferencesTo(sampleClass, "Foo"), Is.True);
 
             // commented out
             sampleClass = ParseClass("class SampleClass { /* Foo f { get; } */ }");
-            Assert.IsFalse(ApexTestFinder.HasReferencesTo(sampleClass, "Foo"));
+            Assert.That(ApexTestFinder.HasReferencesTo(sampleClass, "Foo"), Is.False);
         }
 
         [Test]
         public void HasReferencesToReturnsTrueForTheMethodDeclarations()
         {
             var sampleClass = ParseClass("class SampleClass { Foo getSomething() { } }");
-            Assert.IsTrue(ApexTestFinder.HasReferencesTo(sampleClass, "Foo"));
+            Assert.That(ApexTestFinder.HasReferencesTo(sampleClass, "Foo"), Is.True);
 
             // commented out
             sampleClass = ParseClass("class SampleClass { /* Foo getSomething() { } */ }");
-            Assert.IsFalse(ApexTestFinder.HasReferencesTo(sampleClass, "Foo"));
+            Assert.That(ApexTestFinder.HasReferencesTo(sampleClass, "Foo"), Is.False);
         }
 
         [Test]
@@ -195,8 +195,8 @@ namespace ApexSharpDemo
                 "@isTest class NotMyClass { void Test() { FooBar x = new FooBar(); } }",
             }, "Foo");
 
-            Assert.AreEqual(1, classes.Length);
-            Assert.AreEqual("MyClass", classes[0]);
+            Assert.That(classes.Length, Is.EqualTo(1));
+            Assert.That(classes[0], Is.EqualTo("MyClass"));
         }
 
         [Test]
@@ -206,8 +206,8 @@ namespace ApexSharpDemo
             var subfolder = Path.Combine(location, "..", "..", "..", "ApexClasses");
             var classes = ApexTestFinder.GetAllTestClasses(subfolder, "Dx");
 
-            Assert.AreEqual(1, classes.Count);
-            Assert.IsTrue(classes.Contains("DxTestTwo"));
+            Assert.That(classes.Count, Is.EqualTo(1));
+            Assert.That(classes.Contains("DxTestTwo"), Is.True);
         }
 
         private static bool IsTestClass(MemberDeclarationSyntax ast)
@@ -220,21 +220,21 @@ namespace ApexSharpDemo
         public void DetectTestClassExample1()
         {
             var ast = ApexSharpParser.GetApexAst("class Example1 {}");
-            Assert.IsFalse(IsTestClass(ast));
+            Assert.That(IsTestClass(ast), Is.False);
         }
 
         [Test]
         public void DetectTestClassExample2()
         {
             var ast = ApexSharpParser.GetApexAst("@isTest class Example2 {}");
-            Assert.IsTrue(IsTestClass(ast));
+            Assert.That(IsTestClass(ast), Is.True);
         }
 
         [Test]
         public void DetectTestClassExample3()
         {
             var ast = ApexSharpParser.GetApexAst("@isTest enum Example2 { A, B, C }");
-            Assert.IsFalse(IsTestClass(ast));
+            Assert.That(IsTestClass(ast), Is.False);
         }
     }
 }

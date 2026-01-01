@@ -24,7 +24,7 @@ namespace ApexSharp.ApexParser.Tests.Visitors
                 NoWhitespaceRegex.Replace(s, string.Empty);
 
             var nodeToApex = node.ToApex();
-            Assert.AreEqual(nows(expected), nows(nodeToApex));
+            Assert.That(nows(nodeToApex), Is.EqualTo(nows(expected)));
             CompareLineByLine(nodeToApex, ApexSharpParser.IndentApex(expected));
         }
 
@@ -34,7 +34,7 @@ namespace ApexSharp.ApexParser.Tests.Visitors
             var apexNodes = ApexSyntaxBuilder.GetApexSyntaxNodes(csharpNode);
             Assert.Multiple(() =>
             {
-                Assert.AreEqual(apexClasses.Length, apexNodes.Count);
+                Assert.That(apexNodes.Count, Is.EqualTo(apexClasses.Length));
                 foreach (var apexItem in apexNodes.Zip(apexClasses, (node, text) => new { node, text }))
                 {
                     Check(apexItem.node, apexItem.text);
@@ -46,8 +46,8 @@ namespace ApexSharp.ApexParser.Tests.Visitors
         public void ApexBuilderForNullReturnsEmptyListOfApexSyntaxTrees()
         {
             var nodes = ApexSyntaxBuilder.GetApexSyntaxNodes(null);
-            Assert.IsNotNull(nodes);
-            Assert.IsFalse(nodes.Any());
+            Assert.That(nodes, Is.Not.Null);
+            Assert.That(nodes.Any(), Is.False);
         }
 
         [Test]
@@ -56,12 +56,12 @@ namespace ApexSharp.ApexParser.Tests.Visitors
             var csharp = "class Test {}";
             var cs = CSharpToApexHelpers.ParseText(csharp);
             var apex = ApexSyntaxBuilder.GetApexSyntaxNodes(cs);
-            Assert.NotNull(apex);
-            Assert.AreEqual(1, apex.Count);
+            Assert.That(apex, Is.Not.Null);
+            Assert.That(apex.Count, Is.EqualTo(1));
 
             var cd = apex.OfType<ClassDeclarationSyntax>().FirstOrDefault();
-            Assert.NotNull(cd);
-            Assert.AreEqual("Test", cd.Identifier);
+            Assert.That(cd, Is.Not.Null);
+            Assert.That(cd.Identifier, Is.EqualTo("Test"));
 
             Check(csharp, "class Test {}");
         }
@@ -396,8 +396,8 @@ namespace ApexSharp.ApexParser.Tests.Visitors
         {
             var builder = new ApexSyntaxBuilder();
             var code = builder.CommentOutNoApexCode("int x;");
-            Assert.AreEqual(1, code.Count);
-            Assert.AreEqual(":NoApex int x;", code[0]);
+            Assert.That(code.Count, Is.EqualTo(1));
+            Assert.That(code[0], Is.EqualTo(":NoApex int x;"));
 
             code = builder.CommentOutNoApexCode(@"[Test]
             public void CommentOutNoApexCode()
@@ -406,13 +406,13 @@ namespace ApexSharp.ApexParser.Tests.Visitors
                     var code = builder.CommentOutNoApexCode();
             }");
 
-            Assert.AreEqual(6, code.Count);
-            Assert.AreEqual(":NoApex [Test]", code[0]);
-            Assert.AreEqual(":NoApex public void CommentOutNoApexCode()", code[1]);
-            Assert.AreEqual(":NoApex {", code[2]);
-            Assert.AreEqual(":NoApex     var builder = new ApexSyntaxBuilder();", code[3]);
-            Assert.AreEqual(":NoApex         var code = builder.CommentOutNoApexCode();", code[4]);
-            Assert.AreEqual(":NoApex }", code[5]);
+            Assert.That(code.Count, Is.EqualTo(6));
+            Assert.That(code[0], Is.EqualTo(":NoApex [Test]"));
+            Assert.That(code[1], Is.EqualTo(":NoApex public void CommentOutNoApexCode()"));
+            Assert.That(code[2], Is.EqualTo(":NoApex {"));
+            Assert.That(code[3], Is.EqualTo(":NoApex     var builder = new ApexSyntaxBuilder();"));
+            Assert.That(code[4], Is.EqualTo(":NoApex         var code = builder.CommentOutNoApexCode();"));
+            Assert.That(code[5], Is.EqualTo(":NoApex }"));
         }
 
         [Test]
@@ -483,7 +483,7 @@ namespace ApexSharp.ApexParser.Tests.Visitors
                 }";
 
             var apexClasses = CSharpToApexHelpers.ConvertToApex(csharpCode);
-            Assert.AreEqual(1, apexClasses.Length);
+            Assert.That(apexClasses.Length, Is.EqualTo(1));
             CompareLineByLine(apexClasses[0],
                 @"public class Demo
                 {
@@ -596,7 +596,7 @@ namespace ApexSharp.ApexParser.Tests.Visitors
                 }";
 
             var apexClasses = CSharpToApexHelpers.ConvertToApex(csharpCode);
-            Assert.AreEqual(1, apexClasses.Length);
+            Assert.That(apexClasses.Length, Is.EqualTo(1));
             CompareLineByLine(apexClasses[0],
                 @"@IsTest
                 public class DemoTest

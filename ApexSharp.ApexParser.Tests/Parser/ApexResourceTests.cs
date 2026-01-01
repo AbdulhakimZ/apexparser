@@ -16,13 +16,13 @@ namespace ApexSharp.ApexParser.Tests.Parser
         {
             if (string.IsNullOrEmpty(expected) || string.IsNullOrEmpty(actual))
             {
-                Assert.AreEqual(expected, actual);
+                Assert.That(actual, Is.EqualTo(expected));
             }
 
             var ignoreWhiteSpace = new Regex(@"\s+");
             expected = ignoreWhiteSpace.Replace(expected, " ").Trim();
             actual = ignoreWhiteSpace.Replace(actual, " ").Trim();
-            Assert.AreEqual(expected, actual);
+            Assert.That(actual, Is.EqualTo(expected));
         }
 
         [Test]
@@ -31,7 +31,7 @@ namespace ApexSharp.ApexParser.Tests.Parser
             CompareIgnoreFormatting(" hello ", "hello");
             CompareIgnoreFormatting(" hello    world!", "hello world!");
 
-            Assert.Throws<AssertionException>(() => CompareIgnoreFormatting("hello", "world"));
+            Assert.That(() => CompareIgnoreFormatting("hello", "world"), Throws.Exception);
         }
 
         // The original file location in the description is kept for future reference.
@@ -48,28 +48,28 @@ namespace ApexSharp.ApexParser.Tests.Parser
             void ParseAndValidate(string text)
             {
                 var cd = Apex.ParseClass(text);
-                Assert.AreEqual("ClassOne", cd.Identifier);
-                Assert.AreEqual(1, cd.Methods.Count);
+                Assert.That(cd.Identifier, Is.EqualTo("ClassOne"));
+                Assert.That(cd.Methods.Count, Is.EqualTo(1));
 
                 var md = cd.Methods[0];
-                Assert.AreEqual("CallClassTwo", md.Identifier);
-                Assert.False(md.LeadingComments.Any());
-                Assert.False(md.Annotations.Any());
-                Assert.AreEqual(1, md.Modifiers.Count);
-                Assert.AreEqual("public", md.Modifiers[0]);
-                Assert.AreEqual("void", md.ReturnType.Identifier);
+                Assert.That(md.Identifier, Is.EqualTo("CallClassTwo"));
+                Assert.That(md.LeadingComments.Any(), Is.False);
+                Assert.That(md.Annotations.Any(), Is.False);
+                Assert.That(md.Modifiers.Count, Is.EqualTo(1));
+                Assert.That(md.Modifiers[0], Is.EqualTo("public"));
+                Assert.That(md.ReturnType.Identifier, Is.EqualTo("void"));
 
                 var block = md.Body as BlockSyntax;
-                Assert.NotNull(block);
-                Assert.AreEqual(2, block.Statements.Count);
+                Assert.That(block, Is.Not.Null);
+                Assert.That(block.Statements.Count, Is.EqualTo(2));
 
                 var varDecl = block.Statements[0] as VariableDeclarationSyntax;
-                Assert.NotNull(varDecl);
-                Assert.AreEqual("ClassTwo", varDecl.Type.Identifier);
-                Assert.AreEqual(1, varDecl.Variables.Count);
-                Assert.AreEqual("classTwo", varDecl.Variables[0].Identifier);
-                Assert.AreEqual("new ClassTwo()", varDecl.Variables[0].Expression.ExpressionString);
-                Assert.AreEqual("System.debug('Test')", block.Statements[1].Body);
+                Assert.That(varDecl, Is.Not.Null);
+                Assert.That(varDecl.Type.Identifier, Is.EqualTo("ClassTwo"));
+                Assert.That(varDecl.Variables.Count, Is.EqualTo(1));
+                Assert.That(varDecl.Variables[0].Identifier, Is.EqualTo("classTwo"));
+                Assert.That(varDecl.Variables[0].Expression.ExpressionString, Is.EqualTo("new ClassTwo()"));
+                Assert.That(block.Statements[1].Body, Is.EqualTo("System.debug('Test')"));
             }
         }
 
@@ -82,34 +82,34 @@ namespace ApexSharp.ApexParser.Tests.Parser
             void ParseAndValidate(string text)
             {
                 var cd = Apex.ParseClass(text);
-                Assert.AreEqual("ClassTwo", cd.Identifier);
-                Assert.False(cd.Methods.Any());
-                Assert.AreEqual(2, cd.Constructors.Count);
+                Assert.That(cd.Identifier, Is.EqualTo("ClassTwo"));
+                Assert.That(cd.Methods.Any(), Is.False);
+                Assert.That(cd.Constructors.Count, Is.EqualTo(2));
 
                 var md = cd.Constructors[0];
-                Assert.AreEqual("ClassTwo", md.Identifier);
-                Assert.False(md.LeadingComments.Any());
-                Assert.False(md.Annotations.Any());
-                Assert.AreEqual(1, md.Modifiers.Count);
-                Assert.AreEqual("public", md.Modifiers[0]);
-                Assert.AreEqual("ClassTwo", md.ReturnType.Identifier);
+                Assert.That(md.Identifier, Is.EqualTo("ClassTwo"));
+                Assert.That(md.LeadingComments.Any(), Is.False);
+                Assert.That(md.Annotations.Any(), Is.False);
+                Assert.That(md.Modifiers.Count, Is.EqualTo(1));
+                Assert.That(md.Modifiers[0], Is.EqualTo("public"));
+                Assert.That(md.ReturnType.Identifier, Is.EqualTo("ClassTwo"));
 
                 var block = md.Body;
-                Assert.NotNull(block);
-                Assert.AreEqual(1, block.Statements.Count);
-                Assert.AreEqual("System.debug('Test')", block.Statements[0].Body);
+                Assert.That(block, Is.Not.Null);
+                Assert.That(block.Statements.Count, Is.EqualTo(1));
+                Assert.That(block.Statements[0].Body, Is.EqualTo("System.debug('Test')"));
 
                 md = cd.Constructors[1];
-                Assert.AreEqual("ClassTwo", md.Identifier);
-                Assert.False(md.LeadingComments.Any());
-                Assert.False(md.Annotations.Any());
-                Assert.AreEqual(1, md.Modifiers.Count);
-                Assert.AreEqual("public", md.Modifiers[0]);
-                Assert.AreEqual("ClassTwo", md.ReturnType.Identifier);
+                Assert.That(md.Identifier, Is.EqualTo("ClassTwo"));
+                Assert.That(md.LeadingComments.Any(), Is.False);
+                Assert.That(md.Annotations.Any(), Is.False);
+                Assert.That(md.Modifiers.Count, Is.EqualTo(1));
+                Assert.That(md.Modifiers[0], Is.EqualTo("public"));
+                Assert.That(md.ReturnType.Identifier, Is.EqualTo("ClassTwo"));
 
                 block = md.Body;
-                Assert.NotNull(block);
-                Assert.False(block.Statements.Any());
+                Assert.That(block, Is.Not.Null);
+                Assert.That(block.Statements.Any(), Is.False);
             }
         }
 
@@ -122,66 +122,66 @@ namespace ApexSharp.ApexParser.Tests.Parser
             void ParseAndValidate(string text)
             {
                 var cd = Apex.ParseClass(text);
-                Assert.AreEqual("ClassTwo", cd.Identifier);
-                Assert.AreEqual(2, cd.Constructors.Count);
-                Assert.AreEqual(1, cd.Methods.Count);
+                Assert.That(cd.Identifier, Is.EqualTo("ClassTwo"));
+                Assert.That(cd.Constructors.Count, Is.EqualTo(2));
+                Assert.That(cd.Methods.Count, Is.EqualTo(1));
 
                 var cc = cd.Constructors[0];
-                Assert.AreEqual("ClassTwo", cc.Identifier);
-                Assert.False(cc.LeadingComments.Any());
-                Assert.False(cc.Annotations.Any());
-                Assert.False(cc.Parameters.Any());
-                Assert.AreEqual(1, cc.Modifiers.Count);
-                Assert.AreEqual("public", cc.Modifiers[0]);
-                Assert.AreEqual("ClassTwo", cc.ReturnType.Identifier);
+                Assert.That(cc.Identifier, Is.EqualTo("ClassTwo"));
+                Assert.That(cc.LeadingComments.Any(), Is.False);
+                Assert.That(cc.Annotations.Any(), Is.False);
+                Assert.That(cc.Parameters.Any(), Is.False);
+                Assert.That(cc.Modifiers.Count, Is.EqualTo(1));
+                Assert.That(cc.Modifiers[0], Is.EqualTo("public"));
+                Assert.That(cc.ReturnType.Identifier, Is.EqualTo("ClassTwo"));
 
                 var block = cc.Body;
-                Assert.NotNull(block);
-                Assert.AreEqual(1, block.Statements.Count);
-                Assert.AreEqual("System.debug('Test')", block.Statements[0].Body);
-                Assert.AreEqual(1, block.Statements[0].LeadingComments.Count);
-                Assert.AreEqual("constructor", block.Statements[0].LeadingComments[0].Trim());
+                Assert.That(block, Is.Not.Null);
+                Assert.That(block.Statements.Count, Is.EqualTo(1));
+                Assert.That(block.Statements[0].Body, Is.EqualTo("System.debug('Test')"));
+                Assert.That(block.Statements[0].LeadingComments.Count, Is.EqualTo(1));
+                Assert.That(block.Statements[0].LeadingComments[0].Trim(), Is.EqualTo("constructor"));
 
                 cc = cd.Constructors[1];
-                Assert.AreEqual("ClassTwo", cc.Identifier);
-                Assert.False(cc.LeadingComments.Any());
-                Assert.False(cc.Annotations.Any());
-                Assert.AreEqual(1, cc.Modifiers.Count);
-                Assert.AreEqual("public", cc.Modifiers[0]);
-                Assert.AreEqual("ClassTwo", cc.ReturnType.Identifier);
-                Assert.AreEqual(1, cc.Parameters.Count);
-                Assert.AreEqual("String", cc.Parameters[0].Type.Identifier);
-                Assert.AreEqual("vin", cc.Parameters[0].Identifier);
+                Assert.That(cc.Identifier, Is.EqualTo("ClassTwo"));
+                Assert.That(cc.LeadingComments.Any(), Is.False);
+                Assert.That(cc.Annotations.Any(), Is.False);
+                Assert.That(cc.Modifiers.Count, Is.EqualTo(1));
+                Assert.That(cc.Modifiers[0], Is.EqualTo("public"));
+                Assert.That(cc.ReturnType.Identifier, Is.EqualTo("ClassTwo"));
+                Assert.That(cc.Parameters.Count, Is.EqualTo(1));
+                Assert.That(cc.Parameters[0].Type.Identifier, Is.EqualTo("String"));
+                Assert.That(cc.Parameters[0].Identifier, Is.EqualTo("vin"));
 
                 block = cc.Body;
-                Assert.NotNull(block);
-                Assert.False(block.Statements.Any());
-                Assert.AreEqual(2, block.InnerComments.Count);
-                Assert.AreEqual("another constructor", block.InnerComments[0].Trim());
-                Assert.AreEqual("with a lot of misplaced comments", block.InnerComments[1].Trim());
+                Assert.That(block, Is.Not.Null);
+                Assert.That(block.Statements.Any(), Is.False);
+                Assert.That(block.InnerComments.Count, Is.EqualTo(2));
+                Assert.That(block.InnerComments[0].Trim(), Is.EqualTo("another constructor"));
+                Assert.That(block.InnerComments[1].Trim(), Is.EqualTo("with a lot of misplaced comments"));
 
                 var mp = cc.Parameters[0];
-                Assert.AreEqual("String", mp.Type.Identifier);
-                Assert.False(mp.Type.TypeParameters.Any());
-                Assert.AreEqual("vin", mp.Identifier);
+                Assert.That(mp.Type.Identifier, Is.EqualTo("String"));
+                Assert.That(mp.Type.TypeParameters.Any(), Is.False);
+                Assert.That(mp.Identifier, Is.EqualTo("vin"));
 
                 var md = cd.Methods[0];
-                Assert.AreEqual("Hello", md.Identifier);
-                Assert.AreEqual(1, md.LeadingComments.Count);
+                Assert.That(md.Identifier, Is.EqualTo("Hello"));
+                Assert.That(md.LeadingComments.Count, Is.EqualTo(1));
                 CompareIgnoreFormatting(@"
                 * This  is a comment line one
                 * This is a comment // line two", md.LeadingComments[0]);
 
-                Assert.False(md.Annotations.Any());
-                Assert.False(md.Parameters.Any());
-                Assert.AreEqual(1, md.Modifiers.Count);
-                Assert.AreEqual("public", md.Modifiers[0]);
-                Assert.AreEqual("void", md.ReturnType.Identifier);
+                Assert.That(md.Annotations.Any(), Is.False);
+                Assert.That(md.Parameters.Any(), Is.False);
+                Assert.That(md.Modifiers.Count, Is.EqualTo(1));
+                Assert.That(md.Modifiers[0], Is.EqualTo("public"));
+                Assert.That(md.ReturnType.Identifier, Is.EqualTo("void"));
 
                 block = md.Body;
-                Assert.NotNull(block);
-                Assert.AreEqual(1, block.Statements.Count);
-                Assert.AreEqual("System.debug('Hello')", block.Statements[0].Body);
+                Assert.That(block, Is.Not.Null);
+                Assert.That(block.Statements.Count, Is.EqualTo(1));
+                Assert.That(block.Statements[0].Body, Is.EqualTo("System.debug('Hello')"));
             }
         }
 
@@ -189,101 +189,101 @@ namespace ApexSharp.ApexParser.Tests.Parser
         public void Demo2IsParsed()
         {
             var cd = Apex.ParseClass(Demo2);
-            Assert.AreEqual("Demo2", cd.Identifier);
-            Assert.AreEqual(1, cd.Methods.Count);
+            Assert.That(cd.Identifier, Is.EqualTo("Demo2"));
+            Assert.That(cd.Methods.Count, Is.EqualTo(1));
 
             var md = cd.Methods[0];
-            Assert.AreEqual("MethodOne", md.Identifier);
-            Assert.False(md.LeadingComments.Any());
-            Assert.False(md.Annotations.Any());
-            Assert.AreEqual(1, md.Modifiers.Count);
-            Assert.AreEqual("public", md.Modifiers[0]);
-            Assert.AreEqual("void", md.ReturnType.Identifier);
+            Assert.That(md.Identifier, Is.EqualTo("MethodOne"));
+            Assert.That(md.LeadingComments.Any(), Is.False);
+            Assert.That(md.Annotations.Any(), Is.False);
+            Assert.That(md.Modifiers.Count, Is.EqualTo(1));
+            Assert.That(md.Modifiers[0], Is.EqualTo("public"));
+            Assert.That(md.ReturnType.Identifier, Is.EqualTo("void"));
 
             var block = md.Body as BlockSyntax;
-            Assert.NotNull(block);
-            Assert.AreEqual(1, block.Statements.Count);
+            Assert.That(block, Is.Not.Null);
+            Assert.That(block.Statements.Count, Is.EqualTo(1));
 
             var ifstmt = block.Statements[0] as IfStatementSyntax;
-            Assert.NotNull(ifstmt);
-            Assert.AreEqual("x == 5", ifstmt.Expression.ExpressionString);
-            Assert.NotNull(ifstmt.ThenStatement);
-            Assert.NotNull(ifstmt.ElseStatement);
+            Assert.That(ifstmt, Is.Not.Null);
+            Assert.That(ifstmt.Expression.ExpressionString, Is.EqualTo("x == 5"));
+            Assert.That(ifstmt.ThenStatement, Is.Not.Null);
+            Assert.That(ifstmt.ElseStatement, Is.Not.Null);
 
             block = ifstmt.ThenStatement as BlockSyntax;
-            Assert.NotNull(block);
-            Assert.AreEqual(4, block.Statements.Count);
-            Assert.AreEqual("Console.WriteLine(1)", block.Statements[0].Body);
-            Assert.AreEqual("Console.WriteLine(2)", block.Statements[2].Body);
-            Assert.AreEqual("Console.WriteLine(3)", block.Statements[3].Body);
+            Assert.That(block, Is.Not.Null);
+            Assert.That(block.Statements.Count, Is.EqualTo(4));
+            Assert.That(block.Statements[0].Body, Is.EqualTo("Console.WriteLine(1)"));
+            Assert.That(block.Statements[2].Body, Is.EqualTo("Console.WriteLine(2)"));
+            Assert.That(block.Statements[3].Body, Is.EqualTo("Console.WriteLine(3)"));
 
             var innerIf = block.Statements[1] as IfStatementSyntax;
-            Assert.NotNull(innerIf);
-            Assert.AreEqual("x == 8", innerIf.Expression.ExpressionString);
-            Assert.NotNull(innerIf.ThenStatement);
-            Assert.Null(innerIf.ElseStatement);
+            Assert.That(innerIf, Is.Not.Null);
+            Assert.That(innerIf.Expression.ExpressionString, Is.EqualTo("x == 8"));
+            Assert.That(innerIf.ThenStatement, Is.Not.Null);
+            Assert.That(innerIf.ElseStatement, Is.Null);
 
             block = innerIf.ThenStatement as BlockSyntax;
-            Assert.NotNull(block);
-            Assert.AreEqual(1, block.Statements.Count);
-            Assert.AreEqual("Console.WriteLine(8)", block.Statements[0].Body);
+            Assert.That(block, Is.Not.Null);
+            Assert.That(block.Statements.Count, Is.EqualTo(1));
+            Assert.That(block.Statements[0].Body, Is.EqualTo("Console.WriteLine(8)"));
 
             ifstmt = ifstmt.ElseStatement as IfStatementSyntax;
-            Assert.NotNull(ifstmt);
-            Assert.NotNull(ifstmt.ThenStatement);
-            Assert.NotNull(ifstmt.ElseStatement);
+            Assert.That(ifstmt, Is.Not.Null);
+            Assert.That(ifstmt.ThenStatement, Is.Not.Null);
+            Assert.That(ifstmt.ElseStatement, Is.Not.Null);
 
             block = ifstmt.ThenStatement as BlockSyntax;
-            Assert.NotNull(block);
-            Assert.AreEqual(1, block.Statements.Count);
-            Assert.AreEqual("Console.WriteLine(6)", block.Statements[0].Body);
+            Assert.That(block, Is.Not.Null);
+            Assert.That(block.Statements.Count, Is.EqualTo(1));
+            Assert.That(block.Statements[0].Body, Is.EqualTo("Console.WriteLine(6)"));
 
             block = ifstmt.ElseStatement as BlockSyntax;
-            Assert.NotNull(block);
-            Assert.AreEqual(1, block.Statements.Count);
-            Assert.AreEqual("Console.WriteLine(7)", block.Statements[0].Body);
+            Assert.That(block, Is.Not.Null);
+            Assert.That(block.Statements.Count, Is.EqualTo(1));
+            Assert.That(block.Statements[0].Body, Is.EqualTo("Console.WriteLine(7)"));
         }
 
         [Test(Description = @"SalesForceApexSharp\src\classes\Demo.cls")]
         public void DemoIsParsed()
         {
             var cd = Apex.ParseClass(Demo);
-            Assert.AreEqual("Demo", cd.Identifier);
-            Assert.AreEqual(1, cd.Methods.Count);
+            Assert.That(cd.Identifier, Is.EqualTo("Demo"));
+            Assert.That(cd.Methods.Count, Is.EqualTo(1));
 
             var md = cd.Methods[0];
-            Assert.AreEqual("RunContactDemo", md.Identifier);
-            Assert.False(md.LeadingComments.Any());
-            Assert.False(md.Annotations.Any());
-            Assert.AreEqual(2, md.Modifiers.Count);
-            Assert.AreEqual("public", md.Modifiers[0]);
-            Assert.AreEqual("static", md.Modifiers[1]);
-            Assert.AreEqual("void", md.ReturnType.Identifier);
+            Assert.That(md.Identifier, Is.EqualTo("RunContactDemo"));
+            Assert.That(md.LeadingComments.Any(), Is.False);
+            Assert.That(md.Annotations.Any(), Is.False);
+            Assert.That(md.Modifiers.Count, Is.EqualTo(2));
+            Assert.That(md.Modifiers[0], Is.EqualTo("public"));
+            Assert.That(md.Modifiers[1], Is.EqualTo("static"));
+            Assert.That(md.ReturnType.Identifier, Is.EqualTo("void"));
 
             var block = md.Body as BlockSyntax;
-            Assert.NotNull(block);
-            Assert.AreEqual(11, block.Statements.Count);
+            Assert.That(block, Is.Not.Null);
+            Assert.That(block.Statements.Count, Is.EqualTo(11));
 
             var forStmt = block.Statements[4] as ForEachStatementSyntax;
-            Assert.NotNull(forStmt);
-            Assert.AreEqual("Contact", forStmt.Type.Identifier);
-            Assert.AreEqual("c", forStmt.Identifier);
-            Assert.AreEqual("contacts", forStmt.Expression.ExpressionString);
+            Assert.That(forStmt, Is.Not.Null);
+            Assert.That(forStmt.Type.Identifier, Is.EqualTo("Contact"));
+            Assert.That(forStmt.Identifier, Is.EqualTo("c"));
+            Assert.That(forStmt.Expression.ExpressionString, Is.EqualTo("contacts"));
             var loopBody = forStmt.Statement as BlockSyntax;
-            Assert.NotNull(loopBody);
-            Assert.AreEqual(2, loopBody.Statements.Count);
-            Assert.AreEqual("System.debug(c.Email)", loopBody.Statements[0].Body);
-            Assert.AreEqual("c.Email = 'new@new.com'", loopBody.Statements[1].Body);
+            Assert.That(loopBody, Is.Not.Null);
+            Assert.That(loopBody.Statements.Count, Is.EqualTo(2));
+            Assert.That(loopBody.Statements[0].Body, Is.EqualTo("System.debug(c.Email)"));
+            Assert.That(loopBody.Statements[1].Body, Is.EqualTo("c.Email = 'new@new.com'"));
 
             var ifStmt = block.Statements[10] as IfStatementSyntax;
-            Assert.NotNull(ifStmt);
-            Assert.NotNull(ifStmt.ThenStatement);
-            Assert.Null(ifStmt.ElseStatement);
+            Assert.That(ifStmt, Is.Not.Null);
+            Assert.That(ifStmt.ThenStatement, Is.Not.Null);
+            Assert.That(ifStmt.ElseStatement, Is.Null);
 
             block = ifStmt.ThenStatement as BlockSyntax;
-            Assert.NotNull(block);
-            Assert.AreEqual(1, block.Statements.Count);
-            Assert.AreEqual("System.debug('Del Worked')", block.Statements[0].Body);
+            Assert.That(block, Is.Not.Null);
+            Assert.That(block.Statements.Count, Is.EqualTo(1));
+            Assert.That(block.Statements[0].Body, Is.EqualTo("System.debug('Del Worked')"));
         }
 
         [Test(Description = @"SalesForceApexSharp\src\classes\CustomerDto.cls")]
@@ -295,49 +295,49 @@ namespace ApexSharp.ApexParser.Tests.Parser
             void ParseAndValidate(string text)
             {
                 var cd = Apex.ParseClass(text);
-                Assert.False(cd.Annotations.Any());
-                Assert.AreEqual("CustomerDto", cd.Identifier);
-                Assert.AreEqual(1, cd.Modifiers.Count);
-                Assert.AreEqual("public", cd.Modifiers[0]);
-                Assert.AreEqual(3, cd.Properties.Count);
+                Assert.That(cd.Annotations.Any(), Is.False);
+                Assert.That(cd.Identifier, Is.EqualTo("CustomerDto"));
+                Assert.That(cd.Modifiers.Count, Is.EqualTo(1));
+                Assert.That(cd.Modifiers[0], Is.EqualTo("public"));
+                Assert.That(cd.Properties.Count, Is.EqualTo(3));
 
                 var pd = cd.Properties[0];
-                Assert.False(pd.Annotations.Any());
-                Assert.AreEqual(1, pd.Modifiers.Count);
-                Assert.AreEqual("public", pd.Modifiers[0]);
-                Assert.AreEqual("String", pd.Type.Identifier);
-                Assert.AreEqual("make", pd.Identifier);
+                Assert.That(pd.Annotations.Any(), Is.False);
+                Assert.That(pd.Modifiers.Count, Is.EqualTo(1));
+                Assert.That(pd.Modifiers[0], Is.EqualTo("public"));
+                Assert.That(pd.Type.Identifier, Is.EqualTo("String"));
+                Assert.That(pd.Identifier, Is.EqualTo("make"));
 
                 pd = cd.Properties[1];
-                Assert.False(pd.Annotations.Any());
-                Assert.AreEqual(1, pd.Modifiers.Count);
-                Assert.AreEqual("public", pd.Modifiers[0]);
-                Assert.AreEqual("String", pd.Type.Identifier);
-                Assert.AreEqual("year", pd.Identifier);
+                Assert.That(pd.Annotations.Any(), Is.False);
+                Assert.That(pd.Modifiers.Count, Is.EqualTo(1));
+                Assert.That(pd.Modifiers[0], Is.EqualTo("public"));
+                Assert.That(pd.Type.Identifier, Is.EqualTo("String"));
+                Assert.That(pd.Identifier, Is.EqualTo("year"));
 
                 pd = cd.Properties[2];
-                Assert.False(pd.Annotations.Any());
-                Assert.AreEqual(1, pd.Modifiers.Count);
-                Assert.AreEqual("public", pd.Modifiers[0]);
-                Assert.AreEqual("User", pd.Type.Identifier);
-                Assert.AreEqual(1, pd.Type.Namespaces.Count);
-                Assert.AreEqual("CustomerDto", pd.Type.Namespaces[0]);
-                Assert.AreEqual("user", pd.Identifier);
+                Assert.That(pd.Annotations.Any(), Is.False);
+                Assert.That(pd.Modifiers.Count, Is.EqualTo(1));
+                Assert.That(pd.Modifiers[0], Is.EqualTo("public"));
+                Assert.That(pd.Type.Identifier, Is.EqualTo("User"));
+                Assert.That(pd.Type.Namespaces.Count, Is.EqualTo(1));
+                Assert.That(pd.Type.Namespaces[0], Is.EqualTo("CustomerDto"));
+                Assert.That(pd.Identifier, Is.EqualTo("user"));
 
-                Assert.AreEqual(1, cd.InnerClasses.Count);
+                Assert.That(cd.InnerClasses.Count, Is.EqualTo(1));
                 cd = cd.InnerClasses[0];
-                Assert.AreEqual("User", cd.Identifier);
-                Assert.False(cd.Annotations.Any());
-                Assert.AreEqual(1, cd.Modifiers.Count);
-                Assert.AreEqual("public", cd.Modifiers[0]);
-                Assert.AreEqual(1, cd.Properties.Count);
+                Assert.That(cd.Identifier, Is.EqualTo("User"));
+                Assert.That(cd.Annotations.Any(), Is.False);
+                Assert.That(cd.Modifiers.Count, Is.EqualTo(1));
+                Assert.That(cd.Modifiers[0], Is.EqualTo("public"));
+                Assert.That(cd.Properties.Count, Is.EqualTo(1));
 
                 pd = cd.Properties[0];
-                Assert.False(pd.Annotations.Any());
-                Assert.AreEqual(1, pd.Modifiers.Count);
-                Assert.AreEqual("public", pd.Modifiers[0]);
-                Assert.AreEqual("String", pd.Type.Identifier);
-                Assert.AreEqual("userName", pd.Identifier);
+                Assert.That(pd.Annotations.Any(), Is.False);
+                Assert.That(pd.Modifiers.Count, Is.EqualTo(1));
+                Assert.That(pd.Modifiers[0], Is.EqualTo("public"));
+                Assert.That(pd.Type.Identifier, Is.EqualTo("String"));
+                Assert.That(pd.Identifier, Is.EqualTo("userName"));
             }
         }
 
@@ -345,793 +345,793 @@ namespace ApexSharp.ApexParser.Tests.Parser
         public void ForIfWhileLoopsAreParsed()
         {
             var cd = Apex.ParseClass(ForIfWhile);
-            Assert.False(cd.Annotations.Any());
-            Assert.AreEqual("ForIfWhile", cd.Identifier);
-            Assert.AreEqual(2, cd.Modifiers.Count);
-            Assert.AreEqual("public", cd.Modifiers[0]);
-            Assert.AreEqual("with sharing", cd.Modifiers[1]);
-            Assert.AreEqual(5, cd.Methods.Count);
-            Assert.False(cd.Properties.Any());
+            Assert.That(cd.Annotations.Any(), Is.False);
+            Assert.That(cd.Identifier, Is.EqualTo("ForIfWhile"));
+            Assert.That(cd.Modifiers.Count, Is.EqualTo(2));
+            Assert.That(cd.Modifiers[0], Is.EqualTo("public"));
+            Assert.That(cd.Modifiers[1], Is.EqualTo("with sharing"));
+            Assert.That(cd.Methods.Count, Is.EqualTo(5));
+            Assert.That(cd.Properties.Any(), Is.False);
 
             var md = cd.Methods[0];
-            Assert.AreEqual("MethodIfClean", md.Identifier);
-            Assert.AreEqual("void", md.ReturnType.Identifier);
-            Assert.False(md.Annotations.Any());
-            Assert.False(md.Parameters.Any());
+            Assert.That(md.Identifier, Is.EqualTo("MethodIfClean"));
+            Assert.That(md.ReturnType.Identifier, Is.EqualTo("void"));
+            Assert.That(md.Annotations.Any(), Is.False);
+            Assert.That(md.Parameters.Any(), Is.False);
             var block = md.Body as BlockSyntax;
-            Assert.NotNull(block);
-            Assert.AreEqual(3, block.Statements.Count);
+            Assert.That(block, Is.Not.Null);
+            Assert.That(block.Statements.Count, Is.EqualTo(3));
 
             md = cd.Methods[1];
-            Assert.AreEqual("MethodForTraditional", md.Identifier);
-            Assert.AreEqual("void", md.ReturnType.Identifier);
-            Assert.False(md.Annotations.Any());
-            Assert.False(md.Parameters.Any());
+            Assert.That(md.Identifier, Is.EqualTo("MethodForTraditional"));
+            Assert.That(md.ReturnType.Identifier, Is.EqualTo("void"));
+            Assert.That(md.Annotations.Any(), Is.False);
+            Assert.That(md.Parameters.Any(), Is.False);
             block = md.Body as BlockSyntax;
-            Assert.NotNull(block);
-            Assert.AreEqual(1, block.Statements.Count);
+            Assert.That(block, Is.Not.Null);
+            Assert.That(block.Statements.Count, Is.EqualTo(1));
 
             var forStmt = block.Statements[0] as ForStatementSyntax;
-            Assert.NotNull(forStmt);
-            Assert.NotNull(forStmt.Declaration);
-            Assert.AreEqual("Integer", forStmt.Declaration.Type.Identifier);
-            Assert.AreEqual(2, forStmt.Declaration.Variables.Count);
-            Assert.AreEqual("i", forStmt.Declaration.Variables[0].Identifier);
-            Assert.AreEqual("0", forStmt.Declaration.Variables[0].Expression.ExpressionString);
-            Assert.AreEqual("j", forStmt.Declaration.Variables[1].Identifier);
-            Assert.AreEqual("0", forStmt.Declaration.Variables[1].Expression.ExpressionString);
-            Assert.AreEqual("i < 10", forStmt.Condition.ExpressionString);
-            Assert.NotNull(forStmt.Incrementors);
-            Assert.AreEqual(1, forStmt.Incrementors.Count);
-            Assert.AreEqual("i++", forStmt.Incrementors[0].ExpressionString);
+            Assert.That(forStmt, Is.Not.Null);
+            Assert.That(forStmt.Declaration, Is.Not.Null);
+            Assert.That(forStmt.Declaration.Type.Identifier, Is.EqualTo("Integer"));
+            Assert.That(forStmt.Declaration.Variables.Count, Is.EqualTo(2));
+            Assert.That(forStmt.Declaration.Variables[0].Identifier, Is.EqualTo("i"));
+            Assert.That(forStmt.Declaration.Variables[0].Expression.ExpressionString, Is.EqualTo("0"));
+            Assert.That(forStmt.Declaration.Variables[1].Identifier, Is.EqualTo("j"));
+            Assert.That(forStmt.Declaration.Variables[1].Expression.ExpressionString, Is.EqualTo("0"));
+            Assert.That(forStmt.Condition.ExpressionString, Is.EqualTo("i < 10"));
+            Assert.That(forStmt.Incrementors, Is.Not.Null);
+            Assert.That(forStmt.Incrementors.Count, Is.EqualTo(1));
+            Assert.That(forStmt.Incrementors[0].ExpressionString, Is.EqualTo("i++"));
 
             block = forStmt.Statement as BlockSyntax;
-            Assert.NotNull(block);
-            Assert.AreEqual(1, block.Statements.Count);
-            Assert.AreEqual("System.debug (i + 1)", block.Statements[0].Body);
+            Assert.That(block, Is.Not.Null);
+            Assert.That(block.Statements.Count, Is.EqualTo(1));
+            Assert.That(block.Statements[0].Body, Is.EqualTo("System.debug (i + 1)"));
 
             md = cd.Methods[2];
-            Assert.AreEqual("MethodForIteration", md.Identifier);
-            Assert.AreEqual("void", md.ReturnType.Identifier);
-            Assert.False(md.Annotations.Any());
-            Assert.False(md.Parameters.Any());
+            Assert.That(md.Identifier, Is.EqualTo("MethodForIteration"));
+            Assert.That(md.ReturnType.Identifier, Is.EqualTo("void"));
+            Assert.That(md.Annotations.Any(), Is.False);
+            Assert.That(md.Parameters.Any(), Is.False);
             block = md.Body as BlockSyntax;
-            Assert.NotNull(block);
-            Assert.AreEqual(2, block.Statements.Count);
+            Assert.That(block, Is.Not.Null);
+            Assert.That(block.Statements.Count, Is.EqualTo(2));
 
             var forEachStmt = block.Statements[1] as ForEachStatementSyntax;
-            Assert.NotNull(forEachStmt);
-            Assert.AreEqual("Integer", forEachStmt.Type.Identifier);
-            Assert.AreEqual("i", forEachStmt.Identifier);
-            Assert.AreEqual("myInts", forEachStmt.Expression.ExpressionString);
+            Assert.That(forEachStmt, Is.Not.Null);
+            Assert.That(forEachStmt.Type.Identifier, Is.EqualTo("Integer"));
+            Assert.That(forEachStmt.Identifier, Is.EqualTo("i"));
+            Assert.That(forEachStmt.Expression.ExpressionString, Is.EqualTo("myInts"));
             block = forEachStmt.Statement as BlockSyntax;
-            Assert.NotNull(block);
-            Assert.AreEqual(1, block.Statements.Count);
-            Assert.AreEqual("System.debug (i)", block.Statements[0].Body);
+            Assert.That(block, Is.Not.Null);
+            Assert.That(block.Statements.Count, Is.EqualTo(1));
+            Assert.That(block.Statements[0].Body, Is.EqualTo("System.debug (i)"));
 
             md = cd.Methods[3];
-            Assert.AreEqual("MethodDo", md.Identifier);
-            Assert.AreEqual("void", md.ReturnType.Identifier);
-            Assert.False(md.Annotations.Any());
-            Assert.False(md.Parameters.Any());
+            Assert.That(md.Identifier, Is.EqualTo("MethodDo"));
+            Assert.That(md.ReturnType.Identifier, Is.EqualTo("void"));
+            Assert.That(md.Annotations.Any(), Is.False);
+            Assert.That(md.Parameters.Any(), Is.False);
             block = md.Body as BlockSyntax;
-            Assert.NotNull(block);
-            Assert.AreEqual(2, block.Statements.Count);
+            Assert.That(block, Is.Not.Null);
+            Assert.That(block.Statements.Count, Is.EqualTo(2));
 
             md = cd.Methods[4];
-            Assert.AreEqual("MethodWhile", md.Identifier);
-            Assert.AreEqual("void", md.ReturnType.Identifier);
-            Assert.False(md.Annotations.Any());
-            Assert.False(md.Parameters.Any());
+            Assert.That(md.Identifier, Is.EqualTo("MethodWhile"));
+            Assert.That(md.ReturnType.Identifier, Is.EqualTo("void"));
+            Assert.That(md.Annotations.Any(), Is.False);
+            Assert.That(md.Parameters.Any(), Is.False);
             block = md.Body as BlockSyntax;
-            Assert.NotNull(block);
-            Assert.AreEqual(2, block.Statements.Count);
+            Assert.That(block, Is.Not.Null);
+            Assert.That(block.Statements.Count, Is.EqualTo(2));
         }
 
         [Test(Description = @"SalesForceApexSharp\src\classes\DataAccessDemo.cls")]
         public void DataAccessDemoIsParsed()
         {
             var cd = Apex.ParseClass(DataAccessDemo);
-            Assert.False(cd.Annotations.Any());
-            Assert.AreEqual("DataAccessDemo", cd.Identifier);
-            Assert.AreEqual(2, cd.Modifiers.Count);
-            Assert.AreEqual("public", cd.Modifiers[0]);
-            Assert.AreEqual("with sharing", cd.Modifiers[1]);
-            Assert.AreEqual(1, cd.Constructors.Count);
-            Assert.AreEqual(1, cd.Methods.Count);
-            Assert.False(cd.Properties.Any());
-            Assert.AreEqual(1, cd.Fields.Count);
+            Assert.That(cd.Annotations.Any(), Is.False);
+            Assert.That(cd.Identifier, Is.EqualTo("DataAccessDemo"));
+            Assert.That(cd.Modifiers.Count, Is.EqualTo(2));
+            Assert.That(cd.Modifiers[0], Is.EqualTo("public"));
+            Assert.That(cd.Modifiers[1], Is.EqualTo("with sharing"));
+            Assert.That(cd.Constructors.Count, Is.EqualTo(1));
+            Assert.That(cd.Methods.Count, Is.EqualTo(1));
+            Assert.That(cd.Properties.Any(), Is.False);
+            Assert.That(cd.Fields.Count, Is.EqualTo(1));
 
             var fd = cd.Fields[0];
-            Assert.False(fd.Annotations.Any());
-            Assert.False(fd.LeadingComments.Any());
-            Assert.AreEqual(1, fd.Modifiers.Count);
-            Assert.AreEqual("private", fd.Modifiers[0]);
-            Assert.AreEqual("DataAccessLayerI", fd.Type.Identifier);
-            Assert.AreEqual(1, fd.Fields.Count);
-            Assert.AreEqual("dl", fd.Fields[0].Identifier);
+            Assert.That(fd.Annotations.Any(), Is.False);
+            Assert.That(fd.LeadingComments.Any(), Is.False);
+            Assert.That(fd.Modifiers.Count, Is.EqualTo(1));
+            Assert.That(fd.Modifiers[0], Is.EqualTo("private"));
+            Assert.That(fd.Type.Identifier, Is.EqualTo("DataAccessLayerI"));
+            Assert.That(fd.Fields.Count, Is.EqualTo(1));
+            Assert.That(fd.Fields[0].Identifier, Is.EqualTo("dl"));
 
             var cc = cd.Constructors[0];
-            Assert.AreEqual("DataAccessDemo", cc.Identifier);
-            Assert.AreEqual("DataAccessDemo", cc.ReturnType.Identifier);
-            Assert.False(cc.Annotations.Any());
-            Assert.False(cc.Parameters.Any());
-            Assert.AreEqual(1, cc.Modifiers.Count);
-            Assert.AreEqual("public", cc.Modifiers[0]);
+            Assert.That(cc.Identifier, Is.EqualTo("DataAccessDemo"));
+            Assert.That(cc.ReturnType.Identifier, Is.EqualTo("DataAccessDemo"));
+            Assert.That(cc.Annotations.Any(), Is.False);
+            Assert.That(cc.Parameters.Any(), Is.False);
+            Assert.That(cc.Modifiers.Count, Is.EqualTo(1));
+            Assert.That(cc.Modifiers[0], Is.EqualTo("public"));
 
             var block = cc.Body;
-            Assert.NotNull(block);
-            Assert.AreEqual(1, block.Statements.Count);
+            Assert.That(block, Is.Not.Null);
+            Assert.That(block.Statements.Count, Is.EqualTo(1));
 
             var ifstmt = block.Statements[0] as IfStatementSyntax;
-            Assert.NotNull(ifstmt);
-            Assert.NotNull(ifstmt.ThenStatement as BlockSyntax);
-            Assert.NotNull(ifstmt.ElseStatement as BlockSyntax);
+            Assert.That(ifstmt, Is.Not.Null);
+            Assert.That(ifstmt.ThenStatement as BlockSyntax, Is.Not.Null);
+            Assert.That(ifstmt.ElseStatement as BlockSyntax, Is.Not.Null);
 
             var md = cd.Methods[0];
-            Assert.AreEqual("UpdateContactEmailAddress", md.Identifier);
-            Assert.AreEqual("String", md.ReturnType.Identifier);
-            Assert.False(md.Annotations.Any());
-            Assert.AreEqual(1, md.Modifiers.Count);
-            Assert.AreEqual("public", md.Modifiers[0]);
-            Assert.AreEqual(3, md.Parameters.Count);
+            Assert.That(md.Identifier, Is.EqualTo("UpdateContactEmailAddress"));
+            Assert.That(md.ReturnType.Identifier, Is.EqualTo("String"));
+            Assert.That(md.Annotations.Any(), Is.False);
+            Assert.That(md.Modifiers.Count, Is.EqualTo(1));
+            Assert.That(md.Modifiers[0], Is.EqualTo("public"));
+            Assert.That(md.Parameters.Count, Is.EqualTo(3));
         }
 
         [Test(Description = @"SalesForceApexSharp\src\classes\PropertyAndField.cls")]
         public void PropertyAndFieldIsParsed()
         {
             var cd = Apex.ParseClass(PropertyAndField);
-            Assert.AreEqual("PropertyAndField", cd.Identifier);
-            Assert.AreEqual(1, cd.LeadingComments.Count);
-            Assert.AreEqual("ClassDeclaration", cd.LeadingComments[0].Trim());
-            Assert.AreEqual(1, cd.Methods.Count);
-            Assert.AreEqual(3, cd.Properties.Count);
-            Assert.AreEqual(8, cd.Fields.Count);
+            Assert.That(cd.Identifier, Is.EqualTo("PropertyAndField"));
+            Assert.That(cd.LeadingComments.Count, Is.EqualTo(1));
+            Assert.That(cd.LeadingComments[0].Trim(), Is.EqualTo("ClassDeclaration"));
+            Assert.That(cd.Methods.Count, Is.EqualTo(1));
+            Assert.That(cd.Properties.Count, Is.EqualTo(3));
+            Assert.That(cd.Fields.Count, Is.EqualTo(8));
 
             var pd = cd.Properties[2];
-            Assert.AreEqual("DateTimeGetSetArray", pd.Identifier);
-            Assert.AreEqual("Datetime", pd.Type.Identifier);
-            Assert.False(pd.Type.TypeParameters.Any());
-            Assert.IsTrue(pd.Type.IsArray);
-            Assert.NotNull(pd.Getter);
-            Assert.NotNull(pd.Setter);
+            Assert.That(pd.Identifier, Is.EqualTo("DateTimeGetSetArray"));
+            Assert.That(pd.Type.Identifier, Is.EqualTo("Datetime"));
+            Assert.That(pd.Type.TypeParameters.Any(), Is.False);
+            Assert.That(pd.Type.IsArray, Is.True);
+            Assert.That(pd.Getter, Is.Not.Null);
+            Assert.That(pd.Setter, Is.Not.Null);
 
             var fd = cd.Fields[2];
-            Assert.AreEqual("DateTimeList", fd.Fields[0].Identifier);
-            Assert.AreEqual("List", fd.Type.Identifier);
-            Assert.AreEqual(1, fd.Type.TypeParameters.Count);
-            Assert.AreEqual("Datetime", fd.Type.TypeParameters[0].Identifier);
-            Assert.IsFalse(fd.Type.IsArray);
-            Assert.AreEqual("new List<Datetime>()", fd.Fields[0].Expression.ExpressionString);
+            Assert.That(fd.Fields[0].Identifier, Is.EqualTo("DateTimeList"));
+            Assert.That(fd.Type.Identifier, Is.EqualTo("List"));
+            Assert.That(fd.Type.TypeParameters.Count, Is.EqualTo(1));
+            Assert.That(fd.Type.TypeParameters[0].Identifier, Is.EqualTo("Datetime"));
+            Assert.That(fd.Type.IsArray, Is.False);
+            Assert.That(fd.Fields[0].Expression.ExpressionString, Is.EqualTo("new List<Datetime>()"));
 
             fd = cd.Fields[3];
-            Assert.False(fd.Annotations.Any());
-            Assert.AreEqual("DateTimeArrary", fd.Fields[0].Identifier);
-            Assert.AreEqual("Datetime", fd.Type.Identifier);
-            Assert.False(fd.Type.TypeParameters.Any());
-            Assert.IsTrue(fd.Type.IsArray);
-            Assert.AreEqual(1, fd.Modifiers.Count);
-            Assert.AreEqual("public", fd.Modifiers[0]);
-            Assert.AreEqual("new Datetime[5]", fd.Fields[0].Expression.ExpressionString);
+            Assert.That(fd.Annotations.Any(), Is.False);
+            Assert.That(fd.Fields[0].Identifier, Is.EqualTo("DateTimeArrary"));
+            Assert.That(fd.Type.Identifier, Is.EqualTo("Datetime"));
+            Assert.That(fd.Type.TypeParameters.Any(), Is.False);
+            Assert.That(fd.Type.IsArray, Is.True);
+            Assert.That(fd.Modifiers.Count, Is.EqualTo(1));
+            Assert.That(fd.Modifiers[0], Is.EqualTo("public"));
+            Assert.That(fd.Fields[0].Expression.ExpressionString, Is.EqualTo("new Datetime[5]"));
 
             fd = cd.Fields[7];
-            Assert.False(fd.Annotations.Any());
-            Assert.AreEqual("NameStaticFinal", fd.Fields[0].Identifier);
-            Assert.AreEqual("String", fd.Type.Identifier);
-            Assert.False(fd.Type.TypeParameters.Any());
-            Assert.False(fd.Type.IsArray);
-            Assert.AreEqual(3, fd.Modifiers.Count);
-            Assert.AreEqual("public", fd.Modifiers[0]);
-            Assert.AreEqual("static", fd.Modifiers[1]);
-            Assert.AreEqual("final", fd.Modifiers[2]);
-            Assert.AreEqual("'jay'", fd.Fields[0].Expression.ExpressionString);
+            Assert.That(fd.Annotations.Any(), Is.False);
+            Assert.That(fd.Fields[0].Identifier, Is.EqualTo("NameStaticFinal"));
+            Assert.That(fd.Type.Identifier, Is.EqualTo("String"));
+            Assert.That(fd.Type.TypeParameters.Any(), Is.False);
+            Assert.That(fd.Type.IsArray, Is.False);
+            Assert.That(fd.Modifiers.Count, Is.EqualTo(3));
+            Assert.That(fd.Modifiers[0], Is.EqualTo("public"));
+            Assert.That(fd.Modifiers[1], Is.EqualTo("static"));
+            Assert.That(fd.Modifiers[2], Is.EqualTo("final"));
+            Assert.That(fd.Fields[0].Expression.ExpressionString, Is.EqualTo("'jay'"));
 
             var md = cd.Methods[0];
-            Assert.AreEqual("MethodOne", md.Identifier);
-            Assert.AreEqual("void", md.ReturnType.Identifier);
-            Assert.False(md.Annotations.Any());
-            Assert.False(md.Parameters.Any());
-            Assert.AreEqual(1, md.Modifiers.Count);
-            Assert.AreEqual("public", md.Modifiers[0]);
+            Assert.That(md.Identifier, Is.EqualTo("MethodOne"));
+            Assert.That(md.ReturnType.Identifier, Is.EqualTo("void"));
+            Assert.That(md.Annotations.Any(), Is.False);
+            Assert.That(md.Parameters.Any(), Is.False);
+            Assert.That(md.Modifiers.Count, Is.EqualTo(1));
+            Assert.That(md.Modifiers[0], Is.EqualTo("public"));
 
             var block = md.Body;
-            Assert.NotNull(block);
-            Assert.AreEqual(8, block.Statements.Count);
+            Assert.That(block, Is.Not.Null);
+            Assert.That(block.Statements.Count, Is.EqualTo(8));
         }
 
         [Test(Description = @"SalesForceApexSharp\src\classes\SoqlDemo.cls")]
         public void SoqlDemoIsParsed()
         {
             var soql = Apex.ParseClass(SoqlDemo);
-            Assert.AreEqual(1, soql.Methods.Count);
-            Assert.AreEqual("void", soql.Methods[0].ReturnType.Identifier);
-            Assert.AreEqual("CrudExample", soql.Methods[0].Identifier);
+            Assert.That(soql.Methods.Count, Is.EqualTo(1));
+            Assert.That(soql.Methods[0].ReturnType.Identifier, Is.EqualTo("void"));
+            Assert.That(soql.Methods[0].Identifier, Is.EqualTo("CrudExample"));
         }
 
         [Test(Description = @"SalesForceApexSharp\src\classes\ClassAbstract.cls")]
         public void ClassAbstractIsParsed()
         {
             var cd = Apex.ParseClass(ClassAbstract);
-            Assert.AreEqual("ClassAbstract", cd.Identifier);
-            Assert.AreEqual(2, cd.Modifiers.Count);
-            Assert.AreEqual("public", cd.Modifiers[0]);
-            Assert.AreEqual("abstract", cd.Modifiers[1]);
+            Assert.That(cd.Identifier, Is.EqualTo("ClassAbstract"));
+            Assert.That(cd.Modifiers.Count, Is.EqualTo(2));
+            Assert.That(cd.Modifiers[0], Is.EqualTo("public"));
+            Assert.That(cd.Modifiers[1], Is.EqualTo("abstract"));
         }
 
         [Test(Description = @"SalesForceApexSharp\src\classes\ClassEnum.cls")]
         public void ClassEnumIsParsed()
         {
             var ed = Apex.ParseFile(ClassEnum) as EnumDeclarationSyntax;
-            Assert.AreEqual("ClassEnum", ed.Identifier);
-            Assert.AreEqual(1, ed.Modifiers.Count);
-            Assert.AreEqual("public", ed.Modifiers[0]);
+            Assert.That(ed.Identifier, Is.EqualTo("ClassEnum"));
+            Assert.That(ed.Modifiers.Count, Is.EqualTo(1));
+            Assert.That(ed.Modifiers[0], Is.EqualTo("public"));
 
-            Assert.AreEqual(3, ed.Members.Count);
-            Assert.AreEqual("America", ed.Members[0].Identifier);
-            Assert.AreEqual("Canada", ed.Members[1].Identifier);
-            Assert.AreEqual("Russia", ed.Members[2].Identifier);
+            Assert.That(ed.Members.Count, Is.EqualTo(3));
+            Assert.That(ed.Members[0].Identifier, Is.EqualTo("America"));
+            Assert.That(ed.Members[1].Identifier, Is.EqualTo("Canada"));
+            Assert.That(ed.Members[2].Identifier, Is.EqualTo("Russia"));
         }
 
         [Test(Description = @"SalesForceApexSharp\src\classes\ClassException.cls")]
         public void ClassExceptionIsParsed()
         {
             var cd = Apex.ParseClass(ClassException);
-            Assert.AreEqual("ClassException", cd.Identifier);
-            Assert.AreEqual(1, cd.Modifiers.Count);
-            Assert.AreEqual("public", cd.Modifiers[0]);
-            Assert.AreEqual("Exception", cd.BaseType.Identifier);
+            Assert.That(cd.Identifier, Is.EqualTo("ClassException"));
+            Assert.That(cd.Modifiers.Count, Is.EqualTo(1));
+            Assert.That(cd.Modifiers[0], Is.EqualTo("public"));
+            Assert.That(cd.BaseType.Identifier, Is.EqualTo("Exception"));
         }
 
         [Test(Description = @"SalesForceApexSharp\src\classes\ClassGlobal.cls")]
         public void ClassGlobalIsParsed()
         {
             var cd = Apex.ParseClass(ClassGlobal);
-            Assert.AreEqual("ClassGlobal", cd.Identifier);
-            Assert.AreEqual(1, cd.Modifiers.Count);
-            Assert.AreEqual("global", cd.Modifiers[0]);
+            Assert.That(cd.Identifier, Is.EqualTo("ClassGlobal"));
+            Assert.That(cd.Modifiers.Count, Is.EqualTo(1));
+            Assert.That(cd.Modifiers[0], Is.EqualTo("global"));
         }
 
         [Test(Description = @"SalesForceApexSharp\src\classes\ClassInterface.cls")]
         public void ClassInterfaceIsParsed()
         {
             var cd = Apex.ParseClass(ClassInterface);
-            Assert.AreEqual("ClassInterface", cd.Identifier);
-            Assert.AreEqual(1, cd.Modifiers.Count);
-            Assert.AreEqual("public", cd.Modifiers[0]);
-            Assert.AreEqual(1, cd.Interfaces.Count);
-            Assert.AreEqual("IClassInterface", cd.Interfaces[0].Identifier);
+            Assert.That(cd.Identifier, Is.EqualTo("ClassInterface"));
+            Assert.That(cd.Modifiers.Count, Is.EqualTo(1));
+            Assert.That(cd.Modifiers[0], Is.EqualTo("public"));
+            Assert.That(cd.Interfaces.Count, Is.EqualTo(1));
+            Assert.That(cd.Interfaces[0].Identifier, Is.EqualTo("IClassInterface"));
 
-            Assert.AreEqual(2, cd.Methods.Count);
-            Assert.AreEqual("ID", cd.Methods[0].ReturnType.Identifier);
-            Assert.AreEqual("GetId", cd.Methods[0].Identifier);
-            Assert.AreEqual(1, cd.Methods[0].Body.Statements.Count);
-            Assert.AreEqual("String", cd.Methods[1].ReturnType.Identifier);
-            Assert.AreEqual("GetName", cd.Methods[1].Identifier);
-            Assert.AreEqual(1, cd.Methods[0].Body.Statements.Count);
+            Assert.That(cd.Methods.Count, Is.EqualTo(2));
+            Assert.That(cd.Methods[0].ReturnType.Identifier, Is.EqualTo("ID"));
+            Assert.That(cd.Methods[0].Identifier, Is.EqualTo("GetId"));
+            Assert.That(cd.Methods[0].Body.Statements.Count, Is.EqualTo(1));
+            Assert.That(cd.Methods[1].ReturnType.Identifier, Is.EqualTo("String"));
+            Assert.That(cd.Methods[1].Identifier, Is.EqualTo("GetName"));
+            Assert.That(cd.Methods[0].Body.Statements.Count, Is.EqualTo(1));
         }
 
         [Test(Description = @"SalesForceApexSharp\src\classes\ClassInternal.cls")]
         public void ClassInternalIsParsed()
         {
             var cd = Apex.ParseClass(ClassInternal);
-            Assert.AreEqual("ClassInternal", cd.Identifier);
-            Assert.AreEqual(2, cd.Modifiers.Count);
-            Assert.AreEqual("public", cd.Modifiers[0]);
-            Assert.AreEqual("with sharing", cd.Modifiers[1]);
-            Assert.AreEqual(2, cd.InnerClasses.Count);
-            Assert.AreEqual("InternalClassOne", cd.InnerClasses[0].Identifier);
-            Assert.AreEqual("InternalClassTwo", cd.InnerClasses[1].Identifier);
+            Assert.That(cd.Identifier, Is.EqualTo("ClassInternal"));
+            Assert.That(cd.Modifiers.Count, Is.EqualTo(2));
+            Assert.That(cd.Modifiers[0], Is.EqualTo("public"));
+            Assert.That(cd.Modifiers[1], Is.EqualTo("with sharing"));
+            Assert.That(cd.InnerClasses.Count, Is.EqualTo(2));
+            Assert.That(cd.InnerClasses[0].Identifier, Is.EqualTo("InternalClassOne"));
+            Assert.That(cd.InnerClasses[1].Identifier, Is.EqualTo("InternalClassTwo"));
         }
 
         [Test(Description = @"SalesForceApexSharp\src\classes\ClassRest.cls")]
         public void ClassRestIsParsed()
         {
             var cd = Apex.ParseClass(ClassRest);
-            Assert.AreEqual("ClassRest", cd.Identifier);
-            Assert.AreEqual(1, cd.Modifiers.Count);
-            Assert.AreEqual("global", cd.Modifiers[0]);
-            Assert.AreEqual(5, cd.Methods.Count);
-            Assert.AreEqual(1, cd.Annotations.Count);
-            Assert.AreEqual("RestResource", cd.Annotations[0].Identifier);
-            Assert.AreEqual("urlMapping='/api/v1/RestDemo'", cd.Annotations[0].Parameters);
+            Assert.That(cd.Identifier, Is.EqualTo("ClassRest"));
+            Assert.That(cd.Modifiers.Count, Is.EqualTo(1));
+            Assert.That(cd.Modifiers[0], Is.EqualTo("global"));
+            Assert.That(cd.Methods.Count, Is.EqualTo(5));
+            Assert.That(cd.Annotations.Count, Is.EqualTo(1));
+            Assert.That(cd.Annotations[0].Identifier, Is.EqualTo("RestResource"));
+            Assert.That(cd.Annotations[0].Parameters, Is.EqualTo("urlMapping='/api/v1/RestDemo'"));
 
-            Assert.AreEqual(1, cd.Methods[0].Annotations.Count);
-            Assert.AreEqual("HttpDelete", cd.Methods[0].Annotations[0].Identifier);
-            Assert.AreEqual("DoDelete", cd.Methods[0].Identifier);
-            Assert.AreEqual("void", cd.Methods[0].ReturnType.Identifier);
+            Assert.That(cd.Methods[0].Annotations.Count, Is.EqualTo(1));
+            Assert.That(cd.Methods[0].Annotations[0].Identifier, Is.EqualTo("HttpDelete"));
+            Assert.That(cd.Methods[0].Identifier, Is.EqualTo("DoDelete"));
+            Assert.That(cd.Methods[0].ReturnType.Identifier, Is.EqualTo("void"));
 
-            Assert.AreEqual(1, cd.Methods[1].Annotations.Count);
-            Assert.AreEqual("HttpPost", cd.Methods[1].Annotations[0].Identifier);
-            Assert.AreEqual("Post", cd.Methods[1].Identifier);
-            Assert.AreEqual("void", cd.Methods[1].ReturnType.Identifier);
+            Assert.That(cd.Methods[1].Annotations.Count, Is.EqualTo(1));
+            Assert.That(cd.Methods[1].Annotations[0].Identifier, Is.EqualTo("HttpPost"));
+            Assert.That(cd.Methods[1].Identifier, Is.EqualTo("Post"));
+            Assert.That(cd.Methods[1].ReturnType.Identifier, Is.EqualTo("void"));
 
-            Assert.AreEqual(1, cd.Methods[2].Annotations.Count);
-            Assert.AreEqual("HttpGet", cd.Methods[2].Annotations[0].Identifier);
-            Assert.AreEqual("Get", cd.Methods[2].Identifier);
-            Assert.AreEqual("String", cd.Methods[2].ReturnType.Identifier);
+            Assert.That(cd.Methods[2].Annotations.Count, Is.EqualTo(1));
+            Assert.That(cd.Methods[2].Annotations[0].Identifier, Is.EqualTo("HttpGet"));
+            Assert.That(cd.Methods[2].Identifier, Is.EqualTo("Get"));
+            Assert.That(cd.Methods[2].ReturnType.Identifier, Is.EqualTo("String"));
 
-            Assert.AreEqual(1, cd.Methods[3].Annotations.Count);
-            Assert.AreEqual("HttpPatch", cd.Methods[3].Annotations[0].Identifier);
-            Assert.AreEqual("Patch", cd.Methods[3].Identifier);
-            Assert.AreEqual("void", cd.Methods[3].ReturnType.Identifier);
+            Assert.That(cd.Methods[3].Annotations.Count, Is.EqualTo(1));
+            Assert.That(cd.Methods[3].Annotations[0].Identifier, Is.EqualTo("HttpPatch"));
+            Assert.That(cd.Methods[3].Identifier, Is.EqualTo("Patch"));
+            Assert.That(cd.Methods[3].ReturnType.Identifier, Is.EqualTo("void"));
 
-            Assert.AreEqual(1, cd.Methods[4].Annotations.Count);
-            Assert.AreEqual("HttpPut", cd.Methods[4].Annotations[0].Identifier);
-            Assert.AreEqual("Put", cd.Methods[4].Identifier);
-            Assert.AreEqual("void", cd.Methods[4].ReturnType.Identifier);
+            Assert.That(cd.Methods[4].Annotations.Count, Is.EqualTo(1));
+            Assert.That(cd.Methods[4].Annotations[0].Identifier, Is.EqualTo("HttpPut"));
+            Assert.That(cd.Methods[4].Identifier, Is.EqualTo("Put"));
+            Assert.That(cd.Methods[4].ReturnType.Identifier, Is.EqualTo("void"));
         }
 
         [Test(Description = @"SalesForceApexSharp\src\classes\ClassUnitTest.cls")]
         public void ClassUnitTestIsParsed()
         {
             var cd = Apex.ParseClass(ClassUnitTest);
-            Assert.AreEqual("ClassUnitTest", cd.Identifier);
-            Assert.AreEqual(1, cd.Modifiers.Count);
-            Assert.AreEqual("public", cd.Modifiers[0]);
-            Assert.AreEqual(7, cd.Methods.Count);
-            Assert.AreEqual(1, cd.Annotations.Count);
-            Assert.AreEqual("IsTest", cd.Annotations[0].Identifier);
+            Assert.That(cd.Identifier, Is.EqualTo("ClassUnitTest"));
+            Assert.That(cd.Modifiers.Count, Is.EqualTo(1));
+            Assert.That(cd.Modifiers[0], Is.EqualTo("public"));
+            Assert.That(cd.Methods.Count, Is.EqualTo(7));
+            Assert.That(cd.Annotations.Count, Is.EqualTo(1));
+            Assert.That(cd.Annotations[0].Identifier, Is.EqualTo("IsTest"));
 
-            Assert.AreEqual(1, cd.Methods[0].Annotations.Count);
-            Assert.AreEqual("TestSetup", cd.Methods[0].Annotations[0].Identifier);
-            Assert.AreEqual("Setup", cd.Methods[0].Identifier);
-            Assert.AreEqual("void", cd.Methods[0].ReturnType.Identifier);
+            Assert.That(cd.Methods[0].Annotations.Count, Is.EqualTo(1));
+            Assert.That(cd.Methods[0].Annotations[0].Identifier, Is.EqualTo("TestSetup"));
+            Assert.That(cd.Methods[0].Identifier, Is.EqualTo("Setup"));
+            Assert.That(cd.Methods[0].ReturnType.Identifier, Is.EqualTo("void"));
 
-            Assert.AreEqual(1, cd.Methods[1].Annotations.Count);
-            Assert.AreEqual("IsTest", cd.Methods[1].Annotations[0].Identifier);
-            Assert.AreEqual("AssertTrue", cd.Methods[1].Identifier);
-            Assert.AreEqual("void", cd.Methods[1].ReturnType.Identifier);
+            Assert.That(cd.Methods[1].Annotations.Count, Is.EqualTo(1));
+            Assert.That(cd.Methods[1].Annotations[0].Identifier, Is.EqualTo("IsTest"));
+            Assert.That(cd.Methods[1].Identifier, Is.EqualTo("AssertTrue"));
+            Assert.That(cd.Methods[1].ReturnType.Identifier, Is.EqualTo("void"));
 
-            Assert.AreEqual(1, cd.Methods[2].Annotations.Count);
-            Assert.AreEqual("IsTest", cd.Methods[2].Annotations[0].Identifier);
-            Assert.AreEqual("AssertEquals", cd.Methods[2].Identifier);
-            Assert.AreEqual("void", cd.Methods[2].ReturnType.Identifier);
+            Assert.That(cd.Methods[2].Annotations.Count, Is.EqualTo(1));
+            Assert.That(cd.Methods[2].Annotations[0].Identifier, Is.EqualTo("IsTest"));
+            Assert.That(cd.Methods[2].Identifier, Is.EqualTo("AssertEquals"));
+            Assert.That(cd.Methods[2].ReturnType.Identifier, Is.EqualTo("void"));
 
-            Assert.AreEqual(1, cd.Methods[3].Annotations.Count);
-            Assert.AreEqual("IsTest", cd.Methods[3].Annotations[0].Identifier);
-            Assert.AreEqual("AssertNotEquals", cd.Methods[3].Identifier);
-            Assert.AreEqual("void", cd.Methods[3].ReturnType.Identifier);
+            Assert.That(cd.Methods[3].Annotations.Count, Is.EqualTo(1));
+            Assert.That(cd.Methods[3].Annotations[0].Identifier, Is.EqualTo("IsTest"));
+            Assert.That(cd.Methods[3].Identifier, Is.EqualTo("AssertNotEquals"));
+            Assert.That(cd.Methods[3].ReturnType.Identifier, Is.EqualTo("void"));
 
-            Assert.False(cd.Methods[4].Annotations.Any());
-            Assert.AreEqual(3, cd.Methods[4].Modifiers.Count);
-            Assert.AreEqual("testMethod", cd.Methods[4].Modifiers[0]);
-            Assert.AreEqual("public", cd.Methods[4].Modifiers[1]);
-            Assert.AreEqual("static", cd.Methods[4].Modifiers[2]);
-            Assert.AreEqual("AssertNew", cd.Methods[4].Identifier);
-            Assert.AreEqual("void", cd.Methods[4].ReturnType.Identifier);
+            Assert.That(cd.Methods[4].Annotations.Any(), Is.False);
+            Assert.That(cd.Methods[4].Modifiers.Count, Is.EqualTo(3));
+            Assert.That(cd.Methods[4].Modifiers[0], Is.EqualTo("testMethod"));
+            Assert.That(cd.Methods[4].Modifiers[1], Is.EqualTo("public"));
+            Assert.That(cd.Methods[4].Modifiers[2], Is.EqualTo("static"));
+            Assert.That(cd.Methods[4].Identifier, Is.EqualTo("AssertNew"));
+            Assert.That(cd.Methods[4].ReturnType.Identifier, Is.EqualTo("void"));
 
-            Assert.False(cd.Methods[5].Annotations.Any());
-            Assert.AreEqual(3, cd.Methods[5].Modifiers.Count);
-            Assert.AreEqual("static", cd.Methods[5].Modifiers[0]);
-            Assert.AreEqual("testMethod", cd.Methods[5].Modifiers[1]);
-            Assert.AreEqual("public", cd.Methods[5].Modifiers[2]);
-            Assert.AreEqual("AssertEqualsNew", cd.Methods[5].Identifier);
-            Assert.AreEqual("void", cd.Methods[5].ReturnType.Identifier);
+            Assert.That(cd.Methods[5].Annotations.Any(), Is.False);
+            Assert.That(cd.Methods[5].Modifiers.Count, Is.EqualTo(3));
+            Assert.That(cd.Methods[5].Modifiers[0], Is.EqualTo("static"));
+            Assert.That(cd.Methods[5].Modifiers[1], Is.EqualTo("testMethod"));
+            Assert.That(cd.Methods[5].Modifiers[2], Is.EqualTo("public"));
+            Assert.That(cd.Methods[5].Identifier, Is.EqualTo("AssertEqualsNew"));
+            Assert.That(cd.Methods[5].ReturnType.Identifier, Is.EqualTo("void"));
 
-            Assert.False(cd.Methods[6].Annotations.Any());
-            Assert.AreEqual(3, cd.Methods[6].Modifiers.Count);
-            Assert.AreEqual("static", cd.Methods[6].Modifiers[0]);
-            Assert.AreEqual("public", cd.Methods[6].Modifiers[1]);
-            Assert.AreEqual("testMethod", cd.Methods[6].Modifiers[2]);
-            Assert.AreEqual("AssertNotEqualsNew", cd.Methods[6].Identifier);
-            Assert.AreEqual("void", cd.Methods[6].ReturnType.Identifier);
+            Assert.That(cd.Methods[6].Annotations.Any(), Is.False);
+            Assert.That(cd.Methods[6].Modifiers.Count, Is.EqualTo(3));
+            Assert.That(cd.Methods[6].Modifiers[0], Is.EqualTo("static"));
+            Assert.That(cd.Methods[6].Modifiers[1], Is.EqualTo("public"));
+            Assert.That(cd.Methods[6].Modifiers[2], Is.EqualTo("testMethod"));
+            Assert.That(cd.Methods[6].Identifier, Is.EqualTo("AssertNotEqualsNew"));
+            Assert.That(cd.Methods[6].ReturnType.Identifier, Is.EqualTo("void"));
         }
 
         [Test(Description = @"SalesForceApexSharp\src\classes\ClassUnitTestSeeAllData.cls")]
         public void ClassUnitTestSeeAllDataIsParsed()
         {
             var cd = Apex.ParseClass(ClassUnitTestSeeAllData);
-            Assert.AreEqual("ClassUnitTestSeeAllData", cd.Identifier);
-            Assert.AreEqual(1, cd.Annotations.Count);
-            Assert.AreEqual("IsTest", cd.Annotations[0].Identifier);
-            Assert.AreEqual("SeeAllData=true", cd.Annotations[0].Parameters);
-            Assert.AreEqual(1, cd.Modifiers.Count);
-            Assert.AreEqual("public", cd.Modifiers[0]);
+            Assert.That(cd.Identifier, Is.EqualTo("ClassUnitTestSeeAllData"));
+            Assert.That(cd.Annotations.Count, Is.EqualTo(1));
+            Assert.That(cd.Annotations[0].Identifier, Is.EqualTo("IsTest"));
+            Assert.That(cd.Annotations[0].Parameters, Is.EqualTo("SeeAllData=true"));
+            Assert.That(cd.Modifiers.Count, Is.EqualTo(1));
+            Assert.That(cd.Modifiers[0], Is.EqualTo("public"));
         }
 
         [Test(Description = @"SalesForceApexSharp\src\classes\ClassVirtual.cls")]
         public void ClassVirtualIsParsed()
         {
             var cd = Apex.ParseClass(ClassVirtual);
-            Assert.AreEqual("ClassVirtual", cd.Identifier);
-            Assert.AreEqual(0, cd.Annotations.Count);
-            Assert.AreEqual(2, cd.Modifiers.Count);
-            Assert.AreEqual("public", cd.Modifiers[0]);
-            Assert.AreEqual("virtual", cd.Modifiers[1]);
+            Assert.That(cd.Identifier, Is.EqualTo("ClassVirtual"));
+            Assert.That(cd.Annotations.Count, Is.EqualTo(0));
+            Assert.That(cd.Modifiers.Count, Is.EqualTo(2));
+            Assert.That(cd.Modifiers[0], Is.EqualTo("public"));
+            Assert.That(cd.Modifiers[1], Is.EqualTo("virtual"));
         }
 
         [Test(Description = @"SalesForceApexSharp\src\classes\ClassWithOutSharing.cls")]
         public void ClassWithOutSharingIsParsed()
         {
             var cd = Apex.ParseClass(ClassWithOutSharing);
-            Assert.AreEqual("ClassWithOutSharing", cd.Identifier);
-            Assert.AreEqual(2, cd.Modifiers.Count);
-            Assert.AreEqual("public", cd.Modifiers[0]);
-            Assert.AreEqual("without sharing", cd.Modifiers[1]);
+            Assert.That(cd.Identifier, Is.EqualTo("ClassWithOutSharing"));
+            Assert.That(cd.Modifiers.Count, Is.EqualTo(2));
+            Assert.That(cd.Modifiers[0], Is.EqualTo("public"));
+            Assert.That(cd.Modifiers[1], Is.EqualTo("without sharing"));
         }
 
         [Test(Description = @"SalesForceApexSharp\src\classes\ClassWithSharing.cls")]
         public void ClassWithSharingIsParsed()
         {
             var cd = Apex.ParseClass(ClassWithSharing);
-            Assert.AreEqual("ClassWithSharing", cd.Identifier);
-            Assert.AreEqual(2, cd.Modifiers.Count);
-            Assert.AreEqual("public", cd.Modifiers[0]);
-            Assert.AreEqual("with sharing", cd.Modifiers[1]);
+            Assert.That(cd.Identifier, Is.EqualTo("ClassWithSharing"));
+            Assert.That(cd.Modifiers.Count, Is.EqualTo(2));
+            Assert.That(cd.Modifiers[0], Is.EqualTo("public"));
+            Assert.That(cd.Modifiers[1], Is.EqualTo("with sharing"));
         }
 
         [Test(Description = @"SalesForceApexSharp\src\classes\ExceptionDemo.cls")]
         public void ExceptionDemoIsParsed()
         {
             var cd = Apex.ParseClass(ExceptionDemo);
-            Assert.AreEqual("ExceptionDemo", cd.Identifier);
-            Assert.AreEqual(1, cd.Modifiers.Count);
-            Assert.AreEqual("public", cd.Modifiers[0]);
-            Assert.AreEqual(2, cd.Methods.Count);
+            Assert.That(cd.Identifier, Is.EqualTo("ExceptionDemo"));
+            Assert.That(cd.Modifiers.Count, Is.EqualTo(1));
+            Assert.That(cd.Modifiers[0], Is.EqualTo("public"));
+            Assert.That(cd.Methods.Count, Is.EqualTo(2));
 
             var md = cd.Methods[0];
-            Assert.NotNull(md.Body);
-            Assert.AreEqual(1, md.Body.Statements.Count);
+            Assert.That(md.Body, Is.Not.Null);
+            Assert.That(md.Body.Statements.Count, Is.EqualTo(1));
 
             var ts = md.Body.Statements[0] as TryStatementSyntax;
-            Assert.NotNull(ts);
-            Assert.NotNull(ts.Block);
-            Assert.AreEqual(1, ts.Block.Statements.Count);
-            Assert.AreEqual(1, ts.Catches.Count);
+            Assert.That(ts, Is.Not.Null);
+            Assert.That(ts.Block, Is.Not.Null);
+            Assert.That(ts.Block.Statements.Count, Is.EqualTo(1));
+            Assert.That(ts.Catches.Count, Is.EqualTo(1));
 
             var cc = ts.Catches[0];
-            Assert.AreEqual("MathException", cc.Type.Identifier);
-            Assert.AreEqual("e", cc.Identifier);
-            Assert.NotNull(cc.Block);
-            Assert.AreEqual(1, cc.Block.Statements.Count);
+            Assert.That(cc.Type.Identifier, Is.EqualTo("MathException"));
+            Assert.That(cc.Identifier, Is.EqualTo("e"));
+            Assert.That(cc.Block, Is.Not.Null);
+            Assert.That(cc.Block.Statements.Count, Is.EqualTo(1));
 
             var fc = ts.Finally;
-            Assert.NotNull(fc);
-            Assert.NotNull(fc.Block);
-            Assert.AreEqual(1, fc.Block.Statements.Count);
+            Assert.That(fc, Is.Not.Null);
+            Assert.That(fc.Block, Is.Not.Null);
+            Assert.That(fc.Block.Statements.Count, Is.EqualTo(1));
         }
 
         [Test(Description = @"SalesForceApexSharp\src\classes\ForIfWhile.cls")]
         public void ForIfWhile2AreParsed()
         {
             var cd = Apex.ParseClass(ForIfWhile2);
-            Assert.False(cd.Annotations.Any());
-            Assert.AreEqual("ForIfWhile", cd.Identifier);
-            Assert.AreEqual(1, cd.Modifiers.Count);
-            Assert.AreEqual("public", cd.Modifiers[0]);
-            Assert.AreEqual(7, cd.Methods.Count);
-            Assert.False(cd.Properties.Any());
+            Assert.That(cd.Annotations.Any(), Is.False);
+            Assert.That(cd.Identifier, Is.EqualTo("ForIfWhile"));
+            Assert.That(cd.Modifiers.Count, Is.EqualTo(1));
+            Assert.That(cd.Modifiers[0], Is.EqualTo("public"));
+            Assert.That(cd.Methods.Count, Is.EqualTo(7));
+            Assert.That(cd.Properties.Any(), Is.False);
 
             var md = cd.Methods[0];
-            Assert.AreEqual("MethodIfClean", md.Identifier);
-            Assert.AreEqual("void", md.ReturnType.Identifier);
-            Assert.False(md.Annotations.Any());
-            Assert.AreEqual(1, md.Parameters.Count);
-            Assert.AreEqual("place", md.Parameters[0].Identifier);
-            Assert.AreEqual("Integer", md.Parameters[0].Type.Identifier);
+            Assert.That(md.Identifier, Is.EqualTo("MethodIfClean"));
+            Assert.That(md.ReturnType.Identifier, Is.EqualTo("void"));
+            Assert.That(md.Annotations.Any(), Is.False);
+            Assert.That(md.Parameters.Count, Is.EqualTo(1));
+            Assert.That(md.Parameters[0].Identifier, Is.EqualTo("place"));
+            Assert.That(md.Parameters[0].Type.Identifier, Is.EqualTo("Integer"));
             var block = md.Body as BlockSyntax;
-            Assert.NotNull(block);
-            Assert.AreEqual(2, block.Statements.Count);
+            Assert.That(block, Is.Not.Null);
+            Assert.That(block.Statements.Count, Is.EqualTo(2));
 
             md = cd.Methods[1];
-            Assert.AreEqual("MethodForTraditional", md.Identifier);
-            Assert.AreEqual("void", md.ReturnType.Identifier);
-            Assert.False(md.Annotations.Any());
-            Assert.False(md.Parameters.Any());
+            Assert.That(md.Identifier, Is.EqualTo("MethodForTraditional"));
+            Assert.That(md.ReturnType.Identifier, Is.EqualTo("void"));
+            Assert.That(md.Annotations.Any(), Is.False);
+            Assert.That(md.Parameters.Any(), Is.False);
             block = md.Body as BlockSyntax;
-            Assert.NotNull(block);
-            Assert.AreEqual(1, block.Statements.Count);
+            Assert.That(block, Is.Not.Null);
+            Assert.That(block.Statements.Count, Is.EqualTo(1));
 
             var forStmt = block.Statements[0] as ForStatementSyntax;
-            Assert.NotNull(forStmt);
-            Assert.NotNull(forStmt.Declaration);
-            Assert.AreEqual("Integer", forStmt.Declaration.Type.Identifier);
-            Assert.AreEqual(1, forStmt.Declaration.Variables.Count);
-            Assert.AreEqual("i", forStmt.Declaration.Variables[0].Identifier);
-            Assert.AreEqual("0", forStmt.Declaration.Variables[0].Expression.ExpressionString);
-            Assert.AreEqual("i < 10", forStmt.Condition.ExpressionString);
-            Assert.NotNull(forStmt.Incrementors);
-            Assert.AreEqual(1, forStmt.Incrementors.Count);
-            Assert.AreEqual("i++", forStmt.Incrementors[0].ExpressionString);
+            Assert.That(forStmt, Is.Not.Null);
+            Assert.That(forStmt.Declaration, Is.Not.Null);
+            Assert.That(forStmt.Declaration.Type.Identifier, Is.EqualTo("Integer"));
+            Assert.That(forStmt.Declaration.Variables.Count, Is.EqualTo(1));
+            Assert.That(forStmt.Declaration.Variables[0].Identifier, Is.EqualTo("i"));
+            Assert.That(forStmt.Declaration.Variables[0].Expression.ExpressionString, Is.EqualTo("0"));
+            Assert.That(forStmt.Condition.ExpressionString, Is.EqualTo("i < 10"));
+            Assert.That(forStmt.Incrementors, Is.Not.Null);
+            Assert.That(forStmt.Incrementors.Count, Is.EqualTo(1));
+            Assert.That(forStmt.Incrementors[0].ExpressionString, Is.EqualTo("i++"));
 
             block = forStmt.Statement as BlockSyntax;
-            Assert.NotNull(block);
-            Assert.AreEqual(1, block.Statements.Count);
-            Assert.AreEqual("System.debug (i + 1)", block.Statements[0].Body);
+            Assert.That(block, Is.Not.Null);
+            Assert.That(block.Statements.Count, Is.EqualTo(1));
+            Assert.That(block.Statements[0].Body, Is.EqualTo("System.debug (i + 1)"));
 
             md = cd.Methods[2];
-            Assert.AreEqual("MethodForIteration", md.Identifier);
-            Assert.AreEqual("void", md.ReturnType.Identifier);
-            Assert.False(md.Annotations.Any());
-            Assert.False(md.Parameters.Any());
+            Assert.That(md.Identifier, Is.EqualTo("MethodForIteration"));
+            Assert.That(md.ReturnType.Identifier, Is.EqualTo("void"));
+            Assert.That(md.Annotations.Any(), Is.False);
+            Assert.That(md.Parameters.Any(), Is.False);
             block = md.Body as BlockSyntax;
-            Assert.NotNull(block);
-            Assert.AreEqual(2, block.Statements.Count);
+            Assert.That(block, Is.Not.Null);
+            Assert.That(block.Statements.Count, Is.EqualTo(2));
 
             var forEachStmt = block.Statements[1] as ForEachStatementSyntax;
-            Assert.NotNull(forEachStmt);
-            Assert.AreEqual("Integer", forEachStmt.Type.Identifier);
-            Assert.AreEqual("myInt", forEachStmt.Identifier);
-            Assert.AreEqual("myInts", forEachStmt.Expression.ExpressionString);
+            Assert.That(forEachStmt, Is.Not.Null);
+            Assert.That(forEachStmt.Type.Identifier, Is.EqualTo("Integer"));
+            Assert.That(forEachStmt.Identifier, Is.EqualTo("myInt"));
+            Assert.That(forEachStmt.Expression.ExpressionString, Is.EqualTo("myInts"));
             block = forEachStmt.Statement as BlockSyntax;
-            Assert.NotNull(block);
-            Assert.AreEqual(1, block.Statements.Count);
-            Assert.AreEqual("System.debug (myInt)", block.Statements[0].Body);
+            Assert.That(block, Is.Not.Null);
+            Assert.That(block.Statements.Count, Is.EqualTo(1));
+            Assert.That(block.Statements[0].Body, Is.EqualTo("System.debug (myInt)"));
 
             md = cd.Methods[3];
-            Assert.AreEqual("MethodDo", md.Identifier);
-            Assert.AreEqual("void", md.ReturnType.Identifier);
-            Assert.False(md.Annotations.Any());
-            Assert.False(md.Parameters.Any());
+            Assert.That(md.Identifier, Is.EqualTo("MethodDo"));
+            Assert.That(md.ReturnType.Identifier, Is.EqualTo("void"));
+            Assert.That(md.Annotations.Any(), Is.False);
+            Assert.That(md.Parameters.Any(), Is.False);
             block = md.Body as BlockSyntax;
-            Assert.NotNull(block);
-            Assert.AreEqual(2, block.Statements.Count);
+            Assert.That(block, Is.Not.Null);
+            Assert.That(block.Statements.Count, Is.EqualTo(2));
 
             md = cd.Methods[4];
-            Assert.AreEqual("MethodWhile", md.Identifier);
-            Assert.AreEqual("void", md.ReturnType.Identifier);
-            Assert.False(md.Annotations.Any());
-            Assert.False(md.Parameters.Any());
+            Assert.That(md.Identifier, Is.EqualTo("MethodWhile"));
+            Assert.That(md.ReturnType.Identifier, Is.EqualTo("void"));
+            Assert.That(md.Annotations.Any(), Is.False);
+            Assert.That(md.Parameters.Any(), Is.False);
             block = md.Body as BlockSyntax;
-            Assert.NotNull(block);
-            Assert.AreEqual(2, block.Statements.Count);
+            Assert.That(block, Is.Not.Null);
+            Assert.That(block.Statements.Count, Is.EqualTo(2));
 
             md = cd.Methods[5];
-            Assert.AreEqual("ForLoopTest", md.Identifier);
-            Assert.AreEqual("void", md.ReturnType.Identifier);
-            Assert.False(md.Annotations.Any());
-            Assert.False(md.Parameters.Any());
+            Assert.That(md.Identifier, Is.EqualTo("ForLoopTest"));
+            Assert.That(md.ReturnType.Identifier, Is.EqualTo("void"));
+            Assert.That(md.Annotations.Any(), Is.False);
+            Assert.That(md.Parameters.Any(), Is.False);
             block = md.Body as BlockSyntax;
-            Assert.NotNull(block);
-            Assert.AreEqual(1, block.Statements.Count);
+            Assert.That(block, Is.Not.Null);
+            Assert.That(block.Statements.Count, Is.EqualTo(1));
 
             md = cd.Methods[6];
-            Assert.AreEqual("GetContact", md.Identifier);
-            Assert.AreEqual("String", md.ReturnType.Identifier);
-            Assert.False(md.Annotations.Any());
-            Assert.AreEqual(1, md.Parameters.Count);
+            Assert.That(md.Identifier, Is.EqualTo("GetContact"));
+            Assert.That(md.ReturnType.Identifier, Is.EqualTo("String"));
+            Assert.That(md.Annotations.Any(), Is.False);
+            Assert.That(md.Parameters.Count, Is.EqualTo(1));
             block = md.Body as BlockSyntax;
-            Assert.NotNull(block);
-            Assert.AreEqual(1, block.Statements.Count);
+            Assert.That(block, Is.Not.Null);
+            Assert.That(block.Statements.Count, Is.EqualTo(1));
         }
 
         [Test(Description = @"SalesForceApexSharp\src\classes\GetSetDemo.cls")]
         public void GetSetDemoIsParsed()
         {
             var cd = Apex.ParseClass(GetSetDemo);
-            Assert.AreEqual("GetSetDemo", cd.Identifier);
-            Assert.AreEqual(1, cd.Modifiers.Count);
-            Assert.AreEqual("public", cd.Modifiers[0]);
-            Assert.AreEqual(0, cd.Methods.Count);
-            Assert.AreEqual(11, cd.Properties.Count);
-            Assert.AreEqual(3, cd.Fields.Count);
+            Assert.That(cd.Identifier, Is.EqualTo("GetSetDemo"));
+            Assert.That(cd.Modifiers.Count, Is.EqualTo(1));
+            Assert.That(cd.Modifiers[0], Is.EqualTo("public"));
+            Assert.That(cd.Methods.Count, Is.EqualTo(0));
+            Assert.That(cd.Properties.Count, Is.EqualTo(11));
+            Assert.That(cd.Fields.Count, Is.EqualTo(3));
         }
 
         [Test(Description = @"SalesForceApexSharp\src\classes\IClassInterface.cls")]
         public void IClassInterfaceIsParsed()
         {
             var cd = Apex.ParseClass(IClassInterface) as InterfaceDeclarationSyntax;
-            Assert.IsNotNull(cd);
-            Assert.AreEqual("IClassInterface", cd.Identifier);
-            Assert.IsTrue(cd.IsInterface);
-            Assert.AreEqual(1, cd.Modifiers.Count);
-            Assert.AreEqual("public", cd.Modifiers[0]);
-            Assert.AreEqual(1, cd.Methods.Count);
-            Assert.IsTrue(cd.Methods[0].IsAbstract);
+            Assert.That(cd, Is.Not.Null);
+            Assert.That(cd.Identifier, Is.EqualTo("IClassInterface"));
+            Assert.That(cd.IsInterface, Is.True);
+            Assert.That(cd.Modifiers.Count, Is.EqualTo(1));
+            Assert.That(cd.Modifiers[0], Is.EqualTo("public"));
+            Assert.That(cd.Methods.Count, Is.EqualTo(1));
+            Assert.That(cd.Methods[0].IsAbstract, Is.True);
         }
 
         [Test(Description = @"SalesForceApexSharp\src\classes\IClassInterfaceExt.cls")]
         public void IClassInterfaceExtIsParsed()
         {
             var cd = Apex.ParseClass(IClassInterfaceExt) as InterfaceDeclarationSyntax;
-            Assert.IsNotNull(cd);
-            Assert.AreEqual("IClassInterfaceExt", cd.Identifier);
-            Assert.IsTrue(cd.IsInterface);
-            Assert.AreEqual(1, cd.Modifiers.Count);
-            Assert.AreEqual("public", cd.Modifiers[0]);
-            Assert.AreEqual(1, cd.Methods.Count);
+            Assert.That(cd, Is.Not.Null);
+            Assert.That(cd.Identifier, Is.EqualTo("IClassInterfaceExt"));
+            Assert.That(cd.IsInterface, Is.True);
+            Assert.That(cd.Modifiers.Count, Is.EqualTo(1));
+            Assert.That(cd.Modifiers[0], Is.EqualTo("public"));
+            Assert.That(cd.Methods.Count, Is.EqualTo(1));
         }
 
         [Test(Description = @"SalesForceApexSharp\src\classes\JsonExample.cls")]
         public void JsonExampleIsParsed()
         {
             var cd = Apex.ParseClass(JsonExample);
-            Assert.AreEqual("JsonExample", cd.Identifier);
-            Assert.IsFalse(cd.IsInterface);
-            Assert.AreEqual(1, cd.Modifiers.Count);
-            Assert.AreEqual("public", cd.Modifiers[0]);
-            Assert.AreEqual(1, cd.Methods.Count);
-            Assert.AreEqual("JsonExampleMethod", cd.Methods[0].Identifier);
-            Assert.AreEqual(3, cd.Methods[0].Body.Statements.Count);
+            Assert.That(cd.Identifier, Is.EqualTo("JsonExample"));
+            Assert.That(cd.IsInterface, Is.False);
+            Assert.That(cd.Modifiers.Count, Is.EqualTo(1));
+            Assert.That(cd.Modifiers[0], Is.EqualTo("public"));
+            Assert.That(cd.Methods.Count, Is.EqualTo(1));
+            Assert.That(cd.Methods[0].Identifier, Is.EqualTo("JsonExampleMethod"));
+            Assert.That(cd.Methods[0].Body.Statements.Count, Is.EqualTo(3));
         }
 
         [Test(Description = @"SalesForceApexSharp\src\classes\ListAndArrayDemo.cls")] //, Ignore("TODO: array and list initializers")]
         public void ListAndArrayDemoIsParsed()
         {
             var cd = Apex.ParseClass(ListAndArrayDemo);
-            Assert.AreEqual("ListAndArrayDemo", cd.Identifier);
-            Assert.AreEqual(1, cd.Modifiers.Count);
-            Assert.AreEqual("public", cd.Modifiers[0]);
-            Assert.AreEqual(2, cd.Fields.Count);
-            Assert.AreEqual(1, cd.Methods.Count);
-            Assert.AreEqual("Method", cd.Methods[0].Identifier);
-            Assert.AreEqual(2, cd.Methods[0].Body.Statements.Count);
+            Assert.That(cd.Identifier, Is.EqualTo("ListAndArrayDemo"));
+            Assert.That(cd.Modifiers.Count, Is.EqualTo(1));
+            Assert.That(cd.Modifiers[0], Is.EqualTo("public"));
+            Assert.That(cd.Fields.Count, Is.EqualTo(2));
+            Assert.That(cd.Methods.Count, Is.EqualTo(1));
+            Assert.That(cd.Methods[0].Identifier, Is.EqualTo("Method"));
+            Assert.That(cd.Methods[0].Body.Statements.Count, Is.EqualTo(2));
         }
 
         [Test(Description = @"SalesForceApexSharp\src\classes\MethodAndConstructor.cls")]
         public void MethodAndConstructorIsParsed()
         {
             var cd = Apex.ParseClass(MethodAndConstructor);
-            Assert.AreEqual("MethodAndConstructor", cd.Identifier);
-            Assert.AreEqual(2, cd.Modifiers.Count);
-            Assert.AreEqual("global", cd.Modifiers[0]);
-            Assert.AreEqual("abstract", cd.Modifiers[1]);
-            Assert.AreEqual(2, cd.Constructors.Count);
-            Assert.AreEqual(17, cd.Methods.Count);
+            Assert.That(cd.Identifier, Is.EqualTo("MethodAndConstructor"));
+            Assert.That(cd.Modifiers.Count, Is.EqualTo(2));
+            Assert.That(cd.Modifiers[0], Is.EqualTo("global"));
+            Assert.That(cd.Modifiers[1], Is.EqualTo("abstract"));
+            Assert.That(cd.Constructors.Count, Is.EqualTo(2));
+            Assert.That(cd.Methods.Count, Is.EqualTo(17));
         }
 
         [Test(Description = @"SalesForceApexSharp\src\classes\PrimitiveTypes.cls")]
         public void PrimitiveTypesIsParsed()
         {
             var cd = Apex.ParseClass(PrimitiveTypes);
-            Assert.AreEqual("PrimitiveTypes", cd.Identifier);
-            Assert.AreEqual(1, cd.Modifiers.Count);
-            Assert.AreEqual("public", cd.Modifiers[0]);
-            Assert.AreEqual(11, cd.Fields.Count);
-            Assert.AreEqual(1, cd.Methods.Count);
-            Assert.AreEqual("DemoMethod", cd.Methods[0].Identifier);
-            Assert.AreEqual(2, cd.Methods[0].Body.Statements.Count);
+            Assert.That(cd.Identifier, Is.EqualTo("PrimitiveTypes"));
+            Assert.That(cd.Modifiers.Count, Is.EqualTo(1));
+            Assert.That(cd.Modifiers[0], Is.EqualTo("public"));
+            Assert.That(cd.Fields.Count, Is.EqualTo(11));
+            Assert.That(cd.Methods.Count, Is.EqualTo(1));
+            Assert.That(cd.Methods[0].Identifier, Is.EqualTo("DemoMethod"));
+            Assert.That(cd.Methods[0].Body.Statements.Count, Is.EqualTo(2));
         }
 
         [Test(Description = @"SalesForceApexSharp\src\classes\PropertyAndField.cls")]
         public void PropertyAndField2IsParsed()
         {
             var cd = Apex.ParseClass(PropertyAndField2);
-            Assert.AreEqual("PropertyAndField", cd.Identifier);
-            Assert.AreEqual(0, cd.LeadingComments.Count);
-            Assert.AreEqual(1, cd.Methods.Count);
-            Assert.AreEqual(3, cd.Properties.Count);
-            Assert.AreEqual(9, cd.Fields.Count);
+            Assert.That(cd.Identifier, Is.EqualTo("PropertyAndField"));
+            Assert.That(cd.LeadingComments.Count, Is.EqualTo(0));
+            Assert.That(cd.Methods.Count, Is.EqualTo(1));
+            Assert.That(cd.Properties.Count, Is.EqualTo(3));
+            Assert.That(cd.Fields.Count, Is.EqualTo(9));
 
             var pd = cd.Properties[2];
-            Assert.AreEqual("DateTimeGetSetArray", pd.Identifier);
-            Assert.AreEqual("Datetime", pd.Type.Identifier);
-            Assert.False(pd.Type.TypeParameters.Any());
-            Assert.IsTrue(pd.Type.IsArray);
-            Assert.NotNull(pd.Getter);
-            Assert.NotNull(pd.Setter);
+            Assert.That(pd.Identifier, Is.EqualTo("DateTimeGetSetArray"));
+            Assert.That(pd.Type.Identifier, Is.EqualTo("Datetime"));
+            Assert.That(pd.Type.TypeParameters.Any(), Is.False);
+            Assert.That(pd.Type.IsArray, Is.True);
+            Assert.That(pd.Getter, Is.Not.Null);
+            Assert.That(pd.Setter, Is.Not.Null);
 
             var fd = cd.Fields[3];
-            Assert.AreEqual("DateTimeList", fd.Fields[0].Identifier);
-            Assert.AreEqual("List", fd.Type.Identifier);
-            Assert.AreEqual(1, fd.Type.TypeParameters.Count);
-            Assert.AreEqual("Datetime", fd.Type.TypeParameters[0].Identifier);
-            Assert.IsFalse(fd.Type.IsArray);
-            Assert.AreEqual("new List<Datetime>()", fd.Fields[0].Expression.ExpressionString);
+            Assert.That(fd.Fields[0].Identifier, Is.EqualTo("DateTimeList"));
+            Assert.That(fd.Type.Identifier, Is.EqualTo("List"));
+            Assert.That(fd.Type.TypeParameters.Count, Is.EqualTo(1));
+            Assert.That(fd.Type.TypeParameters[0].Identifier, Is.EqualTo("Datetime"));
+            Assert.That(fd.Type.IsArray, Is.False);
+            Assert.That(fd.Fields[0].Expression.ExpressionString, Is.EqualTo("new List<Datetime>()"));
 
             fd = cd.Fields[4];
-            Assert.False(fd.Annotations.Any());
-            Assert.AreEqual("DateTimeArray", fd.Fields[0].Identifier);
-            Assert.AreEqual("Datetime", fd.Type.Identifier);
-            Assert.False(fd.Type.TypeParameters.Any());
-            Assert.IsTrue(fd.Type.IsArray);
-            Assert.AreEqual(1, fd.Modifiers.Count);
-            Assert.AreEqual("public", fd.Modifiers[0]);
-            Assert.AreEqual("new Datetime[5]", fd.Fields[0].Expression.ExpressionString);
+            Assert.That(fd.Annotations.Any(), Is.False);
+            Assert.That(fd.Fields[0].Identifier, Is.EqualTo("DateTimeArray"));
+            Assert.That(fd.Type.Identifier, Is.EqualTo("Datetime"));
+            Assert.That(fd.Type.TypeParameters.Any(), Is.False);
+            Assert.That(fd.Type.IsArray, Is.True);
+            Assert.That(fd.Modifiers.Count, Is.EqualTo(1));
+            Assert.That(fd.Modifiers[0], Is.EqualTo("public"));
+            Assert.That(fd.Fields[0].Expression.ExpressionString, Is.EqualTo("new Datetime[5]"));
 
             fd = cd.Fields[8];
-            Assert.False(fd.Annotations.Any());
-            Assert.AreEqual("NameStaticFinal", fd.Fields[0].Identifier);
-            Assert.AreEqual("String", fd.Type.Identifier);
-            Assert.False(fd.Type.TypeParameters.Any());
-            Assert.False(fd.Type.IsArray);
-            Assert.AreEqual(3, fd.Modifiers.Count);
-            Assert.AreEqual("public", fd.Modifiers[0]);
-            Assert.AreEqual("static", fd.Modifiers[1]);
-            Assert.AreEqual("final", fd.Modifiers[2]);
-            Assert.AreEqual("'jay'", fd.Fields[0].Expression.ExpressionString);
+            Assert.That(fd.Annotations.Any(), Is.False);
+            Assert.That(fd.Fields[0].Identifier, Is.EqualTo("NameStaticFinal"));
+            Assert.That(fd.Type.Identifier, Is.EqualTo("String"));
+            Assert.That(fd.Type.TypeParameters.Any(), Is.False);
+            Assert.That(fd.Type.IsArray, Is.False);
+            Assert.That(fd.Modifiers.Count, Is.EqualTo(3));
+            Assert.That(fd.Modifiers[0], Is.EqualTo("public"));
+            Assert.That(fd.Modifiers[1], Is.EqualTo("static"));
+            Assert.That(fd.Modifiers[2], Is.EqualTo("final"));
+            Assert.That(fd.Fields[0].Expression.ExpressionString, Is.EqualTo("'jay'"));
 
             var md = cd.Methods[0];
-            Assert.AreEqual("MethodOne", md.Identifier);
-            Assert.AreEqual("void", md.ReturnType.Identifier);
-            Assert.False(md.Annotations.Any());
-            Assert.False(md.Parameters.Any());
-            Assert.AreEqual(1, md.Modifiers.Count);
-            Assert.AreEqual("public", md.Modifiers[0]);
+            Assert.That(md.Identifier, Is.EqualTo("MethodOne"));
+            Assert.That(md.ReturnType.Identifier, Is.EqualTo("void"));
+            Assert.That(md.Annotations.Any(), Is.False);
+            Assert.That(md.Parameters.Any(), Is.False);
+            Assert.That(md.Modifiers.Count, Is.EqualTo(1));
+            Assert.That(md.Modifiers[0], Is.EqualTo("public"));
 
             var block = md.Body;
-            Assert.NotNull(block);
-            Assert.AreEqual(7, block.Statements.Count);
+            Assert.That(block, Is.Not.Null);
+            Assert.That(block.Statements.Count, Is.EqualTo(7));
         }
 
         [Test(Description = @"SalesForceApexSharp\src\classes\RunAll.cls")]
         public void RunAllIsParsed()
         {
             var cd = Apex.ParseClass(RunAll);
-            Assert.AreEqual("RunAll", cd.Identifier);
-            Assert.AreEqual(1, cd.Modifiers.Count);
-            Assert.AreEqual("public", cd.Modifiers[0]);
-            Assert.AreEqual(0, cd.Fields.Count);
-            Assert.AreEqual(1, cd.Constructors.Count);
-            Assert.AreEqual("RunAll", cd.Constructors[0].Identifier);
-            Assert.AreEqual(10, cd.Constructors[0].Body.Statements.Count);
+            Assert.That(cd.Identifier, Is.EqualTo("RunAll"));
+            Assert.That(cd.Modifiers.Count, Is.EqualTo(1));
+            Assert.That(cd.Modifiers[0], Is.EqualTo("public"));
+            Assert.That(cd.Fields.Count, Is.EqualTo(0));
+            Assert.That(cd.Constructors.Count, Is.EqualTo(1));
+            Assert.That(cd.Constructors[0].Identifier, Is.EqualTo("RunAll"));
+            Assert.That(cd.Constructors[0].Body.Statements.Count, Is.EqualTo(10));
         }
 
         [Test]
         public void CommentsFileIsParsed()
         {
             var cd = Apex.ParseClass(Comments);
-            Assert.AreEqual("Comments", cd.Identifier);
-            Assert.AreEqual(1, cd.LeadingComments.Count);
+            Assert.That(cd.Identifier, Is.EqualTo("Comments"));
+            Assert.That(cd.LeadingComments.Count, Is.EqualTo(1));
         }
 
         [Test(Description = @"SalesForceApexSharp\src\classes\ClassUnitTestRunAs.cls")]
         public void ClassUnitTestRunAsIsParsed()
         {
             var cd = Apex.ParseClass(ClassUnitTestRunAs);
-            Assert.AreEqual("ClassUnitTestRunAs", cd.Identifier);
-            Assert.AreEqual(1, cd.Methods.Count);
+            Assert.That(cd.Identifier, Is.EqualTo("ClassUnitTestRunAs"));
+            Assert.That(cd.Methods.Count, Is.EqualTo(1));
 
             var md = cd.Methods[0];
-            Assert.AreEqual("void", md.ReturnType.Identifier);
-            Assert.AreEqual("RunAsExample", md.Identifier);
-            Assert.AreEqual(2, md.Modifiers.Count);
-            Assert.AreEqual("static", md.Modifiers[0]);
-            Assert.AreEqual("testMethod", md.Modifiers[1]);
+            Assert.That(md.ReturnType.Identifier, Is.EqualTo("void"));
+            Assert.That(md.Identifier, Is.EqualTo("RunAsExample"));
+            Assert.That(md.Modifiers.Count, Is.EqualTo(2));
+            Assert.That(md.Modifiers[0], Is.EqualTo("static"));
+            Assert.That(md.Modifiers[1], Is.EqualTo("testMethod"));
 
             var block = md.Body;
-            Assert.AreEqual(2, block.Statements.Count);
+            Assert.That(block.Statements.Count, Is.EqualTo(2));
 
             var runAs = block.Statements[1] as RunAsStatementSyntax;
-            Assert.NotNull(runAs);
-            Assert.AreEqual("newUser", runAs.Expression.ExpressionString);
-            Assert.NotNull(runAs.Statement as BlockSyntax);
+            Assert.That(runAs, Is.Not.Null);
+            Assert.That(runAs.Expression.ExpressionString, Is.EqualTo("newUser"));
+            Assert.That(runAs.Statement as BlockSyntax, Is.Not.Null);
         }
 
         [Test(Description = @"SalesForceApexSharp\src\classes\CommentFail.cls")]
         public void CommentsFailFileIsParsed()
         {
             var cd = Apex.ParseClass(CommentFail);
-            Assert.AreEqual("CommentFail", cd.Identifier);
-            Assert.AreEqual(0, cd.LeadingComments.Count);
-            Assert.AreEqual(1, cd.InnerComments.Count);
-            Assert.AreEqual(0, cd.TrailingComments.Count);
+            Assert.That(cd.Identifier, Is.EqualTo("CommentFail"));
+            Assert.That(cd.LeadingComments.Count, Is.EqualTo(0));
+            Assert.That(cd.InnerComments.Count, Is.EqualTo(1));
+            Assert.That(cd.TrailingComments.Count, Is.EqualTo(0));
         }
 
         [Test(Description = @"SalesForceApexSharp\src\classes\ForIfWhile.cls")]
         public void ForIfWhile3IsParsed()
         {
             var cd = Apex.ParseClass(ForIfWhile3);
-            Assert.AreEqual("ForIfWhile", cd.Identifier);
-            Assert.AreEqual(8, cd.Methods.Count);
+            Assert.That(cd.Identifier, Is.EqualTo("ForIfWhile"));
+            Assert.That(cd.Methods.Count, Is.EqualTo(8));
 
             var md = cd.Methods[7];
-            Assert.AreEqual("ForSoql", md.Identifier);
-            Assert.AreEqual(1, md.Body.Statements.Count);
+            Assert.That(md.Identifier, Is.EqualTo("ForSoql"));
+            Assert.That(md.Body.Statements.Count, Is.EqualTo(1));
 
             var forEach = md.Body.Statements[0] as ForEachStatementSyntax;
-            Assert.AreEqual("Contact", forEach.Type.Identifier);
-            Assert.AreEqual("contactList", forEach.Identifier);
-            Assert.AreEqual("[SELECT Id, Name FROM Contact]", forEach.Expression.ExpressionString);
-            Assert.NotNull(forEach.Statement as BlockSyntax);
+            Assert.That(forEach.Type.Identifier, Is.EqualTo("Contact"));
+            Assert.That(forEach.Identifier, Is.EqualTo("contactList"));
+            Assert.That(forEach.Expression.ExpressionString, Is.EqualTo("[SELECT Id, Name FROM Contact]"));
+            Assert.That(forEach.Statement as BlockSyntax, Is.Not.Null);
         }
 
         [Test(Description = @"SalesForceApexSharp\src\classes\PropertyAndField.cls")]
         public void PropertyAndField3IsParsed()
         {
             var cd = Apex.ParseClass(PropertyAndField3);
-            Assert.AreEqual("PropertyAndField", cd.Identifier);
+            Assert.That(cd.Identifier, Is.EqualTo("PropertyAndField"));
 
-            Assert.AreEqual(1, cd.Initializers.Count);
-            Assert.AreEqual(1, cd.Initializers[0].Body.Statements.Count);
-            Assert.AreEqual("shouldRedirect =false", cd.Initializers[0].Body.Statements[0].Body);
+            Assert.That(cd.Initializers.Count, Is.EqualTo(1));
+            Assert.That(cd.Initializers[0].Body.Statements.Count, Is.EqualTo(1));
+            Assert.That(cd.Initializers[0].Body.Statements[0].Body, Is.EqualTo("shouldRedirect =false"));
         }
 
         [Test(Description = @"Portions of https://raw.githubusercontent.com/financialforcedev/fflib-apex-common/master/fflib/src/classes/fflib_ApplicationTest.cls")]
         public void ApplicationTestIsParsed()
         {
             var cd = Apex.ParseClass(ApplicationTest);
-            Assert.AreEqual("ApplicationTest", cd.Identifier);
+            Assert.That(cd.Identifier, Is.EqualTo("ApplicationTest"));
         }
     }
 }

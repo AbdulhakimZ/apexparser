@@ -16,8 +16,8 @@ namespace ApexSharp.ApexParser.Tests.Toolbox
         {
             int[] x = null;
             var enumerable = x.EmptyIfNull();
-            Assert.NotNull(enumerable);
-            Assert.False(enumerable.Any());
+            Assert.That(enumerable, Is.Not.Null);
+            Assert.That(enumerable.Any(), Is.False);
         }
 
         [Test]

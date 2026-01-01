@@ -19,43 +19,43 @@ namespace ApexSharp.ApexParser.Tests.Parser
         [Test]
         public void KindPropertyCorrespondsToTheNodeType()
         {
-            Assert.AreEqual(SyntaxType.Accessor, new AccessorDeclarationSyntax().Kind);
-            Assert.AreEqual(SyntaxType.Annotation, new AnnotationSyntax().Kind);
-            Assert.AreEqual(SyntaxType.Block, new BlockSyntax().Kind);
-            Assert.AreEqual(SyntaxType.BreakStatement, new BreakStatementSyntax().Kind);
-            Assert.AreEqual(SyntaxType.Catch, new CatchClauseSyntax().Kind);
-            Assert.AreEqual(SyntaxType.Class, new ClassDeclarationSyntax().Kind);
-            Assert.AreEqual(SyntaxType.ClassInitializer, new ClassInitializerSyntax().Kind);
-            Assert.AreEqual(SyntaxType.ClassMember, new MemberDeclarationSyntax().Kind);
-            Assert.AreEqual(SyntaxType.Constructor, new ConstructorDeclarationSyntax().Kind);
-            Assert.AreEqual(SyntaxType.DeleteStatement, new DeleteStatementSyntax().Kind);
-            Assert.AreEqual(SyntaxType.DoStatement, new DoStatementSyntax().Kind);
-            Assert.AreEqual(SyntaxType.Enum, new EnumDeclarationSyntax().Kind);
-            Assert.AreEqual(SyntaxType.EnumMember, new EnumMemberDeclarationSyntax().Kind);
-            Assert.AreEqual(SyntaxType.Expression, new ExpressionSyntax().Kind);
-            Assert.AreEqual(SyntaxType.Field, new FieldDeclarationSyntax().Kind);
-            Assert.AreEqual(SyntaxType.FieldDeclarator, new FieldDeclaratorSyntax().Kind);
-            Assert.AreEqual(SyntaxType.Finally, new FinallyClauseSyntax().Kind);
-            Assert.AreEqual(SyntaxType.ForEachStatement, new ForEachStatementSyntax().Kind);
-            Assert.AreEqual(SyntaxType.ForStatement, new ForStatementSyntax().Kind);
-            Assert.AreEqual(SyntaxType.IfStatement, new IfStatementSyntax().Kind);
-            Assert.AreEqual(SyntaxType.InsertStatement, new InsertStatementSyntax().Kind);
-            Assert.AreEqual(SyntaxType.Interface, new InterfaceDeclarationSyntax().Kind);
-            Assert.AreEqual(SyntaxType.Method, new MethodDeclarationSyntax().Kind);
-            Assert.AreEqual(SyntaxType.Parameter, new ParameterSyntax("i", "i").Kind);
-            Assert.AreEqual(SyntaxType.Property, new PropertyDeclarationSyntax().Kind);
-            Assert.AreEqual(SyntaxType.RunAsStatement, new RunAsStatementSyntax().Kind);
-            Assert.AreEqual(SyntaxType.Statement, new StatementSyntax().Kind);
-            Assert.AreEqual(SyntaxType.SwitchStatement, new SwitchStatementSyntax().Kind);
-            Assert.AreEqual(SyntaxType.TryStatement, new TryStatementSyntax().Kind);
-            Assert.AreEqual(SyntaxType.Type, new TypeSyntax().Kind);
-            Assert.AreEqual(SyntaxType.UpdateStatement, new UpdateStatementSyntax().Kind);
-            Assert.AreEqual(SyntaxType.VariableDeclaration, new VariableDeclarationSyntax().Kind);
-            Assert.AreEqual(SyntaxType.VariableDeclarator, new VariableDeclaratorSyntax().Kind);
-            Assert.AreEqual(SyntaxType.WhenElseClause, new WhenElseClauseSyntax().Kind);
-            Assert.AreEqual(SyntaxType.WhenExpressionsClause, new WhenExpressionsClauseSyntax().Kind);
-            Assert.AreEqual(SyntaxType.WhenTypeClause, new WhenTypeClauseSyntax().Kind);
-            Assert.AreEqual(SyntaxType.WhileStatement, new WhileStatementSyntax().Kind);
+            Assert.That(new AccessorDeclarationSyntax().Kind, Is.EqualTo(SyntaxType.Accessor));
+            Assert.That(new AnnotationSyntax().Kind, Is.EqualTo(SyntaxType.Annotation));
+            Assert.That(new BlockSyntax().Kind, Is.EqualTo(SyntaxType.Block));
+            Assert.That(new BreakStatementSyntax().Kind, Is.EqualTo(SyntaxType.BreakStatement));
+            Assert.That(new CatchClauseSyntax().Kind, Is.EqualTo(SyntaxType.Catch));
+            Assert.That(new ClassDeclarationSyntax().Kind, Is.EqualTo(SyntaxType.Class));
+            Assert.That(new ClassInitializerSyntax().Kind, Is.EqualTo(SyntaxType.ClassInitializer));
+            Assert.That(new MemberDeclarationSyntax().Kind, Is.EqualTo(SyntaxType.ClassMember));
+            Assert.That(new ConstructorDeclarationSyntax().Kind, Is.EqualTo(SyntaxType.Constructor));
+            Assert.That(new DeleteStatementSyntax().Kind, Is.EqualTo(SyntaxType.DeleteStatement));
+            Assert.That(new DoStatementSyntax().Kind, Is.EqualTo(SyntaxType.DoStatement));
+            Assert.That(new EnumDeclarationSyntax().Kind, Is.EqualTo(SyntaxType.Enum));
+            Assert.That(new EnumMemberDeclarationSyntax().Kind, Is.EqualTo(SyntaxType.EnumMember));
+            Assert.That(new ExpressionSyntax().Kind, Is.EqualTo(SyntaxType.Expression));
+            Assert.That(new FieldDeclarationSyntax().Kind, Is.EqualTo(SyntaxType.Field));
+            Assert.That(new FieldDeclaratorSyntax().Kind, Is.EqualTo(SyntaxType.FieldDeclarator));
+            Assert.That(new FinallyClauseSyntax().Kind, Is.EqualTo(SyntaxType.Finally));
+            Assert.That(new ForEachStatementSyntax().Kind, Is.EqualTo(SyntaxType.ForEachStatement));
+            Assert.That(new ForStatementSyntax().Kind, Is.EqualTo(SyntaxType.ForStatement));
+            Assert.That(new IfStatementSyntax().Kind, Is.EqualTo(SyntaxType.IfStatement));
+            Assert.That(new InsertStatementSyntax().Kind, Is.EqualTo(SyntaxType.InsertStatement));
+            Assert.That(new InterfaceDeclarationSyntax().Kind, Is.EqualTo(SyntaxType.Interface));
+            Assert.That(new MethodDeclarationSyntax().Kind, Is.EqualTo(SyntaxType.Method));
+            Assert.That(new ParameterSyntax("i", "i").Kind, Is.EqualTo(SyntaxType.Parameter));
+            Assert.That(new PropertyDeclarationSyntax().Kind, Is.EqualTo(SyntaxType.Property));
+            Assert.That(new RunAsStatementSyntax().Kind, Is.EqualTo(SyntaxType.RunAsStatement));
+            Assert.That(new StatementSyntax().Kind, Is.EqualTo(SyntaxType.Statement));
+            Assert.That(new SwitchStatementSyntax().Kind, Is.EqualTo(SyntaxType.SwitchStatement));
+            Assert.That(new TryStatementSyntax().Kind, Is.EqualTo(SyntaxType.TryStatement));
+            Assert.That(new TypeSyntax().Kind, Is.EqualTo(SyntaxType.Type));
+            Assert.That(new UpdateStatementSyntax().Kind, Is.EqualTo(SyntaxType.UpdateStatement));
+            Assert.That(new VariableDeclarationSyntax().Kind, Is.EqualTo(SyntaxType.VariableDeclaration));
+            Assert.That(new VariableDeclaratorSyntax().Kind, Is.EqualTo(SyntaxType.VariableDeclarator));
+            Assert.That(new WhenElseClauseSyntax().Kind, Is.EqualTo(SyntaxType.WhenElseClause));
+            Assert.That(new WhenExpressionsClauseSyntax().Kind, Is.EqualTo(SyntaxType.WhenExpressionsClause));
+            Assert.That(new WhenTypeClauseSyntax().Kind, Is.EqualTo(SyntaxType.WhenTypeClause));
+            Assert.That(new WhileStatementSyntax().Kind, Is.EqualTo(SyntaxType.WhileStatement));
         }
 
         [Test]
@@ -63,356 +63,356 @@ namespace ApexSharp.ApexParser.Tests.Parser
         {
             var node = new ParameterSyntax("i", "i");
             var proxy = new BaseSyntaxDebuggerProxy(node);
-            Assert.NotNull(proxy.NodeType);
-            Assert.NotNull(proxy.ApexCode);
-            Assert.NotNull(proxy.ToString());
-            Assert.NotNull(node.ToString());
+            Assert.That(proxy.NodeType, Is.Not.Null);
+            Assert.That(proxy.ApexCode, Is.Not.Null);
+            Assert.That(proxy.ToString(), Is.Not.Null);
+            Assert.That(node.ToString(), Is.Not.Null);
         }
 
         [Test]
         public void IdentifierIsALetterFollowedByALetterOrDigitOrUnderscore()
         {
             // every test case should include positive examples
-            Assert.AreEqual("c", Apex.Identifier.Parse("c"));
-            Assert.AreEqual("abc", Apex.Identifier.Parse(" abc "));
-            Assert.AreEqual("Test123", Apex.Identifier.Parse("Test123"));
-            Assert.AreEqual("Hello_cruel_world", Apex.Identifier.Parse("Hello_cruel_world"));
+            Assert.That(Apex.Identifier.Parse("c"), Is.EqualTo("c"));
+            Assert.That(Apex.Identifier.Parse(" abc "), Is.EqualTo("abc"));
+            Assert.That(Apex.Identifier.Parse("Test123"), Is.EqualTo("Test123"));
+            Assert.That(Apex.Identifier.Parse("Hello_cruel_world"), Is.EqualTo("Hello_cruel_world"));
 
             // and negative ones
-            Assert.Throws<ParseException>(() => Apex.Identifier.Parse("1"));
+            Assert.That(() => Apex.Identifier.Parse("1"), Throws.TypeOf<ParseException>());
         }
 
         [Test]
         public void QualifiedIdentifierIsAnStreamOfIdentifiersDelimitedByDots()
         {
             var qi = Apex.QualifiedIdentifier.Parse(" System.debug ").ToList();
-            Assert.AreEqual(2, qi.Count);
-            Assert.AreEqual("System", qi[0]);
-            Assert.AreEqual("debug", qi[1]);
+            Assert.That(qi.Count, Is.EqualTo(2));
+            Assert.That(qi[0], Is.EqualTo("System"));
+            Assert.That(qi[1], Is.EqualTo("debug"));
 
             qi = Apex.QualifiedIdentifier.Parse(" System.Exception ").ToList();
-            Assert.AreEqual(2, qi.Count);
-            Assert.AreEqual("System", qi[0]);
-            Assert.AreEqual("Exception", qi[1]);
+            Assert.That(qi.Count, Is.EqualTo(2));
+            Assert.That(qi[0], Is.EqualTo("System"));
+            Assert.That(qi[1], Is.EqualTo("Exception"));
 
             qi = Apex.QualifiedIdentifier.Parse(@" System . Collections  . Generic ").ToList();
-            Assert.AreEqual(3, qi.Count);
-            Assert.AreEqual("System", qi[0]);
-            Assert.AreEqual("Collections", qi[1]);
-            Assert.AreEqual("Generic", qi[2]);
+            Assert.That(qi.Count, Is.EqualTo(3));
+            Assert.That(qi[0], Is.EqualTo("System"));
+            Assert.That(qi[1], Is.EqualTo("Collections"));
+            Assert.That(qi[2], Is.EqualTo("Generic"));
         }
 
         [Test]
         public void KeywordIsNotAnIdentifier()
         {
-            Assert.Throws<ParseException>(() => Apex.Identifier.Parse("class"));
-            Assert.Throws<ParseException>(() => Apex.Identifier.Parse("public"));
-            Assert.Throws<ParseException>(() => Apex.Identifier.Parse("private"));
-            Assert.Throws<ParseException>(() => Apex.Identifier.Parse("static"));
+            Assert.That(() => Apex.Identifier.Parse("class"), Throws.TypeOf<ParseException>());
+            Assert.That(() => Apex.Identifier.Parse("public"), Throws.TypeOf<ParseException>());
+            Assert.That(() => Apex.Identifier.Parse("private"), Throws.TypeOf<ParseException>());
+            Assert.That(() => Apex.Identifier.Parse("static"), Throws.TypeOf<ParseException>());
         }
 
         [Test]
         public void KeywordIsReturnedInItsNormalizedRepresentation()
         {
-            Assert.AreEqual(ApexKeywords.Void, Apex.Keyword(ApexKeywords.Void).Parse("voiD"));
-            Assert.AreEqual(ApexKeywords.TestMethod, Apex.Keyword(ApexKeywords.TestMethod).Parse("TeStMeThOD"));
-            Assert.AreEqual(ApexKeywords.Last90Days, Apex.Keyword(ApexKeywords.Last90Days).Parse("LAST_90_days"));
+            Assert.That(Apex.Keyword(ApexKeywords.Void).Parse("voiD"), Is.EqualTo(ApexKeywords.Void));
+            Assert.That(Apex.Keyword(ApexKeywords.TestMethod).Parse("TeStMeThOD"), Is.EqualTo(ApexKeywords.TestMethod));
+            Assert.That(Apex.Keyword(ApexKeywords.Last90Days).Parse("LAST_90_days"), Is.EqualTo(ApexKeywords.Last90Days));
         }
 
         [Test]
         public void AnnotationBeginsWithAtSign()
         {
             var ann = Apex.Annotation.Parse(" @isTest ");
-            Assert.AreEqual("IsTest", ann.Identifier);
-            Assert.IsNull(ann.Parameters);
+            Assert.That(ann.Identifier, Is.EqualTo("IsTest"));
+            Assert.That(ann.Parameters, Is.Null);
 
-            Assert.Throws<ParseException>(() => Apex.Annotation.Parse(" isTest "));
+            Assert.That(() => Apex.Annotation.Parse(" isTest "), Throws.TypeOf<ParseException>());
         }
 
         [Test]
         public void AnnotationsCanHaveParameters()
         {
             var ann = Apex.Annotation.Parse(" @isTest(SeeAllData = true) ");
-            Assert.AreEqual("IsTest", ann.Identifier);
-            Assert.AreEqual("SeeAllData = true", ann.Parameters);
+            Assert.That(ann.Identifier, Is.EqualTo("IsTest"));
+            Assert.That(ann.Parameters, Is.EqualTo("SeeAllData = true"));
 
-            Assert.Throws<ParseException>(() => Apex.Annotation.Parse(" @class "));
+            Assert.That(() => Apex.Annotation.Parse(" @class "), Throws.TypeOf<ParseException>());
         }
 
         [Test]
         public void KnownAnnotationsHaveTheirCanonicalForm()
         {
             var ann = Apex.Annotation.Parse(" @future ");
-            Assert.AreEqual("Future", ann.Identifier);
-            Assert.IsNull(ann.Parameters);
+            Assert.That(ann.Identifier, Is.EqualTo("Future"));
+            Assert.That(ann.Parameters, Is.Null);
 
             ann = Apex.Annotation.Parse(" @unknownAnnotation ");
-            Assert.AreEqual("unknownAnnotation", ann.Identifier);
-            Assert.IsNull(ann.Parameters);
+            Assert.That(ann.Identifier, Is.EqualTo("unknownAnnotation"));
+            Assert.That(ann.Parameters, Is.Null);
 
-            Assert.Throws<ParseException>(() => Apex.Annotation.Parse(" @public "));
+            Assert.That(() => Apex.Annotation.Parse(" @public "), Throws.TypeOf<ParseException>());
         }
 
         [Test]
         public void SystemTypeIsOneOfSpecificKeywords()
         {
-            Assert.AreEqual(ApexKeywords.Void, Apex.SystemType.Parse(" void ").Identifier);
-            Assert.AreEqual(ApexKeywords.Int, Apex.SystemType.Parse(" int ").Identifier);
-            Assert.AreEqual(ApexKeywords.Boolean, Apex.SystemType.Parse(" boolean ").Identifier);
+            Assert.That(Apex.SystemType.Parse(" void ").Identifier, Is.EqualTo(ApexKeywords.Void));
+            Assert.That(Apex.SystemType.Parse(" int ").Identifier, Is.EqualTo(ApexKeywords.Int));
+            Assert.That(Apex.SystemType.Parse(" boolean ").Identifier, Is.EqualTo(ApexKeywords.Boolean));
 
             // these keywords aren't types
-            Assert.Throws<ParseException>(() => Apex.SystemType.Parse("class"));
-            Assert.Throws<ParseException>(() => Apex.SystemType.Parse("sharing"));
+            Assert.That(() => Apex.SystemType.Parse("class"), Throws.TypeOf<ParseException>());
+            Assert.That(() => Apex.SystemType.Parse("sharing"), Throws.TypeOf<ParseException>());
         }
 
         [Test]
         public void SystemTypesAreCaseInsensitive()
         {
-            Assert.AreEqual(ApexKeywords.Void, Apex.SystemType.Parse(" Void ").Identifier);
-            Assert.AreEqual(ApexKeywords.Int, Apex.SystemType.Parse(" INT ").Identifier);
-            Assert.AreEqual(ApexKeywords.Boolean, Apex.SystemType.Parse(" BooLeAn ").Identifier);
+            Assert.That(Apex.SystemType.Parse(" Void ").Identifier, Is.EqualTo(ApexKeywords.Void));
+            Assert.That(Apex.SystemType.Parse(" INT ").Identifier, Is.EqualTo(ApexKeywords.Int));
+            Assert.That(Apex.SystemType.Parse(" BooLeAn ").Identifier, Is.EqualTo(ApexKeywords.Boolean));
 
             // these keywords aren't types
-            Assert.Throws<ParseException>(() => Apex.SystemType.Parse("class"));
-            Assert.Throws<ParseException>(() => Apex.SystemType.Parse("sharing"));
+            Assert.That(() => Apex.SystemType.Parse("class"), Throws.TypeOf<ParseException>());
+            Assert.That(() => Apex.SystemType.Parse("sharing"), Throws.TypeOf<ParseException>());
         }
 
         [Test]
         public void NonGenericTypeIsAPrimitiveTypeOrAnIdentifier()
         {
-            Assert.AreEqual(ApexKeywords.Void, Apex.NonGenericType.Parse(" void ").Identifier);
-            Assert.AreEqual(ApexKeywords.String, Apex.NonGenericType.Parse(" String ").Identifier);
-            Assert.AreEqual(ApexKeywords.Boolean, Apex.NonGenericType.Parse(" Boolean ").Identifier);
-            Assert.AreEqual(ApexKeywords.Integer, Apex.NonGenericType.Parse(" Integer ").Identifier);
-            Assert.AreEqual(ApexKeywords.ID, Apex.NonGenericType.Parse(" Id ").Identifier);
-            Assert.AreEqual(ApexKeywords.Int, Apex.NonGenericType.Parse(" int ").Identifier);
+            Assert.That(Apex.NonGenericType.Parse(" void ").Identifier, Is.EqualTo(ApexKeywords.Void));
+            Assert.That(Apex.NonGenericType.Parse(" String ").Identifier, Is.EqualTo(ApexKeywords.String));
+            Assert.That(Apex.NonGenericType.Parse(" Boolean ").Identifier, Is.EqualTo(ApexKeywords.Boolean));
+            Assert.That(Apex.NonGenericType.Parse(" Integer ").Identifier, Is.EqualTo(ApexKeywords.Integer));
+            Assert.That(Apex.NonGenericType.Parse(" Id ").Identifier, Is.EqualTo(ApexKeywords.ID));
+            Assert.That(Apex.NonGenericType.Parse(" int ").Identifier, Is.EqualTo(ApexKeywords.Int));
 
             // not types or non-generic types
-            Assert.Throws<ParseException>(() => Apex.SystemType.Parse("class"));
-            Assert.Throws<ParseException>(() => Apex.SystemType.End().Parse("Map<string, string>"));
+            Assert.That(() => Apex.SystemType.Parse("class"), Throws.TypeOf<ParseException>());
+            Assert.That(() => Apex.SystemType.End().Parse("Map<string, string>"), Throws.TypeOf<ParseException>());
         }
 
         [Test]
         public void TypeParametersIsACommaSeparatedListOfTypeReferencesEnclosedInAngularBraces()
         {
             var tp = Apex.TypeParameters.Parse("<string>").ToList();
-            Assert.AreEqual(1, tp.Count);
-            Assert.AreEqual("String", tp[0].Identifier);
+            Assert.That(tp.Count, Is.EqualTo(1));
+            Assert.That(tp[0].Identifier, Is.EqualTo("String"));
 
             tp = Apex.TypeParameters.Parse(" < Sys.Collections.Hashtable, string, int, void, Sys.Character > ").ToList();
-            Assert.AreEqual(5, tp.Count);
+            Assert.That(tp.Count, Is.EqualTo(5));
 
             var type = tp[0];
-            Assert.AreEqual(2, type.Namespaces.Count);
-            Assert.AreEqual("Sys", type.Namespaces[0]);
-            Assert.AreEqual("Collections", type.Namespaces[1]);
-            Assert.AreEqual("Hashtable", type.Identifier);
+            Assert.That(type.Namespaces.Count, Is.EqualTo(2));
+            Assert.That(type.Namespaces[0], Is.EqualTo("Sys"));
+            Assert.That(type.Namespaces[1], Is.EqualTo("Collections"));
+            Assert.That(type.Identifier, Is.EqualTo("Hashtable"));
 
-            Assert.AreEqual("String", tp[1].Identifier);
-            Assert.AreEqual("int", tp[2].Identifier);
-            Assert.AreEqual("void", tp[3].Identifier);
+            Assert.That(tp[1].Identifier, Is.EqualTo("String"));
+            Assert.That(tp[2].Identifier, Is.EqualTo("int"));
+            Assert.That(tp[3].Identifier, Is.EqualTo("void"));
 
             type = tp[4];
-            Assert.AreEqual(1, type.Namespaces.Count);
-            Assert.AreEqual("Sys", type.Namespaces.Single());
-            Assert.AreEqual("Character", type.Identifier);
+            Assert.That(type.Namespaces.Count, Is.EqualTo(1));
+            Assert.That(type.Namespaces.Single(), Is.EqualTo("Sys"));
+            Assert.That(type.Identifier, Is.EqualTo("Character"));
 
             // not types or non-generic types
-            Assert.Throws<ParseException>(() => Apex.TypeParameters.Parse("string"));
-            Assert.Throws<ParseException>(() => Apex.TypeParameters.Parse("Map<string, string>"));
+            Assert.That(() => Apex.TypeParameters.Parse("string"), Throws.TypeOf<ParseException>());
+            Assert.That(() => Apex.TypeParameters.Parse("Map<string, string>"), Throws.TypeOf<ParseException>());
         }
 
         [Test]
         public void TypeReferenceIsAGenericOrNonGenericType()
         {
             var tr = Apex.TypeReference.Parse(" String ");
-            Assert.AreEqual("String", tr.Identifier);
-            Assert.False(tr.Namespaces.Any());
-            Assert.False(tr.TypeParameters.Any());
-            Assert.False(tr.IsArray);
+            Assert.That(tr.Identifier, Is.EqualTo("String"));
+            Assert.That(tr.Namespaces.Any(), Is.False);
+            Assert.That(tr.TypeParameters.Any(), Is.False);
+            Assert.That(tr.IsArray, Is.False);
 
             tr = Apex.TypeReference.Parse("List<string>");
-            Assert.AreEqual("List", tr.Identifier);
-            Assert.False(tr.Namespaces.Any());
-            Assert.False(tr.IsArray);
+            Assert.That(tr.Identifier, Is.EqualTo("List"));
+            Assert.That(tr.Namespaces.Any(), Is.False);
+            Assert.That(tr.IsArray, Is.False);
 
-            Assert.AreEqual(1, tr.TypeParameters.Count);
-            Assert.AreEqual("String", tr.TypeParameters[0].Identifier);
-            Assert.False(tr.TypeParameters[0].Namespaces.Any());
-            Assert.False(tr.IsArray);
+            Assert.That(tr.TypeParameters.Count, Is.EqualTo(1));
+            Assert.That(tr.TypeParameters[0].Identifier, Is.EqualTo("String"));
+            Assert.That(tr.TypeParameters[0].Namespaces.Any(), Is.False);
+            Assert.That(tr.IsArray, Is.False);
 
             tr = Apex.TypeReference.Parse(" Sys.Collections.MyMap < Sys.String, List<Guid> >");
-            Assert.AreEqual("MyMap", tr.Identifier);
-            Assert.AreEqual(2, tr.Namespaces.Count);
-            Assert.AreEqual("Sys", tr.Namespaces[0]);
-            Assert.AreEqual("Collections", tr.Namespaces[1]);
-            Assert.False(tr.IsArray);
+            Assert.That(tr.Identifier, Is.EqualTo("MyMap"));
+            Assert.That(tr.Namespaces.Count, Is.EqualTo(2));
+            Assert.That(tr.Namespaces[0], Is.EqualTo("Sys"));
+            Assert.That(tr.Namespaces[1], Is.EqualTo("Collections"));
+            Assert.That(tr.IsArray, Is.False);
 
-            Assert.AreEqual(2, tr.TypeParameters.Count);
+            Assert.That(tr.TypeParameters.Count, Is.EqualTo(2));
             var tp = tr.TypeParameters[0];
 
-            Assert.AreEqual("String", tp.Identifier);
-            Assert.AreEqual(1, tp.Namespaces.Count);
-            Assert.False(tp.IsArray);
+            Assert.That(tp.Identifier, Is.EqualTo("String"));
+            Assert.That(tp.Namespaces.Count, Is.EqualTo(1));
+            Assert.That(tp.IsArray, Is.False);
 
             tr = Apex.TypeReference.Parse(" string [ ] ");
-            Assert.AreEqual("String", tr.Identifier);
-            Assert.False(tr.Namespaces.Any());
-            Assert.True(tr.IsArray);
+            Assert.That(tr.Identifier, Is.EqualTo("String"));
+            Assert.That(tr.Namespaces.Any(), Is.False);
+            Assert.That(tr.IsArray, Is.True);
 
             tr = Apex.TypeReference.Parse(" List <string>[]");
-            Assert.AreEqual("List", tr.Identifier);
-            Assert.False(tr.Namespaces.Any());
-            Assert.True(tr.IsArray);
+            Assert.That(tr.Identifier, Is.EqualTo("List"));
+            Assert.That(tr.Namespaces.Any(), Is.False);
+            Assert.That(tr.IsArray, Is.True);
 
             tr = Apex.TypeReference.Parse(" System.TypeException ");
-            Assert.AreEqual("TypeException", tr.Identifier);
+            Assert.That(tr.Identifier, Is.EqualTo("TypeException"));
         }
 
         [Test]
         public void ParameterDeclarationIsTypeAndNamePair()
         {
             var pd = Apex.ParameterDeclaration.Parse(" int a");
-            Assert.AreEqual("int", pd.Type.Identifier);
-            Assert.AreEqual("a", pd.Identifier);
-            Assert.AreEqual(0, pd.Modifiers.Count);
+            Assert.That(pd.Type.Identifier, Is.EqualTo("int"));
+            Assert.That(pd.Identifier, Is.EqualTo("a"));
+            Assert.That(pd.Modifiers.Count, Is.EqualTo(0));
 
             pd = Apex.ParameterDeclaration.Parse(" SomeClass b");
-            Assert.AreEqual("SomeClass", pd.Type.Identifier);
-            Assert.AreEqual("b", pd.Identifier);
-            Assert.AreEqual(0, pd.Modifiers.Count);
+            Assert.That(pd.Type.Identifier, Is.EqualTo("SomeClass"));
+            Assert.That(pd.Identifier, Is.EqualTo("b"));
+            Assert.That(pd.Modifiers.Count, Is.EqualTo(0));
 
             pd = Apex.ParameterDeclaration.Parse(" List<string> stringList");
-            Assert.AreEqual("List", pd.Type.Identifier);
-            Assert.AreEqual(1, pd.Type.TypeParameters.Count);
-            Assert.AreEqual("String", pd.Type.TypeParameters[0].Identifier);
-            Assert.AreEqual("stringList", pd.Identifier);
-            Assert.AreEqual(0, pd.Modifiers.Count);
+            Assert.That(pd.Type.Identifier, Is.EqualTo("List"));
+            Assert.That(pd.Type.TypeParameters.Count, Is.EqualTo(1));
+            Assert.That(pd.Type.TypeParameters[0].Identifier, Is.EqualTo("String"));
+            Assert.That(pd.Identifier, Is.EqualTo("stringList"));
+            Assert.That(pd.Modifiers.Count, Is.EqualTo(0));
 
             pd = Apex.ParameterDeclaration.Parse(" final int a");
-            Assert.AreEqual("int", pd.Type.Identifier);
-            Assert.AreEqual("a", pd.Identifier);
-            Assert.AreEqual(1, pd.Modifiers.Count);
-            Assert.AreEqual("final", pd.Modifiers[0]);
+            Assert.That(pd.Type.Identifier, Is.EqualTo("int"));
+            Assert.That(pd.Identifier, Is.EqualTo("a"));
+            Assert.That(pd.Modifiers.Count, Is.EqualTo(1));
+            Assert.That(pd.Modifiers[0], Is.EqualTo("final"));
 
-            Assert.Throws<ParseException>(() => Apex.ParameterDeclaration.Parse("Hello!"));
+            Assert.That(() => Apex.ParameterDeclaration.Parse("Hello!"), Throws.TypeOf<ParseException>());
         }
 
         [Test]
         public void ParameterDeclarationsIsACommaSeparaterListOfParameterDeclarations()
         {
             var pds = Apex.ParameterDeclarations.Parse(" int a, String b").ToList();
-            Assert.AreEqual(2, pds.Count);
+            Assert.That(pds.Count, Is.EqualTo(2));
 
             var pd = pds[0];
-            Assert.AreEqual("int", pd.Type.Identifier);
-            Assert.AreEqual("a", pd.Identifier);
+            Assert.That(pd.Type.Identifier, Is.EqualTo("int"));
+            Assert.That(pd.Identifier, Is.EqualTo("a"));
 
             pd = pds[1];
-            Assert.AreEqual("String", pd.Type.Identifier);
-            Assert.AreEqual("b", pd.Identifier);
+            Assert.That(pd.Type.Identifier, Is.EqualTo("String"));
+            Assert.That(pd.Identifier, Is.EqualTo("b"));
 
-            Assert.Throws<ParseException>(() => Apex.ParameterDeclaration.Parse("Hello!"));
+            Assert.That(() => Apex.ParameterDeclaration.Parse("Hello!"), Throws.TypeOf<ParseException>());
         }
 
         [Test]
         public void MethodParametersCanBeJustEmptyBraces()
         {
             var mp = Apex.MethodParameters.Parse(" () ");
-            Assert.NotNull(mp);
-            Assert.False(mp.Any());
+            Assert.That(mp, Is.Not.Null);
+            Assert.That(mp.Any(), Is.False);
 
             // unmatched braces, bad input, etc
-            Assert.Throws<ParseException>(() => Apex.MethodParameters.Parse("("));
-            Assert.Throws<ParseException>(() => Apex.MethodParameters.Parse("(())"));
-            Assert.Throws<ParseException>(() => Apex.MethodParameters.Parse("Hello"));
+            Assert.That(() => Apex.MethodParameters.Parse("("), Throws.TypeOf<ParseException>());
+            Assert.That(() => Apex.MethodParameters.Parse("(())"), Throws.TypeOf<ParseException>());
+            Assert.That(() => Apex.MethodParameters.Parse("Hello"), Throws.TypeOf<ParseException>());
         }
 
         [Test]
         public void MethodParametersIsCommaSeparatedParameterDeclarationsWithinBraces()
         {
             var mp = Apex.MethodParameters.Parse(" (Integer a, char b,  Sys.MyList<Boolean> c123 ) ");
-            Assert.NotNull(mp);
-            Assert.AreEqual(3, mp.Count);
+            Assert.That(mp, Is.Not.Null);
+            Assert.That(mp.Count, Is.EqualTo(3));
 
             var pd = mp[0];
-            Assert.AreEqual("Integer", pd.Type.Identifier);
-            Assert.AreEqual("a", pd.Identifier);
+            Assert.That(pd.Type.Identifier, Is.EqualTo("Integer"));
+            Assert.That(pd.Identifier, Is.EqualTo("a"));
 
             pd = mp[1];
-            Assert.AreEqual("char", pd.Type.Identifier);
-            Assert.AreEqual("b", pd.Identifier);
+            Assert.That(pd.Type.Identifier, Is.EqualTo("char"));
+            Assert.That(pd.Identifier, Is.EqualTo("b"));
 
             pd = mp[2];
-            Assert.AreEqual("MyList", pd.Type.Identifier);
-            Assert.AreEqual(1, pd.Type.Namespaces.Count);
-            Assert.AreEqual("Sys", pd.Type.Namespaces[0]);
-            Assert.AreEqual(1, pd.Type.TypeParameters.Count);
-            Assert.AreEqual("Boolean", pd.Type.TypeParameters[0].Identifier);
-            Assert.AreEqual("c123", pd.Identifier);
+            Assert.That(pd.Type.Identifier, Is.EqualTo("MyList"));
+            Assert.That(pd.Type.Namespaces.Count, Is.EqualTo(1));
+            Assert.That(pd.Type.Namespaces[0], Is.EqualTo("Sys"));
+            Assert.That(pd.Type.TypeParameters.Count, Is.EqualTo(1));
+            Assert.That(pd.Type.TypeParameters[0].Identifier, Is.EqualTo("Boolean"));
+            Assert.That(pd.Identifier, Is.EqualTo("c123"));
 
             // bad input examples
-            Assert.Throws<ParseException>(() => Apex.MethodParameters.Parse(" (Integer a, char b,  Boolean ) "));
-            Assert.Throws<ParseException>(() => Apex.MethodParameters.Parse("123"));
-            Assert.Throws<ParseException>(() => Apex.MethodParameters.Parse("int a"));
+            Assert.That(() => Apex.MethodParameters.Parse(" (Integer a, char b,  Boolean ) "), Throws.TypeOf<ParseException>());
+            Assert.That(() => Apex.MethodParameters.Parse("123"), Throws.TypeOf<ParseException>());
+            Assert.That(() => Apex.MethodParameters.Parse("int a"), Throws.TypeOf<ParseException>());
         }
 
         [Test]
         public void ModifiersCanBePublicPrivateEtc()
         {
-            Assert.AreEqual("public", Apex.Modifier.Parse(" \n public "));
-            Assert.AreEqual("private", Apex.Modifier.Parse(" private \t"));
-            Assert.AreEqual("with sharing", Apex.Modifier.Parse(@" with
-                sharing"));
+            Assert.That(Apex.Modifier.Parse(" \n public "), Is.EqualTo("public"));
+            Assert.That(Apex.Modifier.Parse(" private \t"), Is.EqualTo("private"));
+            Assert.That(Apex.Modifier.Parse(@" with
+                sharing"), Is.EqualTo("with sharing"));
 
             // bad input
-            Assert.Throws<ParseException>(() => Apex.Modifier.Parse(" whatever "));
+            Assert.That(() => Apex.Modifier.Parse(" whatever "), Throws.TypeOf<ParseException>());
         }
 
         [Test]
         public void ModifiersAreCaseInsensitive()
         {
-            Assert.AreEqual("public", Apex.Modifier.Parse(" \n Public "));
-            Assert.AreEqual("private", Apex.Modifier.Parse(" PRIVATE \t"));
-            Assert.AreEqual("with sharing", Apex.Modifier.Parse(@" With
-                SHARING"));
+            Assert.That(Apex.Modifier.Parse(" \n Public "), Is.EqualTo("public"));
+            Assert.That(Apex.Modifier.Parse(" PRIVATE \t"), Is.EqualTo("private"));
+            Assert.That(Apex.Modifier.Parse(@" With
+                SHARING"), Is.EqualTo("with sharing"));
 
             // bad input
-            Assert.Throws<ParseException>(() => Apex.Modifier.Parse(" whatever "));
+            Assert.That(() => Apex.Modifier.Parse(" whatever "), Throws.TypeOf<ParseException>());
         }
 
         [Test]
         public void BlockSupportsNestedBlocks()
         {
             var block = Apex.Block.Parse("{123;}");
-            Assert.AreEqual(1, block.Statements.Count);
-            Assert.AreEqual("123", block.Statements[0].Body);
+            Assert.That(block.Statements.Count, Is.EqualTo(1));
+            Assert.That(block.Statements[0].Body, Is.EqualTo("123"));
 
             block = Apex.Block.Parse("{ break; return true; continue; }");
-            Assert.AreEqual(3, block.Statements.Count);
+            Assert.That(block.Statements.Count, Is.EqualTo(3));
             var breakStmt = block.Statements[0] as BreakStatementSyntax;
-            Assert.NotNull(breakStmt);
+            Assert.That(breakStmt, Is.Not.Null);
             var ret = block.Statements[1] as ReturnStatementSyntax;
-            Assert.NotNull(ret);
-            Assert.NotNull(ret.Expression);
-            Assert.AreEqual("true", ret.Expression.ExpressionString);
-            Assert.NotNull(block.Statements[2] as ContinueStatementSyntax);
+            Assert.That(ret, Is.Not.Null);
+            Assert.That(ret.Expression, Is.Not.Null);
+            Assert.That(ret.Expression.ExpressionString, Is.EqualTo("true"));
+            Assert.That(block.Statements[2] as ContinueStatementSyntax, Is.Not.Null);
 
             block = Apex.Block.Parse("{ if (false) { } }");
-            Assert.AreEqual(1, block.Statements.Count);
+            Assert.That(block.Statements.Count, Is.EqualTo(1));
             var ifstmt = block.Statements[0] as IfStatementSyntax;
-            Assert.NotNull(ifstmt);
-            Assert.AreEqual("false", ifstmt.Expression.ExpressionString);
-            Assert.NotNull(ifstmt.ThenStatement);
-            Assert.Null(ifstmt.ElseStatement);
+            Assert.That(ifstmt, Is.Not.Null);
+            Assert.That(ifstmt.Expression.ExpressionString, Is.EqualTo("false"));
+            Assert.That(ifstmt.ThenStatement, Is.Not.Null);
+            Assert.That(ifstmt.ElseStatement, Is.Null);
 
             block = ifstmt.ThenStatement as BlockSyntax;
-            Assert.NotNull(block);
-            Assert.IsFalse(block.Statements.Any());
+            Assert.That(block, Is.Not.Null);
+            Assert.That(block.Statements.Any(), Is.False);
 
             // bad input
-            Assert.Throws<ParseException>(() => Apex.Block.End().Parse("{}}"));
-            Assert.Throws<ParseException>(() => Apex.Block.Parse("{"));
+            Assert.That(() => Apex.Block.End().Parse("{}}"), Throws.TypeOf<ParseException>());
+            Assert.That(() => Apex.Block.Parse("{"), Throws.TypeOf<ParseException>());
         }
 
         [Test]
@@ -420,12 +420,12 @@ namespace ApexSharp.ApexParser.Tests.Parser
         {
             // parameterless method
             var md = Apex.MethodDeclaration.Parse("void Test() {}");
-            Assert.False(md.IsAbstract);
-            Assert.False(md.Annotations.Any());
-            Assert.False(md.Modifiers.Any());
-            Assert.False(md.Parameters.Any());
-            Assert.AreEqual("void", md.ReturnType.Identifier);
-            Assert.AreEqual("Test", md.Identifier);
+            Assert.That(md.IsAbstract, Is.False);
+            Assert.That(md.Annotations.Any(), Is.False);
+            Assert.That(md.Modifiers.Any(), Is.False);
+            Assert.That(md.Parameters.Any(), Is.False);
+            Assert.That(md.ReturnType.Identifier, Is.EqualTo("void"));
+            Assert.That(md.Identifier, Is.EqualTo("Test"));
 
             // method with parameters
             md = Apex.MethodDeclaration.Parse(@"
@@ -433,23 +433,23 @@ namespace ApexSharp.ApexParser.Tests.Parser
             {
             } ");
 
-            Assert.False(md.IsAbstract);
-            Assert.False(md.Annotations.Any());
-            Assert.False(md.Modifiers.Any());
-            Assert.AreEqual(2, md.Parameters.Count);
-            Assert.AreEqual("String", md.ReturnType.Identifier);
-            Assert.AreEqual("Hello", md.Identifier);
+            Assert.That(md.IsAbstract, Is.False);
+            Assert.That(md.Annotations.Any(), Is.False);
+            Assert.That(md.Modifiers.Any(), Is.False);
+            Assert.That(md.Parameters.Count, Is.EqualTo(2));
+            Assert.That(md.ReturnType.Identifier, Is.EqualTo("String"));
+            Assert.That(md.Identifier, Is.EqualTo("Hello"));
 
             var mp = md.Parameters;
-            Assert.AreEqual(2, mp.Count);
+            Assert.That(mp.Count, Is.EqualTo(2));
 
             var pd = mp[0];
-            Assert.AreEqual("String", pd.Type.Identifier);
-            Assert.AreEqual("name", pd.Identifier);
+            Assert.That(pd.Type.Identifier, Is.EqualTo("String"));
+            Assert.That(pd.Identifier, Is.EqualTo("name"));
 
             pd = mp[1];
-            Assert.AreEqual("Boolean", pd.Type.Identifier);
-            Assert.AreEqual("newLine", pd.Identifier);
+            Assert.That(pd.Type.Identifier, Is.EqualTo("Boolean"));
+            Assert.That(pd.Identifier, Is.EqualTo("newLine"));
 
             // method with visibility
             md = Apex.MethodDeclaration.Parse(@"
@@ -457,46 +457,46 @@ namespace ApexSharp.ApexParser.Tests.Parser
             {
             } ");
 
-            Assert.False(md.IsAbstract);
-            Assert.False(md.Annotations.Any());
-            Assert.AreEqual(1, md.Modifiers.Count);
-            Assert.AreEqual("public", md.Modifiers[0]);
-            Assert.AreEqual("List", md.ReturnType.Identifier);
-            Assert.AreEqual(1, md.ReturnType.TypeParameters.Count);
-            Assert.AreEqual("int", md.ReturnType.TypeParameters[0].Identifier);
-            Assert.AreEqual("Add", md.Identifier);
-            Assert.AreEqual(3, md.Parameters.Count);
+            Assert.That(md.IsAbstract, Is.False);
+            Assert.That(md.Annotations.Any(), Is.False);
+            Assert.That(md.Modifiers.Count, Is.EqualTo(1));
+            Assert.That(md.Modifiers[0], Is.EqualTo("public"));
+            Assert.That(md.ReturnType.Identifier, Is.EqualTo("List"));
+            Assert.That(md.ReturnType.TypeParameters.Count, Is.EqualTo(1));
+            Assert.That(md.ReturnType.TypeParameters[0].Identifier, Is.EqualTo("int"));
+            Assert.That(md.Identifier, Is.EqualTo("Add"));
+            Assert.That(md.Parameters.Count, Is.EqualTo(3));
 
             mp = md.Parameters;
-            Assert.AreEqual(3, mp.Count);
+            Assert.That(mp.Count, Is.EqualTo(3));
 
             pd = mp[0];
-            Assert.AreEqual("int", pd.Type.Identifier);
-            Assert.AreEqual("x", pd.Identifier);
+            Assert.That(pd.Type.Identifier, Is.EqualTo("int"));
+            Assert.That(pd.Identifier, Is.EqualTo("x"));
 
             // a method with annotation
             md = Apex.MethodDeclaration.Parse("@isTest void Test() {}");
-            Assert.False(md.IsAbstract);
-            Assert.AreEqual(1, md.Annotations.Count);
-            Assert.AreEqual("IsTest", md.Annotations[0].Identifier);
-            Assert.False(md.Modifiers.Any());
-            Assert.False(md.Parameters.Any());
-            Assert.AreEqual("void", md.ReturnType.Identifier);
-            Assert.AreEqual("Test", md.Identifier);
+            Assert.That(md.IsAbstract, Is.False);
+            Assert.That(md.Annotations.Count, Is.EqualTo(1));
+            Assert.That(md.Annotations[0].Identifier, Is.EqualTo("IsTest"));
+            Assert.That(md.Modifiers.Any(), Is.False);
+            Assert.That(md.Parameters.Any(), Is.False);
+            Assert.That(md.ReturnType.Identifier, Is.EqualTo("void"));
+            Assert.That(md.Identifier, Is.EqualTo("Test"));
 
             // a method without the body
             md = Apex.MethodDeclaration.Parse("@isTest void Test();");
-            Assert.True(md.IsAbstract);
-            Assert.AreEqual(1, md.Annotations.Count);
-            Assert.AreEqual("IsTest", md.Annotations[0].Identifier);
-            Assert.False(md.Modifiers.Any());
-            Assert.False(md.Parameters.Any());
-            Assert.AreEqual("void", md.ReturnType.Identifier);
-            Assert.AreEqual("Test", md.Identifier);
+            Assert.That(md.IsAbstract, Is.True);
+            Assert.That(md.Annotations.Count, Is.EqualTo(1));
+            Assert.That(md.Annotations[0].Identifier, Is.EqualTo("IsTest"));
+            Assert.That(md.Modifiers.Any(), Is.False);
+            Assert.That(md.Parameters.Any(), Is.False);
+            Assert.That(md.ReturnType.Identifier, Is.EqualTo("void"));
+            Assert.That(md.Identifier, Is.EqualTo("Test"));
 
             // invalid input
-            Assert.Throws<ParseException>(() => Apex.MethodDeclaration.Parse("void Test {}"));
-            Assert.Throws<ParseException>(() => Apex.MethodDeclaration.Parse("void AnotherTest()() {}"));
+            Assert.That(() => Apex.MethodDeclaration.Parse("void Test {}"), Throws.TypeOf<ParseException>());
+            Assert.That(() => Apex.MethodDeclaration.Parse("void AnotherTest()() {}"), Throws.TypeOf<ParseException>());
         }
 
         [Test]
@@ -504,12 +504,12 @@ namespace ApexSharp.ApexParser.Tests.Parser
         {
             // parameterless constructor
             var md = Apex.MethodDeclaration.Parse("public Disposable() {}");
-            Assert.False(md.Annotations.Any());
-            Assert.AreEqual(1, md.Modifiers.Count);
-            Assert.AreEqual("public", md.Modifiers[0]);
-            Assert.False(md.Parameters.Any());
-            Assert.AreEqual("Disposable", md.ReturnType.Identifier);
-            Assert.AreEqual("Disposable", md.Identifier);
+            Assert.That(md.Annotations.Any(), Is.False);
+            Assert.That(md.Modifiers.Count, Is.EqualTo(1));
+            Assert.That(md.Modifiers[0], Is.EqualTo("public"));
+            Assert.That(md.Parameters.Any(), Is.False);
+            Assert.That(md.ReturnType.Identifier, Is.EqualTo("Disposable"));
+            Assert.That(md.Identifier, Is.EqualTo("Disposable"));
 
             // constructor with parameters
             md = Apex.MethodDeclaration.Parse(@"
@@ -517,280 +517,280 @@ namespace ApexSharp.ApexParser.Tests.Parser
             {
             } ");
 
-            Assert.False(md.Annotations.Any());
-            Assert.False(md.Modifiers.Any());
-            Assert.AreEqual(2, md.Parameters.Count);
-            Assert.AreEqual("MyService", md.ReturnType.Identifier);
-            Assert.AreEqual("MyService", md.Identifier);
+            Assert.That(md.Annotations.Any(), Is.False);
+            Assert.That(md.Modifiers.Any(), Is.False);
+            Assert.That(md.Parameters.Count, Is.EqualTo(2));
+            Assert.That(md.ReturnType.Identifier, Is.EqualTo("MyService"));
+            Assert.That(md.Identifier, Is.EqualTo("MyService"));
 
             var mp = md.Parameters;
-            Assert.AreEqual(2, mp.Count);
+            Assert.That(mp.Count, Is.EqualTo(2));
 
             var pd = mp[0];
-            Assert.AreEqual("String", pd.Type.Identifier);
-            Assert.AreEqual("name", pd.Identifier);
+            Assert.That(pd.Type.Identifier, Is.EqualTo("String"));
+            Assert.That(pd.Identifier, Is.EqualTo("name"));
 
             pd = mp[1];
-            Assert.AreEqual("Boolean", pd.Type.Identifier);
-            Assert.AreEqual("newLine", pd.Identifier);
+            Assert.That(pd.Type.Identifier, Is.EqualTo("Boolean"));
+            Assert.That(pd.Identifier, Is.EqualTo("newLine"));
 
             // a constructor with annotation
             md = Apex.MethodDeclaration.Parse("@isTest SampleClass() {}");
-            Assert.AreEqual(1, md.Annotations.Count);
-            Assert.AreEqual("IsTest", md.Annotations[0].Identifier);
-            Assert.False(md.Modifiers.Any());
-            Assert.False(md.Parameters.Any());
-            Assert.AreEqual("SampleClass", md.ReturnType.Identifier);
-            Assert.AreEqual("SampleClass", md.Identifier);
+            Assert.That(md.Annotations.Count, Is.EqualTo(1));
+            Assert.That(md.Annotations[0].Identifier, Is.EqualTo("IsTest"));
+            Assert.That(md.Modifiers.Any(), Is.False);
+            Assert.That(md.Parameters.Any(), Is.False);
+            Assert.That(md.ReturnType.Identifier, Is.EqualTo("SampleClass"));
+            Assert.That(md.Identifier, Is.EqualTo("SampleClass"));
 
             // invalid input
-            Assert.Throws<ParseException>(() => Apex.MethodDeclaration.Parse("public Test {}"));
-            Assert.Throws<ParseException>(() => Apex.MethodDeclaration.Parse("static AnotherTest()() {}"));
+            Assert.That(() => Apex.MethodDeclaration.Parse("public Test {}"), Throws.TypeOf<ParseException>());
+            Assert.That(() => Apex.MethodDeclaration.Parse("static AnotherTest()() {}"), Throws.TypeOf<ParseException>());
         }
 
         [Test]
         public void TypeAndNameIsJustATypeReferenceAndIdentifierPair()
         {
             var tn = Apex.TypeAndName.Parse("string a");
-            Assert.AreEqual("String", tn.Type.Identifier);
-            Assert.AreEqual("a", tn.Identifier);
+            Assert.That(tn.Type.Identifier, Is.EqualTo("String"));
+            Assert.That(tn.Identifier, Is.EqualTo("a"));
 
             tn = Apex.TypeAndName.Parse("void Test");
-            Assert.AreEqual("void", tn.Type.Identifier);
-            Assert.AreEqual("Test", tn.Identifier);
+            Assert.That(tn.Type.Identifier, Is.EqualTo("void"));
+            Assert.That(tn.Identifier, Is.EqualTo("Test"));
 
             tn = Apex.TypeAndName.Parse("ClassOne");
-            Assert.AreEqual("ClassOne", tn.Type.Identifier);
-            Assert.IsNull(tn.Identifier);
+            Assert.That(tn.Type.Identifier, Is.EqualTo("ClassOne"));
+            Assert.That(tn.Identifier, Is.Null);
         }
 
         [Test]
         public void PropertyAccessorCanBeEmpty()
         {
             var get = Apex.PropertyAccessor.Parse(" get ; ");
-            Assert.False(get.LeadingComments.Any());
-            Assert.False(get.Annotations.Any());
-            Assert.False(get.Modifiers.Any());
-            Assert.True(get.IsGetter);
-            Assert.Null(get.Body);
+            Assert.That(get.LeadingComments.Any(), Is.False);
+            Assert.That(get.Annotations.Any(), Is.False);
+            Assert.That(get.Modifiers.Any(), Is.False);
+            Assert.That(get.IsGetter, Is.True);
+            Assert.That(get.Body, Is.Null);
 
             var set = Apex.PropertyAccessor.Parse(" set ; ");
-            Assert.False(set.LeadingComments.Any());
-            Assert.False(set.Annotations.Any());
-            Assert.False(set.Modifiers.Any());
-            Assert.True(set.IsSetter);
-            Assert.Null(set.Body);
+            Assert.That(set.LeadingComments.Any(), Is.False);
+            Assert.That(set.Annotations.Any(), Is.False);
+            Assert.That(set.Modifiers.Any(), Is.False);
+            Assert.That(set.IsSetter, Is.True);
+            Assert.That(set.Body, Is.Null);
         }
 
         [Test]
         public void PropertyAccessorCanHaveBlocks()
         {
             var get = Apex.PropertyAccessor.Parse(" get { return myProperty; } ");
-            Assert.False(get.LeadingComments.Any());
-            Assert.False(get.Annotations.Any());
-            Assert.False(get.Modifiers.Any());
-            Assert.True(get.IsGetter);
+            Assert.That(get.LeadingComments.Any(), Is.False);
+            Assert.That(get.Annotations.Any(), Is.False);
+            Assert.That(get.Modifiers.Any(), Is.False);
+            Assert.That(get.IsGetter, Is.True);
 
             var block = get.Body;
-            Assert.NotNull(block);
-            Assert.AreEqual(1, block.Statements.Count);
-            Assert.AreEqual("myProperty", (block.Statements[0] as ReturnStatementSyntax).Expression.ExpressionString);
+            Assert.That(block, Is.Not.Null);
+            Assert.That(block.Statements.Count, Is.EqualTo(1));
+            Assert.That((block.Statements[0] as ReturnStatementSyntax).Expression.ExpressionString, Is.EqualTo("myProperty"));
 
             var set = Apex.PropertyAccessor.Parse(" set { myProperty = value; if (true) { value++; } } ");
-            Assert.False(set.LeadingComments.Any());
-            Assert.False(set.Annotations.Any());
-            Assert.False(set.Modifiers.Any());
-            Assert.IsTrue(set.IsSetter);
+            Assert.That(set.LeadingComments.Any(), Is.False);
+            Assert.That(set.Annotations.Any(), Is.False);
+            Assert.That(set.Modifiers.Any(), Is.False);
+            Assert.That(set.IsSetter, Is.True);
 
             block = set.Body;
-            Assert.NotNull(block);
-            Assert.AreEqual(2, block.Statements.Count);
-            Assert.AreEqual("myProperty = value", block.Statements[0].Body);
+            Assert.That(block, Is.Not.Null);
+            Assert.That(block.Statements.Count, Is.EqualTo(2));
+            Assert.That(block.Statements[0].Body, Is.EqualTo("myProperty = value"));
 
             var ifstmt = block.Statements[1] as IfStatementSyntax;
-            Assert.NotNull(ifstmt);
-            Assert.NotNull(ifstmt.ThenStatement);
-            Assert.Null(ifstmt.ElseStatement);
+            Assert.That(ifstmt, Is.Not.Null);
+            Assert.That(ifstmt.ThenStatement, Is.Not.Null);
+            Assert.That(ifstmt.ElseStatement, Is.Null);
 
             block = ifstmt.ThenStatement as BlockSyntax;
-            Assert.NotNull(block);
-            Assert.AreEqual(1, block.Statements.Count);
-            Assert.AreEqual("value++", block.Statements[0].Body);
+            Assert.That(block, Is.Not.Null);
+            Assert.That(block.Statements.Count, Is.EqualTo(1));
+            Assert.That(block.Statements[0].Body, Is.EqualTo("value++"));
         }
 
         [Test]
         public void PropertyAccessorCanHaveAccessModifiers()
         {
             var get = Apex.PropertyAccessor.Parse(" public get { return 0; }");
-            Assert.False(get.LeadingComments.Any());
-            Assert.False(get.Annotations.Any());
-            Assert.AreEqual(1, get.Modifiers.Count);
-            Assert.AreEqual("public", get.Modifiers[0]);
-            Assert.True(get.IsGetter);
+            Assert.That(get.LeadingComments.Any(), Is.False);
+            Assert.That(get.Annotations.Any(), Is.False);
+            Assert.That(get.Modifiers.Count, Is.EqualTo(1));
+            Assert.That(get.Modifiers[0], Is.EqualTo("public"));
+            Assert.That(get.IsGetter, Is.True);
 
             var block = get.Body;
-            Assert.NotNull(block);
-            Assert.AreEqual(1, block.Statements.Count);
-            Assert.AreEqual("0", (block.Statements[0] as ReturnStatementSyntax).Expression.ExpressionString);
+            Assert.That(block, Is.Not.Null);
+            Assert.That(block.Statements.Count, Is.EqualTo(1));
+            Assert.That((block.Statements[0] as ReturnStatementSyntax).Expression.ExpressionString, Is.EqualTo("0"));
         }
 
         [Test]
         public void PropertyAccessorCanHaveComments()
         {
             var get = Apex.PropertyAccessor.End().Parse(" get; // getter");
-            Assert.False(get.LeadingComments.Any());
-            Assert.False(get.Annotations.Any());
-            Assert.AreEqual(0, get.Modifiers.Count);
-            Assert.True(get.IsGetter);
-            Assert.Null(get.Body);
+            Assert.That(get.LeadingComments.Any(), Is.False);
+            Assert.That(get.Annotations.Any(), Is.False);
+            Assert.That(get.Modifiers.Count, Is.EqualTo(0));
+            Assert.That(get.IsGetter, Is.True);
+            Assert.That(get.Body, Is.Null);
         }
 
         [Test]
         public void PropertyHasTypeNameGettersAndOrSetters()
         {
             var prop = Apex.PropertyDeclaration.Parse(" int x { get; }");
-            Assert.AreEqual("int", prop.Type.Identifier);
-            Assert.AreEqual("x", prop.Identifier);
-            Assert.Null(prop.Setter);
-            Assert.NotNull(prop.Getter);
-            Assert.True(prop.Getter.IsEmpty);
+            Assert.That(prop.Type.Identifier, Is.EqualTo("int"));
+            Assert.That(prop.Identifier, Is.EqualTo("x"));
+            Assert.That(prop.Setter, Is.Null);
+            Assert.That(prop.Getter, Is.Not.Null);
+            Assert.That(prop.Getter.IsEmpty, Is.True);
 
             prop = Apex.PropertyDeclaration.Parse(" String Version { set { version = value; } }");
-            Assert.AreEqual("String", prop.Type.Identifier);
-            Assert.AreEqual("Version", prop.Identifier);
-            Assert.Null(prop.Getter);
-            Assert.NotNull(prop.Setter);
+            Assert.That(prop.Type.Identifier, Is.EqualTo("String"));
+            Assert.That(prop.Identifier, Is.EqualTo("Version"));
+            Assert.That(prop.Getter, Is.Null);
+            Assert.That(prop.Setter, Is.Not.Null);
 
             var block = prop.Setter.Body;
-            Assert.NotNull(block);
-            Assert.AreEqual(1, block.Statements.Count);
-            Assert.AreEqual("version = value", block.Statements[0].Body);
+            Assert.That(block, Is.Not.Null);
+            Assert.That(block.Statements.Count, Is.EqualTo(1));
+            Assert.That(block.Statements[0].Body, Is.EqualTo("version = value"));
 
             prop = Apex.PropertyDeclaration.Parse(@"// length
                 @dataMember
                 int length { get; }");
-            Assert.AreEqual(1, prop.LeadingComments.Count);
-            Assert.AreEqual("length", prop.LeadingComments[0].Trim());
-            Assert.AreEqual(1, prop.Annotations.Count);
-            Assert.AreEqual("dataMember", prop.Annotations[0].Identifier);
-            Assert.AreEqual("int", prop.Type.Identifier);
-            Assert.AreEqual("length", prop.Identifier);
-            Assert.Null(prop.Setter);
-            Assert.NotNull(prop.Getter);
-            Assert.True(prop.Getter.IsEmpty);
+            Assert.That(prop.LeadingComments.Count, Is.EqualTo(1));
+            Assert.That(prop.LeadingComments[0].Trim(), Is.EqualTo("length"));
+            Assert.That(prop.Annotations.Count, Is.EqualTo(1));
+            Assert.That(prop.Annotations[0].Identifier, Is.EqualTo("dataMember"));
+            Assert.That(prop.Type.Identifier, Is.EqualTo("int"));
+            Assert.That(prop.Identifier, Is.EqualTo("length"));
+            Assert.That(prop.Setter, Is.Null);
+            Assert.That(prop.Getter, Is.Not.Null);
+            Assert.That(prop.Getter.IsEmpty, Is.True);
         }
 
         [Test]
         public void FieldHasTypeAndNameWithoutPropertyAccessors()
         {
             var field = Apex.FieldDeclaration.Parse(" /* Counter */ @dataMember public static int counter;");
-            Assert.AreEqual(1, field.LeadingComments.Count);
-            Assert.AreEqual("Counter", field.LeadingComments[0].Trim());
-            Assert.AreEqual(1, field.Annotations.Count);
-            Assert.AreEqual("dataMember", field.Annotations[0].Identifier);
-            Assert.AreEqual(2, field.Modifiers.Count);
-            Assert.AreEqual("public", field.Modifiers[0]);
-            Assert.AreEqual("static", field.Modifiers[1]);
-            Assert.AreEqual("int", field.Type.Identifier);
-            Assert.AreEqual(1, field.Fields.Count);
-            Assert.AreEqual("counter", field.Fields[0].Identifier);
+            Assert.That(field.LeadingComments.Count, Is.EqualTo(1));
+            Assert.That(field.LeadingComments[0].Trim(), Is.EqualTo("Counter"));
+            Assert.That(field.Annotations.Count, Is.EqualTo(1));
+            Assert.That(field.Annotations[0].Identifier, Is.EqualTo("dataMember"));
+            Assert.That(field.Modifiers.Count, Is.EqualTo(2));
+            Assert.That(field.Modifiers[0], Is.EqualTo("public"));
+            Assert.That(field.Modifiers[1], Is.EqualTo("static"));
+            Assert.That(field.Type.Identifier, Is.EqualTo("int"));
+            Assert.That(field.Fields.Count, Is.EqualTo(1));
+            Assert.That(field.Fields[0].Identifier, Is.EqualTo("counter"));
 
             // not a field declaration
-            Assert.Throws<ParseException>(() => Apex.FieldDeclaration.Parse("int x { get; }"));
+            Assert.That(() => Apex.FieldDeclaration.Parse("int x { get; }"), Throws.TypeOf<ParseException>());
         }
 
         [Test]
         public void FieldDeclarationCanHaveInitializerExpression()
         {
             var field = Apex.FieldDeclaration.Parse(" public string name = 'Bozo';");
-            Assert.AreEqual(1, field.Modifiers.Count);
-            Assert.AreEqual("public", field.Modifiers[0]);
-            Assert.AreEqual("String", field.Type.Identifier);
-            Assert.AreEqual(1, field.Fields.Count);
-            Assert.AreEqual("name", field.Fields[0].Identifier);
-            Assert.AreEqual("'Bozo'", field.Fields[0].Expression.ExpressionString);
+            Assert.That(field.Modifiers.Count, Is.EqualTo(1));
+            Assert.That(field.Modifiers[0], Is.EqualTo("public"));
+            Assert.That(field.Type.Identifier, Is.EqualTo("String"));
+            Assert.That(field.Fields.Count, Is.EqualTo(1));
+            Assert.That(field.Fields[0].Identifier, Is.EqualTo("name"));
+            Assert.That(field.Fields[0].Expression.ExpressionString, Is.EqualTo("'Bozo'"));
 
             field = Apex.FieldDeclaration.Parse("public Set<String> stringSet = new Set<String>{};");
-            Assert.AreEqual(1, field.Modifiers.Count);
-            Assert.AreEqual("public", field.Modifiers[0]);
-            Assert.AreEqual("Set", field.Type.Identifier);
-            Assert.AreEqual(1, field.Fields.Count);
-            Assert.AreEqual("stringSet", field.Fields[0].Identifier);
-            Assert.AreEqual("new Set<String>{}", field.Fields[0].Expression.ExpressionString);
+            Assert.That(field.Modifiers.Count, Is.EqualTo(1));
+            Assert.That(field.Modifiers[0], Is.EqualTo("public"));
+            Assert.That(field.Type.Identifier, Is.EqualTo("Set"));
+            Assert.That(field.Fields.Count, Is.EqualTo(1));
+            Assert.That(field.Fields[0].Identifier, Is.EqualTo("stringSet"));
+            Assert.That(field.Fields[0].Expression.ExpressionString, Is.EqualTo("new Set<String>{}"));
 
             // incomplete field declaration
-            Assert.Throws<ParseException>(() => Apex.FieldDeclaration.Parse("int x ="));
+            Assert.That(() => Apex.FieldDeclaration.Parse("int x ="), Throws.TypeOf<ParseException>());
         }
 
         [Test]
         public void FieldDeclarationCanHaveInitializedWithCommasInItsExpression()
         {
             var field = Apex.FieldDeclaration.Parse("public Map<String, String> stringMap = new Map<String, String>() { 1, 2, 3 };");
-            Assert.AreEqual(1, field.Modifiers.Count);
-            Assert.AreEqual("public", field.Modifiers[0]);
-            Assert.AreEqual("Map", field.Type.Identifier);
-            Assert.AreEqual(1, field.Fields.Count);
-            Assert.AreEqual("stringMap", field.Fields[0].Identifier);
-            Assert.AreEqual("new Map<String, String>(){1, 2, 3}", field.Fields[0].Expression.ExpressionString);
+            Assert.That(field.Modifiers.Count, Is.EqualTo(1));
+            Assert.That(field.Modifiers[0], Is.EqualTo("public"));
+            Assert.That(field.Type.Identifier, Is.EqualTo("Map"));
+            Assert.That(field.Fields.Count, Is.EqualTo(1));
+            Assert.That(field.Fields[0].Identifier, Is.EqualTo("stringMap"));
+            Assert.That(field.Fields[0].Expression.ExpressionString, Is.EqualTo("new Map<String, String>(){1, 2, 3}"));
         }
 
         [Test]
         public void FieldDeclarationCanHaveMultipleDeclarators()
         {
             var field = Apex.FieldDeclaration.Parse(" string name, lastName; ");
-            Assert.AreEqual("String", field.Type.Identifier);
-            Assert.AreEqual(2, field.Fields.Count);
-            Assert.AreEqual("name", field.Fields[0].Identifier);
-            Assert.IsNull(field.Fields[0].Expression);
-            Assert.AreEqual("lastName", field.Fields[1].Identifier);
-            Assert.IsNull(field.Fields[1].Expression);
+            Assert.That(field.Type.Identifier, Is.EqualTo("String"));
+            Assert.That(field.Fields.Count, Is.EqualTo(2));
+            Assert.That(field.Fields[0].Identifier, Is.EqualTo("name"));
+            Assert.That(field.Fields[0].Expression, Is.Null);
+            Assert.That(field.Fields[1].Identifier, Is.EqualTo("lastName"));
+            Assert.That(field.Fields[1].Expression, Is.Null);
 
             field = Apex.FieldDeclaration.Parse(@" string name = 'a\'b', lastName = 'b'; ");
-            Assert.AreEqual("String", field.Type.Identifier);
-            Assert.AreEqual(2, field.Fields.Count);
-            Assert.AreEqual("name", field.Fields[0].Identifier);
-            Assert.AreEqual(@"'a\'b'", field.Fields[0].Expression.ExpressionString);
-            Assert.AreEqual("lastName", field.Fields[1].Identifier);
-            Assert.AreEqual("'b'", field.Fields[1].Expression.ExpressionString);
+            Assert.That(field.Type.Identifier, Is.EqualTo("String"));
+            Assert.That(field.Fields.Count, Is.EqualTo(2));
+            Assert.That(field.Fields[0].Identifier, Is.EqualTo("name"));
+            Assert.That(field.Fields[0].Expression.ExpressionString, Is.EqualTo(@"'a\'b'"));
+            Assert.That(field.Fields[1].Identifier, Is.EqualTo("lastName"));
+            Assert.That(field.Fields[1].Expression.ExpressionString, Is.EqualTo("'b'"));
 
             field = Apex.FieldDeclaration.Parse(" Map<string, string> map1 = new Map<string, string>(), map2 = null; ");
-            Assert.AreEqual("Map", field.Type.Identifier);
-            Assert.AreEqual(2, field.Fields.Count);
-            Assert.AreEqual("map1", field.Fields[0].Identifier);
-            Assert.AreEqual(@"new Map<String, String>()", field.Fields[0].Expression.ExpressionString);
-            Assert.AreEqual("map2", field.Fields[1].Identifier);
-            Assert.AreEqual("null", field.Fields[1].Expression.ExpressionString);
+            Assert.That(field.Type.Identifier, Is.EqualTo("Map"));
+            Assert.That(field.Fields.Count, Is.EqualTo(2));
+            Assert.That(field.Fields[0].Identifier, Is.EqualTo("map1"));
+            Assert.That(field.Fields[0].Expression.ExpressionString, Is.EqualTo(@"new Map<String, String>()"));
+            Assert.That(field.Fields[1].Identifier, Is.EqualTo("map2"));
+            Assert.That(field.Fields[1].Expression.ExpressionString, Is.EqualTo("null"));
         }
 
         [Test]
         public void ClassMemberHeadingConstistsOfCommentsAttributesAndModifiers()
         {
             var cm = Apex.MemberDeclarationHeading.Parse(" /* test */ ");
-            Assert.AreEqual(1, cm.LeadingComments.Count);
-            Assert.AreEqual(" test ", cm.LeadingComments[0]);
-            Assert.False(cm.Annotations.Any());
-            Assert.False(cm.Modifiers.Any());
+            Assert.That(cm.LeadingComments.Count, Is.EqualTo(1));
+            Assert.That(cm.LeadingComments[0], Is.EqualTo(" test "));
+            Assert.That(cm.Annotations.Any(), Is.False);
+            Assert.That(cm.Modifiers.Any(), Is.False);
 
             cm = Apex.MemberDeclarationHeading.Parse(" public static ");
-            Assert.AreEqual(2, cm.Modifiers.Count);
-            Assert.AreEqual("public", cm.Modifiers[0]);
-            Assert.AreEqual("static", cm.Modifiers[1]);
-            Assert.False(cm.LeadingComments.Any());
-            Assert.False(cm.Annotations.Any());
+            Assert.That(cm.Modifiers.Count, Is.EqualTo(2));
+            Assert.That(cm.Modifiers[0], Is.EqualTo("public"));
+            Assert.That(cm.Modifiers[1], Is.EqualTo("static"));
+            Assert.That(cm.LeadingComments.Any(), Is.False);
+            Assert.That(cm.Annotations.Any(), Is.False);
 
             cm = Apex.MemberDeclarationHeading.Parse(" @isTest ");
-            Assert.AreEqual(1, cm.Annotations.Count);
-            Assert.AreEqual("IsTest", cm.Annotations[0].Identifier);
-            Assert.False(cm.LeadingComments.Any());
-            Assert.False(cm.Modifiers.Any());
+            Assert.That(cm.Annotations.Count, Is.EqualTo(1));
+            Assert.That(cm.Annotations[0].Identifier, Is.EqualTo("IsTest"));
+            Assert.That(cm.LeadingComments.Any(), Is.False);
+            Assert.That(cm.Modifiers.Any(), Is.False);
 
             cm = Apex.MemberDeclarationHeading.Parse(" /* my class */ @isTest override ");
-            Assert.AreEqual(1, cm.Annotations.Count);
-            Assert.AreEqual("IsTest", cm.Annotations[0].Identifier);
-            Assert.AreEqual(1, cm.LeadingComments.Count);
-            Assert.AreEqual(" my class ", cm.LeadingComments[0]);
-            Assert.AreEqual(1, cm.Modifiers.Count);
-            Assert.AreEqual("override", cm.Modifiers[0]);
+            Assert.That(cm.Annotations.Count, Is.EqualTo(1));
+            Assert.That(cm.Annotations[0].Identifier, Is.EqualTo("IsTest"));
+            Assert.That(cm.LeadingComments.Count, Is.EqualTo(1));
+            Assert.That(cm.LeadingComments[0], Is.EqualTo(" my class "));
+            Assert.That(cm.Modifiers.Count, Is.EqualTo(1));
+            Assert.That(cm.Modifiers[0], Is.EqualTo("override"));
         }
 
         [Test]
@@ -798,269 +798,269 @@ namespace ApexSharp.ApexParser.Tests.Parser
         {
             var pm = Apex.MethodOrPropertyDeclaration.Parse("void Test(int x) {}");
             var md = pm as MethodDeclarationSyntax;
-            Assert.NotNull(md);
-            Assert.AreEqual("void", md.ReturnType.Identifier);
-            Assert.AreEqual("Test", md.Identifier);
-            Assert.AreEqual(1, md.Parameters.Count);
-            Assert.AreEqual("int", md.Parameters[0].Type.Identifier);
-            Assert.AreEqual("x", md.Parameters[0].Identifier);
+            Assert.That(md, Is.Not.Null);
+            Assert.That(md.ReturnType.Identifier, Is.EqualTo("void"));
+            Assert.That(md.Identifier, Is.EqualTo("Test"));
+            Assert.That(md.Parameters.Count, Is.EqualTo(1));
+            Assert.That(md.Parameters[0].Type.Identifier, Is.EqualTo("int"));
+            Assert.That(md.Parameters[0].Identifier, Is.EqualTo("x"));
 
             var block = md.Body;
-            Assert.NotNull(block);
-            Assert.False(block.Statements.Any());
+            Assert.That(block, Is.Not.Null);
+            Assert.That(block.Statements.Any(), Is.False);
 
             pm = Apex.MethodOrPropertyDeclaration.Parse("string Test { get; }");
             var pd = pm as PropertyDeclarationSyntax;
-            Assert.NotNull(pd);
-            Assert.AreEqual("String", pd.Type.Identifier);
-            Assert.AreEqual("Test", pd.Identifier);
-            Assert.NotNull(pd.Getter);
-            Assert.True(pd.Getter.IsEmpty);
-            Assert.Null(pd.Setter);
+            Assert.That(pd, Is.Not.Null);
+            Assert.That(pd.Type.Identifier, Is.EqualTo("String"));
+            Assert.That(pd.Identifier, Is.EqualTo("Test"));
+            Assert.That(pd.Getter, Is.Not.Null);
+            Assert.That(pd.Getter.IsEmpty, Is.True);
+            Assert.That(pd.Setter, Is.Null);
 
             // not supported anymore
-            Assert.Throws<ParseException>(() =>
+            Assert.That(() =>
             {
                 pm = Apex.MethodOrPropertyDeclaration.Parse("DateTime now = DateTime.Now();");
                 var fd = pm as FieldDeclarationSyntax;
-                Assert.NotNull(fd);
-                Assert.AreEqual("DateTime", fd.Type.Identifier);
-                Assert.AreEqual(1, fd.Fields.Count);
-                Assert.AreEqual("now", fd.Fields[0].Identifier);
-                Assert.AreEqual("DateTime.Now()", fd.Fields[0].Expression);
-            });
+                Assert.That(fd, Is.Not.Null);
+                Assert.That(fd.Type.Identifier, Is.EqualTo("DateTime"));
+                Assert.That(fd.Fields.Count, Is.EqualTo(1));
+                Assert.That(fd.Fields[0].Identifier, Is.EqualTo("now"));
+                Assert.That(fd.Fields[0].Expression, Is.EqualTo("DateTime.Now()"));
+            }, Throws.TypeOf<ParseException>());
         }
 
         [Test]
         public void ClassDeclarationBodyCanBeEmpty()
         {
             var cd = Apex.ClassDeclarationBody.Parse(" class Test {}");
-            Assert.False(cd.IsInterface);
-            Assert.False(cd.Annotations.Any());
-            Assert.False(cd.Methods.Any());
-            Assert.False(cd.Modifiers.Any());
-            Assert.AreEqual("Test", cd.Identifier);
+            Assert.That(cd.IsInterface, Is.False);
+            Assert.That(cd.Annotations.Any(), Is.False);
+            Assert.That(cd.Methods.Any(), Is.False);
+            Assert.That(cd.Modifiers.Any(), Is.False);
+            Assert.That(cd.Identifier, Is.EqualTo("Test"));
 
             cd = Apex.ClassDeclarationBody.Parse(" class Test /* another one */ {}");
-            Assert.False(cd.IsInterface);
-            Assert.False(cd.Annotations.Any());
-            Assert.False(cd.Methods.Any());
-            Assert.False(cd.Modifiers.Any());
-            Assert.AreEqual("Test", cd.Identifier);
+            Assert.That(cd.IsInterface, Is.False);
+            Assert.That(cd.Annotations.Any(), Is.False);
+            Assert.That(cd.Methods.Any(), Is.False);
+            Assert.That(cd.Modifiers.Any(), Is.False);
+            Assert.That(cd.Identifier, Is.EqualTo("Test"));
 
             // incomplete class declarations
-            Assert.Throws<ParseException>(() => Apex.ClassDeclarationBody.Parse(" class Test {"));
-            Assert.Throws<ParseException>(() => Apex.ClassDeclarationBody.Parse(" class {}"));
+            Assert.That(() => Apex.ClassDeclarationBody.Parse(" class Test {"), Throws.TypeOf<ParseException>());
+            Assert.That(() => Apex.ClassDeclarationBody.Parse(" class {}"), Throws.TypeOf<ParseException>());
         }
 
         [Test]
         public void InterfaceDeclarationBodyCanBeEmpty()
         {
             var cd = Apex.ClassDeclarationBody.Parse(" interface Test {}");
-            Assert.True(cd.IsInterface);
-            Assert.False(cd.Annotations.Any());
-            Assert.False(cd.Methods.Any());
-            Assert.False(cd.Modifiers.Any());
-            Assert.AreEqual("Test", cd.Identifier);
+            Assert.That(cd.IsInterface, Is.True);
+            Assert.That(cd.Annotations.Any(), Is.False);
+            Assert.That(cd.Methods.Any(), Is.False);
+            Assert.That(cd.Modifiers.Any(), Is.False);
+            Assert.That(cd.Identifier, Is.EqualTo("Test"));
 
             // incomplete class declarations
-            Assert.Throws<ParseException>(() => Apex.ClassDeclarationBody.Parse(" class Test {"));
-            Assert.Throws<ParseException>(() => Apex.ClassDeclarationBody.Parse(" class {}"));
+            Assert.That(() => Apex.ClassDeclarationBody.Parse(" class Test {"), Throws.TypeOf<ParseException>());
+            Assert.That(() => Apex.ClassDeclarationBody.Parse(" class {}"), Throws.TypeOf<ParseException>());
         }
 
         [Test]
         public void ClassDeclarationCanBeEmpty()
         {
             var cd = Apex.ClassDeclaration.Parse(" class Test {}");
-            Assert.False(cd.Annotations.Any());
-            Assert.False(cd.Methods.Any());
-            Assert.False(cd.Modifiers.Any());
-            Assert.AreEqual("Test", cd.Identifier);
+            Assert.That(cd.Annotations.Any(), Is.False);
+            Assert.That(cd.Methods.Any(), Is.False);
+            Assert.That(cd.Modifiers.Any(), Is.False);
+            Assert.That(cd.Identifier, Is.EqualTo("Test"));
 
             // incomplete class declarations
-            Assert.Throws<ParseException>(() => Apex.ClassDeclaration.Parse(" class Test {"));
-            Assert.Throws<ParseException>(() => Apex.ClassDeclaration.Parse("class {}"));
+            Assert.That(() => Apex.ClassDeclaration.Parse(" class Test {"), Throws.TypeOf<ParseException>());
+            Assert.That(() => Apex.ClassDeclaration.Parse("class {}"), Throws.TypeOf<ParseException>());
         }
 
         [Test]
         public void ClassDeclarationCanBeEmptyWithComments()
         {
             var cd = Apex.ClassDeclaration.Parse(" class Test /* Comment1 */ { /* Comment2 */ } // Comment3");
-            Assert.False(cd.Annotations.Any());
-            Assert.False(cd.Methods.Any());
-            Assert.False(cd.Modifiers.Any());
-            Assert.AreEqual("Test", cd.Identifier);
-            Assert.AreEqual(1, cd.InnerComments.Count);
-            Assert.AreEqual("Comment2", cd.InnerComments[0].Trim());
-            Assert.AreEqual(1, cd.TrailingComments.Count);
-            Assert.AreEqual("Comment3", cd.TrailingComments[0].Trim());
+            Assert.That(cd.Annotations.Any(), Is.False);
+            Assert.That(cd.Methods.Any(), Is.False);
+            Assert.That(cd.Modifiers.Any(), Is.False);
+            Assert.That(cd.Identifier, Is.EqualTo("Test"));
+            Assert.That(cd.InnerComments.Count, Is.EqualTo(1));
+            Assert.That(cd.InnerComments[0].Trim(), Is.EqualTo("Comment2"));
+            Assert.That(cd.TrailingComments.Count, Is.EqualTo(1));
+            Assert.That(cd.TrailingComments[0].Trim(), Is.EqualTo("Comment3"));
         }
 
         [Test]
         public void ClassDeclarationCanHaveAnnotations()
         {
             var cd = Apex.ClassDeclaration.Parse("@one @two class Three {}");
-            Assert.AreEqual(2, cd.Annotations.Count);
-            Assert.AreEqual("one", cd.Annotations[0].Identifier);
-            Assert.AreEqual("two", cd.Annotations[1].Identifier);
-            Assert.IsNull(cd.BaseType);
-            Assert.False(cd.Methods.Any());
-            Assert.False(cd.Modifiers.Any());
-            Assert.AreEqual("Three", cd.Identifier);
+            Assert.That(cd.Annotations.Count, Is.EqualTo(2));
+            Assert.That(cd.Annotations[0].Identifier, Is.EqualTo("one"));
+            Assert.That(cd.Annotations[1].Identifier, Is.EqualTo("two"));
+            Assert.That(cd.BaseType, Is.Null);
+            Assert.That(cd.Methods.Any(), Is.False);
+            Assert.That(cd.Modifiers.Any(), Is.False);
+            Assert.That(cd.Identifier, Is.EqualTo("Three"));
 
             // bad class declarations
-            Assert.Throws<ParseException>(() => Apex.ClassDeclaration.Parse("@class Test {"));
+            Assert.That(() => Apex.ClassDeclaration.Parse("@class Test {"), Throws.TypeOf<ParseException>());
         }
 
         [Test]
         public void ClassCanExtendOtherClass()
         {
             var cd = Apex.ClassDeclaration.Parse("class Derived extends Base {}");
-            Assert.False(cd.Annotations.Any());
-            Assert.False(cd.Modifiers.Any());
-            Assert.False(cd.Interfaces.Any());
-            Assert.NotNull(cd.BaseType);
-            Assert.AreEqual("Derived", cd.Identifier);
-            Assert.AreEqual("Base", cd.BaseType.Identifier);
+            Assert.That(cd.Annotations.Any(), Is.False);
+            Assert.That(cd.Modifiers.Any(), Is.False);
+            Assert.That(cd.Interfaces.Any(), Is.False);
+            Assert.That(cd.BaseType, Is.Not.Null);
+            Assert.That(cd.Identifier, Is.EqualTo("Derived"));
+            Assert.That(cd.BaseType.Identifier, Is.EqualTo("Base"));
 
             // bad inheritance list
-            Assert.Throws<ParseException>(() => Apex.ClassDeclaration.Parse("class Derived extends Base, OtherBase {}"));
+            Assert.That(() => Apex.ClassDeclaration.Parse("class Derived extends Base, OtherBase {}"), Throws.TypeOf<ParseException>());
         }
 
         [Test]
         public void ClassCanImplementInterfaces()
         {
             var cd = Apex.ClassDeclaration.Parse("class Disposable implements IDisposable {}");
-            Assert.False(cd.Annotations.Any());
-            Assert.False(cd.Modifiers.Any());
-            Assert.Null(cd.BaseType);
-            Assert.AreEqual("Disposable", cd.Identifier);
-            Assert.AreEqual(1, cd.Interfaces.Count);
-            Assert.AreEqual("IDisposable", cd.Interfaces[0].Identifier);
+            Assert.That(cd.Annotations.Any(), Is.False);
+            Assert.That(cd.Modifiers.Any(), Is.False);
+            Assert.That(cd.BaseType, Is.Null);
+            Assert.That(cd.Identifier, Is.EqualTo("Disposable"));
+            Assert.That(cd.Interfaces.Count, Is.EqualTo(1));
+            Assert.That(cd.Interfaces[0].Identifier, Is.EqualTo("IDisposable"));
 
             cd = Apex.ClassDeclaration.Parse("class MyClass implements IEntity, IMyInterface {}");
-            Assert.False(cd.Annotations.Any());
-            Assert.False(cd.Modifiers.Any());
-            Assert.Null(cd.BaseType);
-            Assert.AreEqual("MyClass", cd.Identifier);
-            Assert.AreEqual(2, cd.Interfaces.Count);
-            Assert.AreEqual("IEntity", cd.Interfaces[0].Identifier);
-            Assert.AreEqual("IMyInterface", cd.Interfaces[1].Identifier);
+            Assert.That(cd.Annotations.Any(), Is.False);
+            Assert.That(cd.Modifiers.Any(), Is.False);
+            Assert.That(cd.BaseType, Is.Null);
+            Assert.That(cd.Identifier, Is.EqualTo("MyClass"));
+            Assert.That(cd.Interfaces.Count, Is.EqualTo(2));
+            Assert.That(cd.Interfaces[0].Identifier, Is.EqualTo("IEntity"));
+            Assert.That(cd.Interfaces[1].Identifier, Is.EqualTo("IMyInterface"));
 
             // incomplete class declaration
-            Assert.Throws<ParseException>(() => Apex.ClassDeclaration.Parse("class Derived implements {}"));
+            Assert.That(() => Apex.ClassDeclaration.Parse("class Derived implements {}"), Throws.TypeOf<ParseException>());
         }
 
         [Test]
         public void ClassCanExtendBaseClassAndImplementMultipleInterfaces()
         {
             var cd = Apex.ClassDeclaration.Parse("class Derived extends Base implements IOne, ITwo {}");
-            Assert.False(cd.Annotations.Any());
-            Assert.False(cd.Modifiers.Any());
-            Assert.NotNull(cd.BaseType);
-            Assert.AreEqual("Derived", cd.Identifier);
-            Assert.AreEqual("Base", cd.BaseType.Identifier);
-            Assert.AreEqual(2, cd.Interfaces.Count);
-            Assert.AreEqual("IOne", cd.Interfaces[0].Identifier);
-            Assert.AreEqual("ITwo", cd.Interfaces[1].Identifier);
+            Assert.That(cd.Annotations.Any(), Is.False);
+            Assert.That(cd.Modifiers.Any(), Is.False);
+            Assert.That(cd.BaseType, Is.Not.Null);
+            Assert.That(cd.Identifier, Is.EqualTo("Derived"));
+            Assert.That(cd.BaseType.Identifier, Is.EqualTo("Base"));
+            Assert.That(cd.Interfaces.Count, Is.EqualTo(2));
+            Assert.That(cd.Interfaces[0].Identifier, Is.EqualTo("IOne"));
+            Assert.That(cd.Interfaces[1].Identifier, Is.EqualTo("ITwo"));
 
             // bad inheritance list
-            Assert.Throws<ParseException>(() => Apex.ClassDeclaration.Parse("class Derived extends {}"));
+            Assert.That(() => Apex.ClassDeclaration.Parse("class Derived extends {}"), Throws.TypeOf<ParseException>());
         }
 
         [Test]
         public void ClassDeclarationBodyCanDeclareMethods()
         {
             var cd = Apex.ClassDeclarationBody.Parse(" class Program { void main() {} }");
-            Assert.True(cd.Methods.Any());
-            Assert.AreEqual("Program", cd.Identifier);
+            Assert.That(cd.Methods.Any(), Is.True);
+            Assert.That(cd.Identifier, Is.EqualTo("Program"));
 
             var md = cd.Methods.Single();
-            Assert.AreEqual("void", md.ReturnType.Identifier);
-            Assert.AreEqual("main", md.Identifier);
-            Assert.False(md.Parameters.Any());
+            Assert.That(md.ReturnType.Identifier, Is.EqualTo("void"));
+            Assert.That(md.Identifier, Is.EqualTo("main"));
+            Assert.That(md.Parameters.Any(), Is.False);
 
             // class declarations with bad methods
-            Assert.Throws<ParseException>(() => Apex.ClassDeclarationBody.Parse(" class Test { void Main }"));
-            Assert.Throws<ParseException>(() => Apex.ClassDeclarationBody.Parse(" class Apex { int main() }"));
+            Assert.That(() => Apex.ClassDeclarationBody.Parse(" class Test { void Main }"), Throws.TypeOf<ParseException>());
+            Assert.That(() => Apex.ClassDeclarationBody.Parse(" class Apex { int main() }"), Throws.TypeOf<ParseException>());
         }
 
         [Test]
         public void ClassDeclarationBodyCanDeclareEnums()
         {
             var cd = Apex.ClassDeclarationBody.Parse(" class Dummy { enum Boo { Tru, Fal, Unk } }");
-            Assert.False(cd.Methods.Any());
-            Assert.AreEqual(1, cd.Enums.Count);
-            Assert.AreEqual("Dummy", cd.Identifier);
+            Assert.That(cd.Methods.Any(), Is.False);
+            Assert.That(cd.Enums.Count, Is.EqualTo(1));
+            Assert.That(cd.Identifier, Is.EqualTo("Dummy"));
 
             var ed = cd.Enums.Single();
-            Assert.AreEqual("Boo", ed.Identifier);
-            Assert.AreEqual(3, ed.Members.Count);
-            Assert.AreEqual("Tru", ed.Members[0].Identifier);
-            Assert.AreEqual("Fal", ed.Members[1].Identifier);
-            Assert.AreEqual("Unk", ed.Members[2].Identifier);
+            Assert.That(ed.Identifier, Is.EqualTo("Boo"));
+            Assert.That(ed.Members.Count, Is.EqualTo(3));
+            Assert.That(ed.Members[0].Identifier, Is.EqualTo("Tru"));
+            Assert.That(ed.Members[1].Identifier, Is.EqualTo("Fal"));
+            Assert.That(ed.Members[2].Identifier, Is.EqualTo("Unk"));
 
             // class declarations with bad methods
-            Assert.Throws<ParseException>(() => Apex.ClassDeclarationBody.Parse(" class Test { enum Boo }"));
-            Assert.Throws<ParseException>(() => Apex.ClassDeclarationBody.Parse(" class Apex { enum Boo{} }"));
+            Assert.That(() => Apex.ClassDeclarationBody.Parse(" class Test { enum Boo }"), Throws.TypeOf<ParseException>());
+            Assert.That(() => Apex.ClassDeclarationBody.Parse(" class Apex { enum Boo{} }"), Throws.TypeOf<ParseException>());
         }
 
         [Test]
         public void ClassDeclarationCanDeclareMethods()
         {
             var cd = Apex.ClassDeclaration.Parse(" class Program { void main() {} }");
-            Assert.True(cd.Methods.Any());
-            Assert.AreEqual("Program", cd.Identifier);
+            Assert.That(cd.Methods.Any(), Is.True);
+            Assert.That(cd.Identifier, Is.EqualTo("Program"));
 
             var md = cd.Methods.Single();
-            Assert.AreEqual("void", md.ReturnType.Identifier);
-            Assert.AreEqual("main", md.Identifier);
-            Assert.False(md.Parameters.Any());
+            Assert.That(md.ReturnType.Identifier, Is.EqualTo("void"));
+            Assert.That(md.Identifier, Is.EqualTo("main"));
+            Assert.That(md.Parameters.Any(), Is.False);
 
             // class declarations with bad methods
-            Assert.Throws<ParseException>(() => Apex.ClassDeclaration.Parse(" class Test { void Main }"));
-            Assert.Throws<ParseException>(() => Apex.ClassDeclaration.Parse("class Apex { int main() }"));
+            Assert.That(() => Apex.ClassDeclaration.Parse(" class Test { void Main }"), Throws.TypeOf<ParseException>());
+            Assert.That(() => Apex.ClassDeclaration.Parse("class Apex { int main() }"), Throws.TypeOf<ParseException>());
         }
 
         [Test]
         public void ClassDeclarationCanHaveMultipleModifiers()
         {
             var cd = Apex.ClassDeclaration.Parse(" public with   sharing webservice class Program { }");
-            Assert.False(cd.Methods.Any());
-            Assert.AreEqual("Program", cd.Identifier);
+            Assert.That(cd.Methods.Any(), Is.False);
+            Assert.That(cd.Identifier, Is.EqualTo("Program"));
 
-            Assert.AreEqual(3, cd.Modifiers.Count);
-            Assert.AreEqual("public", cd.Modifiers[0]);
-            Assert.AreEqual("with sharing", cd.Modifiers[1]);
-            Assert.AreEqual("webservice", cd.Modifiers[2]);
+            Assert.That(cd.Modifiers.Count, Is.EqualTo(3));
+            Assert.That(cd.Modifiers[0], Is.EqualTo("public"));
+            Assert.That(cd.Modifiers[1], Is.EqualTo("with sharing"));
+            Assert.That(cd.Modifiers[2], Is.EqualTo("webservice"));
 
             // class declarations with bad methods
-            Assert.Throws<ParseException>(() => Apex.ClassDeclaration.Parse(" class with Test { }"));
-            Assert.Throws<ParseException>(() => Apex.ClassDeclaration.Parse("class sharing Test { }"));
+            Assert.That(() => Apex.ClassDeclaration.Parse(" class with Test { }"), Throws.TypeOf<ParseException>());
+            Assert.That(() => Apex.ClassDeclaration.Parse("class sharing Test { }"), Throws.TypeOf<ParseException>());
         }
 
         [Test]
         public void ClassInitializerIsABlockWithOptionalStaticModifier()
         {
             var ci = Apex.ClassInitializer.Parse(" /* initial value */ { i = 0; } ");
-            Assert.NotNull(ci.Body);
-            Assert.AreEqual(0, ci.Modifiers.Count);
-            Assert.AreEqual(1, ci.LeadingComments.Count);
-            Assert.AreEqual("initial value", ci.LeadingComments[0].Trim());
-            Assert.AreEqual(1, ci.Body.Statements.Count);
-            Assert.AreEqual("i = 0", ci.Body.Statements[0].Body);
+            Assert.That(ci.Body, Is.Not.Null);
+            Assert.That(ci.Modifiers.Count, Is.EqualTo(0));
+            Assert.That(ci.LeadingComments.Count, Is.EqualTo(1));
+            Assert.That(ci.LeadingComments[0].Trim(), Is.EqualTo("initial value"));
+            Assert.That(ci.Body.Statements.Count, Is.EqualTo(1));
+            Assert.That(ci.Body.Statements[0].Body, Is.EqualTo("i = 0"));
 
             ci = Apex.ClassInitializer.Parse(" static { counter = 0; } ");
-            Assert.NotNull(ci.Body);
-            Assert.AreEqual(0, ci.LeadingComments.Count);
-            Assert.AreEqual(1, ci.Modifiers.Count);
-            Assert.AreEqual("static", ci.Modifiers[0]);
-            Assert.AreEqual(1, ci.Body.Statements.Count);
-            Assert.AreEqual("counter = 0", ci.Body.Statements[0].Body);
+            Assert.That(ci.Body, Is.Not.Null);
+            Assert.That(ci.LeadingComments.Count, Is.EqualTo(0));
+            Assert.That(ci.Modifiers.Count, Is.EqualTo(1));
+            Assert.That(ci.Modifiers[0], Is.EqualTo("static"));
+            Assert.That(ci.Body.Statements.Count, Is.EqualTo(1));
+            Assert.That(ci.Body.Statements[0].Body, Is.EqualTo("counter = 0"));
 
             // bad class initializers
-            Assert.Throws<ParseException>(() => Apex.ClassInitializer.Parse("}"));
-            Assert.Throws<ParseException>(() => Apex.ClassInitializer.End().Parse("{}}"));
+            Assert.That(() => Apex.ClassInitializer.Parse("}"), Throws.TypeOf<ParseException>());
+            Assert.That(() => Apex.ClassInitializer.End().Parse("{}}"), Throws.TypeOf<ParseException>());
         }
 
         [Test]
@@ -1081,32 +1081,32 @@ namespace ApexSharp.ApexParser.Tests.Parser
                 }
             }");
 
-            Assert.False(cd.Methods.Any());
-            Assert.AreEqual(3, cd.Initializers.Count);
+            Assert.That(cd.Methods.Any(), Is.False);
+            Assert.That(cd.Initializers.Count, Is.EqualTo(3));
 
             var init = cd.Initializers[0];
-            Assert.AreEqual(0, init.Modifiers.Count);
-            Assert.AreEqual(1, init.LeadingComments.Count);
-            Assert.AreEqual("instance initializer", init.LeadingComments[0].Trim());
-            Assert.NotNull(init.Body);
-            Assert.AreEqual(1, init.Body.Statements.Count);
-            Assert.AreEqual("System.debug('instance initialization code #1')", init.Body.Statements[0].Body);
+            Assert.That(init.Modifiers.Count, Is.EqualTo(0));
+            Assert.That(init.LeadingComments.Count, Is.EqualTo(1));
+            Assert.That(init.LeadingComments[0].Trim(), Is.EqualTo("instance initializer"));
+            Assert.That(init.Body, Is.Not.Null);
+            Assert.That(init.Body.Statements.Count, Is.EqualTo(1));
+            Assert.That(init.Body.Statements[0].Body, Is.EqualTo("System.debug('instance initialization code #1')"));
 
             init = cd.Initializers[1];
-            Assert.AreEqual(0, init.LeadingComments.Count);
-            Assert.AreEqual(1, init.Modifiers.Count);
-            Assert.AreEqual("static", init.Modifiers[0]);
-            Assert.NotNull(init.Body);
-            Assert.AreEqual(1, init.Body.Statements.Count);
-            Assert.AreEqual("System.debug('static initialization code #0')", init.Body.Statements[0].Body);
+            Assert.That(init.LeadingComments.Count, Is.EqualTo(0));
+            Assert.That(init.Modifiers.Count, Is.EqualTo(1));
+            Assert.That(init.Modifiers[0], Is.EqualTo("static"));
+            Assert.That(init.Body, Is.Not.Null);
+            Assert.That(init.Body.Statements.Count, Is.EqualTo(1));
+            Assert.That(init.Body.Statements[0].Body, Is.EqualTo("System.debug('static initialization code #0')"));
 
             init = cd.Initializers[2];
-            Assert.AreEqual(1, init.LeadingComments.Count);
-            Assert.AreEqual("another instance initializer", init.LeadingComments[0].Trim());
-            Assert.AreEqual(0, init.Modifiers.Count);
-            Assert.NotNull(init.Body);
-            Assert.AreEqual(1, init.Body.Statements.Count);
-            Assert.AreEqual("System.debug('instance initialization code #2')", init.Body.Statements[0].Body);
+            Assert.That(init.LeadingComments.Count, Is.EqualTo(1));
+            Assert.That(init.LeadingComments[0].Trim(), Is.EqualTo("another instance initializer"));
+            Assert.That(init.Modifiers.Count, Is.EqualTo(0));
+            Assert.That(init.Body, Is.Not.Null);
+            Assert.That(init.Body.Statements.Count, Is.EqualTo(1));
+            Assert.That(init.Body.Statements[0].Body, Is.EqualTo("System.debug('instance initialization code #2')"));
         }
 
         [Test]
@@ -1114,301 +1114,301 @@ namespace ApexSharp.ApexParser.Tests.Parser
         {
             var cm = Apex.ClassMemberDeclaration.Parse("@testFixture public with   sharing class Program { }");
             var cd = cm as ClassDeclarationSyntax;
-            Assert.NotNull(cd);
-            Assert.False(cd.Methods.Any());
-            Assert.AreEqual("Program", cd.Identifier);
+            Assert.That(cd, Is.Not.Null);
+            Assert.That(cd.Methods.Any(), Is.False);
+            Assert.That(cd.Identifier, Is.EqualTo("Program"));
 
-            Assert.AreEqual(1, cd.Annotations.Count);
-            Assert.AreEqual("testFixture", cd.Annotations[0].Identifier);
-            Assert.AreEqual(2, cd.Modifiers.Count);
-            Assert.AreEqual("public", cd.Modifiers[0]);
-            Assert.AreEqual("with sharing", cd.Modifiers[1]);
+            Assert.That(cd.Annotations.Count, Is.EqualTo(1));
+            Assert.That(cd.Annotations[0].Identifier, Is.EqualTo("testFixture"));
+            Assert.That(cd.Modifiers.Count, Is.EqualTo(2));
+            Assert.That(cd.Modifiers[0], Is.EqualTo("public"));
+            Assert.That(cd.Modifiers[1], Is.EqualTo("with sharing"));
 
             cm = Apex.ClassMemberDeclaration.Parse("private Disposable() { return null; }");
             var md = cm as MethodDeclarationSyntax;
-            Assert.NotNull(md);
+            Assert.That(md, Is.Not.Null);
 
-            Assert.AreEqual("Disposable", md.Identifier);
-            Assert.AreEqual("Disposable", md.ReturnType.Identifier);
-            Assert.AreEqual(1, md.Modifiers.Count);
-            Assert.AreEqual("private", md.Modifiers[0]);
+            Assert.That(md.Identifier, Is.EqualTo("Disposable"));
+            Assert.That(md.ReturnType.Identifier, Is.EqualTo("Disposable"));
+            Assert.That(md.Modifiers.Count, Is.EqualTo(1));
+            Assert.That(md.Modifiers[0], Is.EqualTo("private"));
 
             var block = md.Body;
-            Assert.NotNull(block);
-            Assert.AreEqual(1, block.Statements.Count);
-            Assert.AreEqual("null", (block.Statements[0] as ReturnStatementSyntax).Expression.ExpressionString);
+            Assert.That(block, Is.Not.Null);
+            Assert.That(block.Statements.Count, Is.EqualTo(1));
+            Assert.That((block.Statements[0] as ReturnStatementSyntax).Expression.ExpressionString, Is.EqualTo("null"));
 
             cm = Apex.ClassMemberDeclaration.Parse("@required Boolean flag { set { throw; } get; }");
             var pd = cm as PropertyDeclarationSyntax;
-            Assert.NotNull(pd);
+            Assert.That(pd, Is.Not.Null);
 
-            Assert.AreEqual("flag", pd.Identifier);
-            Assert.AreEqual("Boolean", pd.Type.Identifier);
-            Assert.NotNull(pd.Getter);
-            Assert.True(pd.Getter.IsEmpty);
+            Assert.That(pd.Identifier, Is.EqualTo("flag"));
+            Assert.That(pd.Type.Identifier, Is.EqualTo("Boolean"));
+            Assert.That(pd.Getter, Is.Not.Null);
+            Assert.That(pd.Getter.IsEmpty, Is.True);
 
-            Assert.NotNull(pd.Setter);
+            Assert.That(pd.Setter, Is.Not.Null);
             block = pd.Setter.Body;
-            Assert.NotNull(block);
-            Assert.AreEqual(1, block.Statements.Count);
-            Assert.IsInstanceOf<ThrowStatementSyntax>(block.Statements[0]);
-            Assert.AreEqual(1, pd.Annotations.Count);
-            Assert.AreEqual("required", pd.Annotations[0].Identifier);
+            Assert.That(block, Is.Not.Null);
+            Assert.That(block.Statements.Count, Is.EqualTo(1));
+            Assert.That(block.Statements[0], Is.InstanceOf<ThrowStatementSyntax>());
+            Assert.That(pd.Annotations.Count, Is.EqualTo(1));
+            Assert.That(pd.Annotations[0].Identifier, Is.EqualTo("required"));
 
             cm = Apex.ClassMemberDeclaration.Parse("className Test { get; set; }");
             pd = cm as PropertyDeclarationSyntax;
-            Assert.NotNull(pd);
-            Assert.NotNull(pd.Getter);
-            Assert.NotNull(pd.Setter);
-            Assert.True(pd.Getter.IsEmpty);
-            Assert.True(pd.Setter.IsEmpty);
+            Assert.That(pd, Is.Not.Null);
+            Assert.That(pd.Getter, Is.Not.Null);
+            Assert.That(pd.Setter, Is.Not.Null);
+            Assert.That(pd.Getter.IsEmpty, Is.True);
+            Assert.That(pd.Setter.IsEmpty, Is.True);
 
             cm = Apex.ClassMemberDeclaration.Parse("int a;");
             var fd = cm as FieldDeclarationSyntax;
-            Assert.NotNull(fd);
-            Assert.NotNull(fd.Type);
-            Assert.NotNull(fd.Fields);
-            Assert.AreEqual(1, fd.Fields.Count);
+            Assert.That(fd, Is.Not.Null);
+            Assert.That(fd.Type, Is.Not.Null);
+            Assert.That(fd.Fields, Is.Not.Null);
+            Assert.That(fd.Fields.Count, Is.EqualTo(1));
 
             cm = Apex.ClassMemberDeclaration.Parse("int a = 1;");
             fd = cm as FieldDeclarationSyntax;
-            Assert.NotNull(fd);
-            Assert.NotNull(fd.Type);
-            Assert.NotNull(fd.Fields);
-            Assert.AreEqual(1, fd.Fields.Count);
+            Assert.That(fd, Is.Not.Null);
+            Assert.That(fd.Type, Is.Not.Null);
+            Assert.That(fd.Fields, Is.Not.Null);
+            Assert.That(fd.Fields.Count, Is.EqualTo(1));
 
             cm = Apex.ClassMemberDeclaration.Parse("int a, b;");
             fd = cm as FieldDeclarationSyntax;
-            Assert.NotNull(fd);
-            Assert.NotNull(fd.Type);
-            Assert.NotNull(fd.Fields);
-            Assert.AreEqual(2, fd.Fields.Count);
+            Assert.That(fd, Is.Not.Null);
+            Assert.That(fd.Type, Is.Not.Null);
+            Assert.That(fd.Fields, Is.Not.Null);
+            Assert.That(fd.Fields.Count, Is.EqualTo(2));
 
             cm = Apex.ClassMemberDeclaration.Parse("int a = 1, b = 2;");
             fd = cm as FieldDeclarationSyntax;
-            Assert.NotNull(fd);
-            Assert.NotNull(fd.Type);
-            Assert.NotNull(fd.Fields);
-            Assert.AreEqual(2, fd.Fields.Count);
+            Assert.That(fd, Is.Not.Null);
+            Assert.That(fd.Type, Is.Not.Null);
+            Assert.That(fd.Fields, Is.Not.Null);
+            Assert.That(fd.Fields.Count, Is.EqualTo(2));
 
             cm = Apex.ClassMemberDeclaration.Parse("int a = 1, /* comment */ b = 2;");
             fd = cm as FieldDeclarationSyntax;
-            Assert.NotNull(fd);
-            Assert.NotNull(fd.Type);
-            Assert.NotNull(fd.Fields);
-            Assert.AreEqual(2, fd.Fields.Count);
+            Assert.That(fd, Is.Not.Null);
+            Assert.That(fd.Type, Is.Not.Null);
+            Assert.That(fd.Fields, Is.Not.Null);
+            Assert.That(fd.Fields.Count, Is.EqualTo(2));
         }
 
         [Test]
         public void EnumMemberDeclarationIsAnIdenfierWithPossibleComments()
         {
             var em = Apex.EnumMember.Parse(" /* default */ @test SomeValue ");
-            Assert.AreEqual(1, em.LeadingComments.Count);
-            Assert.AreEqual("default", em.LeadingComments[0].Trim());
-            Assert.AreEqual(1, em.Annotations.Count);
-            Assert.AreEqual("test", em.Annotations[0].Identifier);
-            Assert.AreEqual("SomeValue", em.Identifier);
+            Assert.That(em.LeadingComments.Count, Is.EqualTo(1));
+            Assert.That(em.LeadingComments[0].Trim(), Is.EqualTo("default"));
+            Assert.That(em.Annotations.Count, Is.EqualTo(1));
+            Assert.That(em.Annotations[0].Identifier, Is.EqualTo("test"));
+            Assert.That(em.Identifier, Is.EqualTo("SomeValue"));
 
             em = Apex.EnumMember.End().Parse(" SomeValue /* some value */");
-            Assert.AreEqual(0, em.Annotations.Count);
-            Assert.AreEqual("SomeValue", em.Identifier);
+            Assert.That(em.Annotations.Count, Is.EqualTo(0));
+            Assert.That(em.Identifier, Is.EqualTo("SomeValue"));
 
-            Assert.Throws<ParseException>(() => Apex.EnumMember.Parse(" enum "));
+            Assert.That(() => Apex.EnumMember.Parse(" enum "), Throws.TypeOf<ParseException>());
         }
 
         [Test]
         public void EnumDeclarationIsANamedListOfCommaDelimitedIdentifiers()
         {
             var en = Apex.EnumDeclaration.Parse(" enum Boo { Tru, Fa } ");
-            Assert.AreEqual("Boo", en.Identifier);
-            Assert.AreEqual(0, en.Modifiers.Count);
-            Assert.AreEqual(0, en.LeadingComments.Count);
-            Assert.AreEqual(0, en.Annotations.Count);
-            Assert.AreEqual(2, en.Members.Count);
-            Assert.AreEqual("Tru", en.Members[0].Identifier);
-            Assert.AreEqual("Fa", en.Members[1].Identifier);
+            Assert.That(en.Identifier, Is.EqualTo("Boo"));
+            Assert.That(en.Modifiers.Count, Is.EqualTo(0));
+            Assert.That(en.LeadingComments.Count, Is.EqualTo(0));
+            Assert.That(en.Annotations.Count, Is.EqualTo(0));
+            Assert.That(en.Members.Count, Is.EqualTo(2));
+            Assert.That(en.Members[0].Identifier, Is.EqualTo("Tru"));
+            Assert.That(en.Members[1].Identifier, Is.EqualTo("Fa"));
 
             en = Apex.EnumDeclaration.Parse(" /* Months */ @test public enum Month { /* January */ Jan, Mar, Dec } ");
-            Assert.AreEqual("Month", en.Identifier);
-            Assert.AreEqual(1, en.Modifiers.Count);
-            Assert.AreEqual("public", en.Modifiers[0]);
-            Assert.AreEqual(1, en.LeadingComments.Count);
-            Assert.AreEqual("Months", en.LeadingComments[0].Trim());
-            Assert.AreEqual(1, en.Annotations.Count);
-            Assert.AreEqual("test", en.Annotations[0].Identifier);
-            Assert.AreEqual(3, en.Members.Count);
-            Assert.AreEqual("Jan", en.Members[0].Identifier);
-            Assert.AreEqual(1, en.Members[0].LeadingComments.Count);
-            Assert.AreEqual("January", en.Members[0].LeadingComments[0].Trim());
-            Assert.AreEqual("Mar", en.Members[1].Identifier);
-            Assert.AreEqual("Dec", en.Members[2].Identifier);
+            Assert.That(en.Identifier, Is.EqualTo("Month"));
+            Assert.That(en.Modifiers.Count, Is.EqualTo(1));
+            Assert.That(en.Modifiers[0], Is.EqualTo("public"));
+            Assert.That(en.LeadingComments.Count, Is.EqualTo(1));
+            Assert.That(en.LeadingComments[0].Trim(), Is.EqualTo("Months"));
+            Assert.That(en.Annotations.Count, Is.EqualTo(1));
+            Assert.That(en.Annotations[0].Identifier, Is.EqualTo("test"));
+            Assert.That(en.Members.Count, Is.EqualTo(3));
+            Assert.That(en.Members[0].Identifier, Is.EqualTo("Jan"));
+            Assert.That(en.Members[0].LeadingComments.Count, Is.EqualTo(1));
+            Assert.That(en.Members[0].LeadingComments[0].Trim(), Is.EqualTo("January"));
+            Assert.That(en.Members[1].Identifier, Is.EqualTo("Mar"));
+            Assert.That(en.Members[2].Identifier, Is.EqualTo("Dec"));
 
             en = Apex.EnumDeclaration.Parse(" enum Boo /* Boolean */ { Tru, Fa } ");
-            Assert.AreEqual("Boo", en.Identifier);
-            Assert.AreEqual(0, en.Modifiers.Count);
-            Assert.AreEqual(0, en.LeadingComments.Count);
-            Assert.AreEqual(0, en.Annotations.Count);
-            Assert.AreEqual(2, en.Members.Count);
-            Assert.AreEqual("Tru", en.Members[0].Identifier);
-            Assert.AreEqual("Fa", en.Members[1].Identifier);
+            Assert.That(en.Identifier, Is.EqualTo("Boo"));
+            Assert.That(en.Modifiers.Count, Is.EqualTo(0));
+            Assert.That(en.LeadingComments.Count, Is.EqualTo(0));
+            Assert.That(en.Annotations.Count, Is.EqualTo(0));
+            Assert.That(en.Members.Count, Is.EqualTo(2));
+            Assert.That(en.Members[0].Identifier, Is.EqualTo("Tru"));
+            Assert.That(en.Members[1].Identifier, Is.EqualTo("Fa"));
         }
 
         [Test]
         public void KeywordExpressionStatementHandlesInsertDeleteAndReturn()
         {
             var ret = Apex.ReturnStatement.Parse("  return contact; ");
-            Assert.AreEqual("contact", ret.Expression.ExpressionString);
+            Assert.That(ret.Expression.ExpressionString, Is.EqualTo("contact"));
             ret = Apex.ReturnStatement.Parse("  return; ");
-            Assert.IsNull(ret.Expression);
+            Assert.That(ret.Expression, Is.Null);
 
             var ins = Apex.InsertStatement.Parse("  insert contact; ");
-            Assert.AreEqual("contact", ins.Expression.ExpressionString);
+            Assert.That(ins.Expression.ExpressionString, Is.EqualTo("contact"));
 
             var del = Apex.DeleteStatement.Parse("  delete\tuser;");
-            Assert.AreEqual("user", del.Expression.ExpressionString);
+            Assert.That(del.Expression.ExpressionString, Is.EqualTo("user"));
 
             var upd = Apex.UpdateStatement.Parse("  update \r\n items;");
-            Assert.AreEqual("items", upd.Expression.ExpressionString);
+            Assert.That(upd.Expression.ExpressionString, Is.EqualTo("items"));
 
-            Assert.Throws<ParseException>(() => Apex.InsertStatement.Parse(" insert ;"));
-            Assert.Throws<ParseException>(() => Apex.DeleteStatement.Parse(" delete ;"));
-            Assert.Throws<ParseException>(() => Apex.UpdateStatement.Parse(" update ;"));
+            Assert.That(() => Apex.InsertStatement.Parse(" insert ;"), Throws.TypeOf<ParseException>());
+            Assert.That(() => Apex.DeleteStatement.Parse(" delete ;"), Throws.TypeOf<ParseException>());
+            Assert.That(() => Apex.UpdateStatement.Parse(" update ;"), Throws.TypeOf<ParseException>());
         }
 
         [Test]
         public void UnknownGenericStatementIsAnythingExceptBlockEndingWithATerminator()
         {
             var stmt = Apex.UnknownGenericStatement.Parse("return 'Hello World';");
-            Assert.AreEqual("return 'Hello World'", stmt.Body);
+            Assert.That(stmt.Body, Is.EqualTo("return 'Hello World'"));
 
-            Assert.Throws<ParseException>(() => Apex.UnknownGenericStatement.Parse("if {}"));
+            Assert.That(() => Apex.UnknownGenericStatement.Parse("if {}"), Throws.TypeOf<ParseException>());
         }
 
         [Test]
         public void StringLiteralIsAnExpressionInSingleQuotes()
         {
             var str = Apex.StringLiteral.Parse("  'Hello'  ");
-            Assert.AreEqual("'Hello'", str);
+            Assert.That(str, Is.EqualTo("'Hello'"));
 
             str = Apex.StringLiteral.Parse(@"   'wo\rld\'!'  ");
-            Assert.AreEqual(@"'wo\rld\'!'", str);
+            Assert.That(str, Is.EqualTo(@"'wo\rld\'!'"));
 
             str = Apex.StringLiteral.Parse(@"   '  wo\rld\'!  '  ");
-            Assert.AreEqual(@"'  wo\rld\'!  '", str);
+            Assert.That(str, Is.EqualTo(@"'  wo\rld\'!  '"));
 
-            Assert.Throws<ParseException>(() => Apex.StringLiteral.Parse("'"));
+            Assert.That(() => Apex.StringLiteral.Parse("'"), Throws.TypeOf<ParseException>());
         }
 
         [Test]
         public void GenericExpressionInBracesCanBeAnythingProvidedThatBracesAreMatched()
         {
             var expr = Apex.GenericExpressionInBraces().Parse("(something.IsEmpty)");
-            Assert.AreEqual("something.IsEmpty", expr);
+            Assert.That(expr, Is.EqualTo("something.IsEmpty"));
 
             expr = Apex.GenericExpressionInBraces().Parse(" ( something.IsEmpty( ) ) ");
-            Assert.AreEqual("something.IsEmpty()", expr);
+            Assert.That(expr, Is.EqualTo("something.IsEmpty()"));
 
-            Assert.Throws<ParseException>(() => Apex.GenericExpressionInBraces().Parse("(something.IsEmpty(()"));
-            Assert.Throws<ParseException>(() => Apex.GenericExpressionInBraces().Parse("("));
-            Assert.Throws<ParseException>(() => Apex.GenericExpressionInBraces().Parse(")"));
+            Assert.That(() => Apex.GenericExpressionInBraces().Parse("(something.IsEmpty(()"), Throws.TypeOf<ParseException>());
+            Assert.That(() => Apex.GenericExpressionInBraces().Parse("("), Throws.TypeOf<ParseException>());
+            Assert.That(() => Apex.GenericExpressionInBraces().Parse(")"), Throws.TypeOf<ParseException>());
         }
 
         [Test]
         public void GenericExpressionCanBeAnythingProvidedThatBracesAreMatched()
         {
             var expr = Apex.GenericExpression.Parse("something.IsEmpty()");
-            Assert.AreEqual("something.IsEmpty()", expr);
+            Assert.That(expr, Is.EqualTo("something.IsEmpty()"));
 
             expr = Apex.GenericExpression.Parse("(something.IsEmpty)");
-            Assert.AreEqual("(something.IsEmpty)", expr);
+            Assert.That(expr, Is.EqualTo("(something.IsEmpty)"));
 
             expr = Apex.GenericExpression.Parse(" ( something.IsEmpty( ) ) ");
-            Assert.AreEqual("(something.IsEmpty())", expr);
+            Assert.That(expr, Is.EqualTo("(something.IsEmpty())"));
 
             expr = Apex.GenericExpression.Parse("(a, b, c(d, e))");
-            Assert.AreEqual("(a, b, c(d, e))", expr);
+            Assert.That(expr, Is.EqualTo("(a, b, c(d, e))"));
 
             expr = Apex.GenericExpression.Parse("[select a, b from users]");
-            Assert.AreEqual("[select a, b from users]", expr);
+            Assert.That(expr, Is.EqualTo("[select a, b from users]"));
 
             expr = Apex.GenericExpression.Parse("';'");
-            Assert.AreEqual("';'", expr);
+            Assert.That(expr, Is.EqualTo("';'"));
 
             expr = Apex.GenericExpression.Parse(" new Map<string, string> ");
-            Assert.AreEqual("new Map<String, String>", expr);
+            Assert.That(expr, Is.EqualTo("new Map<String, String>"));
 
-            Assert.Throws<ParseException>(() => Apex.GenericExpression.Parse("(something.IsEmpty(()"));
-            Assert.Throws<ParseException>(() => Apex.GenericExpression.Parse("("));
-            Assert.Throws<ParseException>(() => Apex.GenericExpression.Parse(")"));
+            Assert.That(() => Apex.GenericExpression.Parse("(something.IsEmpty(()"), Throws.TypeOf<ParseException>());
+            Assert.That(() => Apex.GenericExpression.Parse("("), Throws.TypeOf<ParseException>());
+            Assert.That(() => Apex.GenericExpression.Parse(")"), Throws.TypeOf<ParseException>());
         }
 
         [Test]
         public void GenericNewExpressionIsANewKeywordFollowedByATypeReference()
         {
             var nx = Apex.GenericNewExpression.Parse(" new string ");
-            Assert.AreEqual("new String", nx);
+            Assert.That(nx, Is.EqualTo("new String"));
 
             nx = Apex.GenericNewExpression.Parse(" new Map<string, string> ");
-            Assert.AreEqual("new Map<String, String>", nx);
+            Assert.That(nx, Is.EqualTo("new Map<String, String>"));
 
             nx = Apex.GenericNewExpression.Parse(" new Map< List < string, boolean >, string> ");
-            Assert.AreEqual("new Map<List<String, Boolean>, String>", nx);
+            Assert.That(nx, Is.EqualTo("new Map<List<String, Boolean>, String>"));
 
-            Assert.Throws<ParseException>(() => Apex.GenericNewExpression.Parse(" new "));
-            Assert.Throws<ParseException>(() => Apex.GenericNewExpression.End().Parse(" new map <>"));
+            Assert.That(() => Apex.GenericNewExpression.Parse(" new "), Throws.TypeOf<ParseException>());
+            Assert.That(() => Apex.GenericNewExpression.End().Parse(" new map <>"), Throws.TypeOf<ParseException>());
         }
 
         [Test]
         public void SimpleIfStatementCanCompileWithoutElseBranch()
         {
             var ifstmt = Apex.IfStatement.Parse("if (true) return null;");
-            Assert.AreEqual("true", ifstmt.Expression.ExpressionString);
-            Assert.AreEqual("null", (ifstmt.ThenStatement as ReturnStatementSyntax).Expression.ExpressionString);
-            Assert.IsNull(ifstmt.ElseStatement);
+            Assert.That(ifstmt.Expression.ExpressionString, Is.EqualTo("true"));
+            Assert.That((ifstmt.ThenStatement as ReturnStatementSyntax).Expression.ExpressionString, Is.EqualTo("null"));
+            Assert.That(ifstmt.ElseStatement, Is.Null);
 
-            Assert.Throws<ParseException>(() => Apex.IfStatement.Parse("if {}"));
-            Assert.Throws<ParseException>(() => Apex.IfStatement.Parse("if )"));
+            Assert.That(() => Apex.IfStatement.Parse("if {}"), Throws.TypeOf<ParseException>());
+            Assert.That(() => Apex.IfStatement.Parse("if )"), Throws.TypeOf<ParseException>());
         }
 
         [Test]
         public void IfStatementCanCompileWithElseBranch()
         {
             var ifstmt = Apex.IfStatement.Parse("if (false) return 'yes'; else return 'no';");
-            Assert.AreEqual("false", ifstmt.Expression.ExpressionString);
-            Assert.AreEqual("'yes'", (ifstmt.ThenStatement as ReturnStatementSyntax).Expression.ExpressionString);
-            Assert.AreEqual("'no'", (ifstmt.ElseStatement as ReturnStatementSyntax).Expression.ExpressionString);
+            Assert.That(ifstmt.Expression.ExpressionString, Is.EqualTo("false"));
+            Assert.That((ifstmt.ThenStatement as ReturnStatementSyntax).Expression.ExpressionString, Is.EqualTo("'yes'"));
+            Assert.That((ifstmt.ElseStatement as ReturnStatementSyntax).Expression.ExpressionString, Is.EqualTo("'no'"));
 
-            Assert.Throws<ParseException>(() => Apex.IfStatement.End().Parse("if (true) return null; else}"));
+            Assert.That(() => Apex.IfStatement.End().Parse("if (true) return null; else}"), Throws.TypeOf<ParseException>());
         }
 
         [Test]
         public void IfStatementCanCompileWithACommentBeforeTheElseBranch()
         {
             var ifstmt = Apex.IfStatement.Parse("if (false) return 'yes'; /* oops */ else return 'no';");
-            Assert.AreEqual("false", ifstmt.Expression.ExpressionString);
-            Assert.AreEqual("'yes'", (ifstmt.ThenStatement as ReturnStatementSyntax).Expression.ExpressionString);
-            Assert.AreEqual("'no'", (ifstmt.ElseStatement as ReturnStatementSyntax).Expression.ExpressionString);
+            Assert.That(ifstmt.Expression.ExpressionString, Is.EqualTo("false"));
+            Assert.That((ifstmt.ThenStatement as ReturnStatementSyntax).Expression.ExpressionString, Is.EqualTo("'yes'"));
+            Assert.That((ifstmt.ElseStatement as ReturnStatementSyntax).Expression.ExpressionString, Is.EqualTo("'no'"));
 
-            Assert.Throws<ParseException>(() => Apex.IfStatement.End().Parse("if (true) return null; else"));
+            Assert.That(() => Apex.IfStatement.End().Parse("if (true) return null; else"), Throws.TypeOf<ParseException>());
         }
 
         [Test]
         public void IfStatementCanHaveBlocksForThenAndElseBranches()
         {
             var ifstmt = Apex.IfStatement.Parse("if (false) { return 'yes'; } else { return 'no'; }");
-            Assert.AreEqual("false", ifstmt.Expression.ExpressionString);
+            Assert.That(ifstmt.Expression.ExpressionString, Is.EqualTo("false"));
 
             var block = ifstmt.ThenStatement as BlockSyntax;
-            Assert.NotNull(block);
-            Assert.AreEqual(1, block.Statements.Count);
-            Assert.AreEqual("'yes'", (block.Statements[0] as ReturnStatementSyntax).Expression.ExpressionString);
+            Assert.That(block, Is.Not.Null);
+            Assert.That(block.Statements.Count, Is.EqualTo(1));
+            Assert.That((block.Statements[0] as ReturnStatementSyntax).Expression.ExpressionString, Is.EqualTo("'yes'"));
 
             block = ifstmt.ElseStatement as BlockSyntax;
-            Assert.NotNull(block);
-            Assert.AreEqual(1, block.Statements.Count);
-            Assert.AreEqual("'no'", (block.Statements[0] as ReturnStatementSyntax).Expression.ExpressionString);
+            Assert.That(block, Is.Not.Null);
+            Assert.That(block.Statements.Count, Is.EqualTo(1));
+            Assert.That((block.Statements[0] as ReturnStatementSyntax).Expression.ExpressionString, Is.EqualTo("'no'"));
 
-            Assert.Throws<ParseException>(() => Apex.IfStatement.End().Parse("if (true) {return null; else {}"));
+            Assert.That(() => Apex.IfStatement.End().Parse("if (true) {return null; else {}"), Throws.TypeOf<ParseException>());
         }
 
         [Test]
@@ -1420,16 +1420,16 @@ namespace ApexSharp.ApexParser.Tests.Parser
                 System.debug(c.Email);
             }");
 
-            Assert.AreEqual("Contact", forStmt.Type.Identifier);
-            Assert.AreEqual("c", forStmt.Identifier);
-            Assert.AreEqual("contacts", forStmt.Expression.ExpressionString);
+            Assert.That(forStmt.Type.Identifier, Is.EqualTo("Contact"));
+            Assert.That(forStmt.Identifier, Is.EqualTo("c"));
+            Assert.That(forStmt.Expression.ExpressionString, Is.EqualTo("contacts"));
 
             var blockStmt = forStmt.Statement as BlockSyntax;
-            Assert.NotNull(blockStmt);
-            Assert.AreEqual(1, blockStmt.Statements.Count);
-            Assert.AreEqual("System.debug(c.Email)", blockStmt.Statements[0].Body);
+            Assert.That(blockStmt, Is.Not.Null);
+            Assert.That(blockStmt.Statements.Count, Is.EqualTo(1));
+            Assert.That(blockStmt.Statements[0].Body, Is.EqualTo("System.debug(c.Email)"));
 
-            Assert.Throws<ParseException>(() => Apex.ForEachStatement.Parse("for (;;) {}"));
+            Assert.That(() => Apex.ForEachStatement.Parse("for (;;) {}"), Throws.TypeOf<ParseException>());
         }
 
         [Test]
@@ -1440,18 +1440,18 @@ namespace ApexSharp.ApexParser.Tests.Parser
             {
                 System.debug(c.Email);
             }");
-            Assert.NotNull(forStmt);
-            Assert.IsNull(forStmt.Declaration);
-            Assert.IsNull(forStmt.Condition);
-            Assert.NotNull(forStmt.Incrementors);
-            Assert.False(forStmt.Incrementors.Any());
+            Assert.That(forStmt, Is.Not.Null);
+            Assert.That(forStmt.Declaration, Is.Null);
+            Assert.That(forStmt.Condition, Is.Null);
+            Assert.That(forStmt.Incrementors, Is.Not.Null);
+            Assert.That(forStmt.Incrementors.Any(), Is.False);
 
             var blockStmt = forStmt.Statement as BlockSyntax;
-            Assert.NotNull(blockStmt);
-            Assert.AreEqual(1, blockStmt.Statements.Count);
-            Assert.AreEqual("System.debug(c.Email)", blockStmt.Statements[0].Body);
+            Assert.That(blockStmt, Is.Not.Null);
+            Assert.That(blockStmt.Statements.Count, Is.EqualTo(1));
+            Assert.That(blockStmt.Statements[0].Body, Is.EqualTo("System.debug(c.Email)"));
 
-            Assert.Throws<ParseException>(() => Apex.ForStatement.Parse("for {}"));
+            Assert.That(() => Apex.ForStatement.Parse("for {}"), Throws.TypeOf<ParseException>());
         }
 
         [Test]
@@ -1464,89 +1464,89 @@ namespace ApexSharp.ApexParser.Tests.Parser
             }
             while (list.isEmpty());");
 
-            Assert.NotNull(doWhileStmt);
-            Assert.AreEqual("list.isEmpty()", doWhileStmt.Expression.ExpressionString);
+            Assert.That(doWhileStmt, Is.Not.Null);
+            Assert.That(doWhileStmt.Expression.ExpressionString, Is.EqualTo("list.isEmpty()"));
 
             var blockStmt = doWhileStmt.Statement as BlockSyntax;
-            Assert.NotNull(blockStmt);
-            Assert.AreEqual(1, blockStmt.Statements.Count);
-            Assert.AreEqual("list.add(c.Email)", blockStmt.Statements[0].Body);
+            Assert.That(blockStmt, Is.Not.Null);
+            Assert.That(blockStmt.Statements.Count, Is.EqualTo(1));
+            Assert.That(blockStmt.Statements[0].Body, Is.EqualTo("list.add(c.Email)"));
 
-            Assert.Throws<ParseException>(() => Apex.ForStatement.Parse("do {} while;"));
+            Assert.That(() => Apex.ForStatement.Parse("do {} while;"), Throws.TypeOf<ParseException>());
         }
 
         [Test]
         public void VariableDeclarationCanDeclareOneOrMoreVariablesWithOptionalInitializerExpressions()
         {
             var variable = Apex.VariableDeclaration.Parse(" int x ; ");
-            Assert.AreEqual("int", variable.Type.Identifier);
-            Assert.IsFalse(variable.Type.IsArray);
-            Assert.AreEqual(1, variable.Variables.Count);
-            Assert.AreEqual("x", variable.Variables[0].Identifier);
-            Assert.IsNull(variable.Variables[0].Expression);
+            Assert.That(variable.Type.Identifier, Is.EqualTo("int"));
+            Assert.That(variable.Type.IsArray, Is.False);
+            Assert.That(variable.Variables.Count, Is.EqualTo(1));
+            Assert.That(variable.Variables[0].Identifier, Is.EqualTo("x"));
+            Assert.That(variable.Variables[0].Expression, Is.Null);
 
             variable = Apex.VariableDeclaration.Parse(" string name, lastName; ");
-            Assert.AreEqual("String", variable.Type.Identifier);
-            Assert.IsFalse(variable.Type.IsArray);
-            Assert.AreEqual(2, variable.Variables.Count);
-            Assert.AreEqual("name", variable.Variables[0].Identifier);
-            Assert.IsNull(variable.Variables[0].Expression);
-            Assert.AreEqual("lastName", variable.Variables[1].Identifier);
-            Assert.IsNull(variable.Variables[1].Expression);
+            Assert.That(variable.Type.Identifier, Is.EqualTo("String"));
+            Assert.That(variable.Type.IsArray, Is.False);
+            Assert.That(variable.Variables.Count, Is.EqualTo(2));
+            Assert.That(variable.Variables[0].Identifier, Is.EqualTo("name"));
+            Assert.That(variable.Variables[0].Expression, Is.Null);
+            Assert.That(variable.Variables[1].Identifier, Is.EqualTo("lastName"));
+            Assert.That(variable.Variables[1].Expression, Is.Null);
 
             variable = Apex.VariableDeclaration.Parse(" Map<string, DateTime>[] dates = GetDates(), temp, other; ");
-            Assert.AreEqual("Map", variable.Type.Identifier);
-            Assert.IsTrue(variable.Type.IsArray);
-            Assert.AreEqual(2, variable.Type.TypeParameters.Count);
-            Assert.AreEqual("String", variable.Type.TypeParameters[0].Identifier);
-            Assert.AreEqual("Datetime", variable.Type.TypeParameters[1].Identifier);
-            Assert.AreEqual(3, variable.Variables.Count);
-            Assert.AreEqual("dates", variable.Variables[0].Identifier);
-            Assert.AreEqual("GetDates()", variable.Variables[0].Expression.ExpressionString);
-            Assert.AreEqual("temp", variable.Variables[1].Identifier);
-            Assert.IsNull(variable.Variables[1].Expression);
-            Assert.AreEqual("other", variable.Variables[2].Identifier);
-            Assert.IsNull(variable.Variables[2].Expression);
+            Assert.That(variable.Type.Identifier, Is.EqualTo("Map"));
+            Assert.That(variable.Type.IsArray, Is.True);
+            Assert.That(variable.Type.TypeParameters.Count, Is.EqualTo(2));
+            Assert.That(variable.Type.TypeParameters[0].Identifier, Is.EqualTo("String"));
+            Assert.That(variable.Type.TypeParameters[1].Identifier, Is.EqualTo("Datetime"));
+            Assert.That(variable.Variables.Count, Is.EqualTo(3));
+            Assert.That(variable.Variables[0].Identifier, Is.EqualTo("dates"));
+            Assert.That(variable.Variables[0].Expression.ExpressionString, Is.EqualTo("GetDates()"));
+            Assert.That(variable.Variables[1].Identifier, Is.EqualTo("temp"));
+            Assert.That(variable.Variables[1].Expression, Is.Null);
+            Assert.That(variable.Variables[2].Identifier, Is.EqualTo("other"));
+            Assert.That(variable.Variables[2].Expression, Is.Null);
 
             // incomplete variable declarations
-            Assert.Throws<ParseException>(() => Apex.VariableDeclarator.End().Parse("int x = "));
-            Assert.Throws<ParseException>(() => Apex.VariableDeclarator.End().Parse("char c, b = ;"));
+            Assert.That(() => Apex.VariableDeclarator.End().Parse("int x = "), Throws.TypeOf<ParseException>());
+            Assert.That(() => Apex.VariableDeclarator.End().Parse("char c, b = ;"), Throws.TypeOf<ParseException>());
         }
 
         [Test]
         public void VariableDeclarationCanHaveExpressionsWithCommasInIt()
         {
             var variable = Apex.VariableDeclaration.Parse("int a = test(1,2,3);");
-            Assert.AreEqual("int", variable.Type.Identifier);
-            Assert.AreEqual(1, variable.Variables.Count);
-            Assert.AreEqual("a", variable.Variables[0].Identifier);
-            Assert.AreEqual("test(1,2,3)", variable.Variables[0].Expression.ExpressionString);
+            Assert.That(variable.Type.Identifier, Is.EqualTo("int"));
+            Assert.That(variable.Variables.Count, Is.EqualTo(1));
+            Assert.That(variable.Variables[0].Identifier, Is.EqualTo("a"));
+            Assert.That(variable.Variables[0].Expression.ExpressionString, Is.EqualTo("test(1,2,3)"));
 
             variable = Apex.VariableDeclaration.Parse("int x = new[] {1,2,3};");
-            Assert.AreEqual("int", variable.Type.Identifier);
-            Assert.AreEqual(1, variable.Variables.Count);
-            Assert.AreEqual("x", variable.Variables[0].Identifier);
-            Assert.AreEqual("new[]{1,2,3}", variable.Variables[0].Expression.ExpressionString);
+            Assert.That(variable.Type.Identifier, Is.EqualTo("int"));
+            Assert.That(variable.Variables.Count, Is.EqualTo(1));
+            Assert.That(variable.Variables[0].Identifier, Is.EqualTo("x"));
+            Assert.That(variable.Variables[0].Expression.ExpressionString, Is.EqualTo("new[]{1,2,3}"));
         }
 
         [Test]
         public void VariableDeclaratorIsAnIdentifierFollowedByOptionalExpression()
         {
             var variable = Apex.VariableDeclarator.Parse(" name = 'Bozo'");
-            Assert.AreEqual("name", variable.Identifier);
-            Assert.AreEqual("'Bozo'", variable.Expression.ExpressionString);
+            Assert.That(variable.Identifier, Is.EqualTo("name"));
+            Assert.That(variable.Expression.ExpressionString, Is.EqualTo("'Bozo'"));
 
             variable = Apex.VariableDeclarator.Parse(" date ");
-            Assert.AreEqual("date", variable.Identifier);
-            Assert.IsNull(variable.Expression);
+            Assert.That(variable.Identifier, Is.EqualTo("date"));
+            Assert.That(variable.Expression, Is.Null);
 
             variable = Apex.VariableDeclarator.Parse(" now = DateTime.Now()");
-            Assert.AreEqual("now", variable.Identifier);
-            Assert.AreEqual("DateTime.Now()", variable.Expression.ExpressionString);
+            Assert.That(variable.Identifier, Is.EqualTo("now"));
+            Assert.That(variable.Expression.ExpressionString, Is.EqualTo("DateTime.Now()"));
 
             // incomplete variable declarator
-            Assert.Throws<ParseException>(() => Apex.VariableDeclarator.End().Parse("x = "));
-            Assert.Throws<ParseException>(() => Apex.VariableDeclarator.End().Parse("y = ;"));
+            Assert.That(() => Apex.VariableDeclarator.End().Parse("x = "), Throws.TypeOf<ParseException>());
+            Assert.That(() => Apex.VariableDeclarator.End().Parse("y = ;"), Throws.TypeOf<ParseException>());
         }
 
         [Test]
@@ -1558,33 +1558,33 @@ namespace ApexSharp.ApexParser.Tests.Parser
                 list.add(c.Email);
             }");
 
-            Assert.NotNull(whileStmt);
-            Assert.AreEqual("list.isEmpty()", whileStmt.Expression.ExpressionString);
+            Assert.That(whileStmt, Is.Not.Null);
+            Assert.That(whileStmt.Expression.ExpressionString, Is.EqualTo("list.isEmpty()"));
 
             var blockStmt = whileStmt.Statement as BlockSyntax;
-            Assert.NotNull(blockStmt);
-            Assert.AreEqual(1, blockStmt.Statements.Count);
-            Assert.AreEqual("list.add(c.Email)", blockStmt.Statements[0].Body);
+            Assert.That(blockStmt, Is.Not.Null);
+            Assert.That(blockStmt.Statements.Count, Is.EqualTo(1));
+            Assert.That(blockStmt.Statements[0].Body, Is.EqualTo("list.add(c.Email)"));
 
-            Assert.Throws<ParseException>(() => Apex.ForStatement.Parse("while true {}"));
+            Assert.That(() => Apex.ForStatement.Parse("while true {}"), Throws.TypeOf<ParseException>());
         }
 
         [Test]
         public void BreakStatementHasNoParameters()
         {
             var breakStmt = Apex.BreakStatement.Parse(" break ; ");
-            Assert.NotNull(breakStmt);
+            Assert.That(breakStmt, Is.Not.Null);
 
-            Assert.Throws<ParseException>(() => Apex.BreakStatement.Parse("break"));
+            Assert.That(() => Apex.BreakStatement.Parse("break"), Throws.TypeOf<ParseException>());
         }
 
         [Test]
         public void ContinueStatementHasNoParameters()
         {
             var contStmt = Apex.ContinueStatement.Parse(" continue ; ");
-            Assert.NotNull(contStmt);
+            Assert.That(contStmt, Is.Not.Null);
 
-            Assert.Throws<ParseException>(() => Apex.ContinueStatement.Parse("continue"));
+            Assert.That(() => Apex.ContinueStatement.Parse("continue"), Throws.TypeOf<ParseException>());
         }
 
         [Test]
@@ -1594,30 +1594,30 @@ namespace ApexSharp.ApexParser.Tests.Parser
             System.RunAs(new Version(1, 0)) {
                 System.debug('wow!');
             }");
-            Assert.AreEqual("new Version(1, 0)", runAs.Expression.ExpressionString);
+            Assert.That(runAs.Expression.ExpressionString, Is.EqualTo("new Version(1, 0)"));
             var block = runAs.Statement as BlockSyntax;
-            Assert.NotNull(block);
-            Assert.AreEqual(1, block.Statements.Count);
-            Assert.AreEqual("System.debug('wow!')", block.Statements[0].Body);
+            Assert.That(block, Is.Not.Null);
+            Assert.That(block.Statements.Count, Is.EqualTo(1));
+            Assert.That(block.Statements[0].Body, Is.EqualTo("System.debug('wow!')"));
 
             runAs = Apex.RunAsStatement.Parse(@"
             System.RunAs(new Version(1, 0))
                 System.debug('wow!');");
-            Assert.AreEqual("new Version(1, 0)", runAs.Expression.ExpressionString);
-            Assert.NotNull(runAs.Statement);
-            Assert.AreEqual("System.debug('wow!')", runAs.Statement.Body);
+            Assert.That(runAs.Expression.ExpressionString, Is.EqualTo("new Version(1, 0)"));
+            Assert.That(runAs.Statement, Is.Not.Null);
+            Assert.That(runAs.Statement.Body, Is.EqualTo("System.debug('wow!')"));
         }
 
         [Test]
         public void ThrowStatementIsParsed()
         {
             var thr = Apex.ThrowStatement.Parse(" throw new NotImplementedException('Oops');");
-            Assert.NotNull(thr);
-            Assert.AreEqual("new NotImplementedException('Oops')", thr.Expression.ExpressionString);
+            Assert.That(thr, Is.Not.Null);
+            Assert.That(thr.Expression.ExpressionString, Is.EqualTo("new NotImplementedException('Oops')"));
 
             thr = Apex.ThrowStatement.Parse(" throw;");
-            Assert.NotNull(thr);
-            Assert.IsNull(thr.Expression);
+            Assert.That(thr, Is.Not.Null);
+            Assert.That(thr.Expression, Is.Null);
         }
 
         [Test]
@@ -1625,41 +1625,41 @@ namespace ApexSharp.ApexParser.Tests.Parser
         {
             var stmt = Apex.Statement.Parse("if (false) return 'yes'; else return 'no';");
             var ifstmt = stmt as IfStatementSyntax;
-            Assert.NotNull(ifstmt);
-            Assert.AreEqual("false", ifstmt.Expression.ExpressionString);
+            Assert.That(ifstmt, Is.Not.Null);
+            Assert.That(ifstmt.Expression.ExpressionString, Is.EqualTo("false"));
             var ret = ifstmt.ThenStatement as ReturnStatementSyntax;
-            Assert.NotNull(ret);
-            Assert.NotNull(ret.Expression);
-            Assert.AreEqual("'yes'", ret.Expression.ExpressionString);
+            Assert.That(ret, Is.Not.Null);
+            Assert.That(ret.Expression, Is.Not.Null);
+            Assert.That(ret.Expression.ExpressionString, Is.EqualTo("'yes'"));
             ret = ifstmt.ElseStatement as ReturnStatementSyntax;
-            Assert.NotNull(ret);
-            Assert.NotNull(ret.Expression);
-            Assert.AreEqual("'no'", ret.Expression.ExpressionString);
+            Assert.That(ret, Is.Not.Null);
+            Assert.That(ret.Expression, Is.Not.Null);
+            Assert.That(ret.Expression.ExpressionString, Is.EqualTo("'no'"));
 
             stmt = Apex.Statement.Parse("{ return x; }");
             var blockStmt = stmt as BlockSyntax;
-            Assert.NotNull(blockStmt);
-            Assert.AreEqual(1, blockStmt.Statements.Count);
+            Assert.That(blockStmt, Is.Not.Null);
+            Assert.That(blockStmt.Statements.Count, Is.EqualTo(1));
             ret = blockStmt.Statements[0] as ReturnStatementSyntax;
-            Assert.NotNull(ret);
-            Assert.NotNull(ret.Expression);
-            Assert.AreEqual("x", ret.Expression.ExpressionString);
+            Assert.That(ret, Is.Not.Null);
+            Assert.That(ret.Expression, Is.Not.Null);
+            Assert.That(ret.Expression.ExpressionString, Is.EqualTo("x"));
 
             stmt = Apex.Statement.Parse("return 'Hello World';");
             ret = stmt as ReturnStatementSyntax;
-            Assert.NotNull(ret);
-            Assert.NotNull(ret.Expression);
-            Assert.AreEqual("'Hello World'", ret.Expression.ExpressionString);
+            Assert.That(ret, Is.Not.Null);
+            Assert.That(ret.Expression, Is.Not.Null);
+            Assert.That(ret.Expression.ExpressionString, Is.EqualTo("'Hello World'"));
 
             stmt = Apex.Statement.Parse("insert something;");
             var ins = stmt as InsertStatementSyntax;
-            Assert.NotNull(ins);
-            Assert.AreEqual("something", ins.Expression.ExpressionString);
+            Assert.That(ins, Is.Not.Null);
+            Assert.That(ins.Expression.ExpressionString, Is.EqualTo("something"));
 
             stmt = Apex.Statement.Parse("return null;");
             ret = stmt as ReturnStatementSyntax;
-            Assert.NotNull(ret);
-            Assert.AreEqual("null", ret.Expression.ExpressionString);
+            Assert.That(ret, Is.Not.Null);
+            Assert.That(ret.Expression.ExpressionString, Is.EqualTo("null"));
 
             stmt = Apex.Statement.Parse(@"
             for (Contact c : contacts)
@@ -1667,15 +1667,15 @@ namespace ApexSharp.ApexParser.Tests.Parser
                 System.debug(c.Email);
             }");
             var forEachStmt = stmt as ForEachStatementSyntax;
-            Assert.NotNull(forEachStmt);
-            Assert.AreEqual("Contact", forEachStmt.Type.Identifier);
-            Assert.AreEqual("c", forEachStmt.Identifier);
-            Assert.AreEqual("contacts", forEachStmt.Expression.ExpressionString);
+            Assert.That(forEachStmt, Is.Not.Null);
+            Assert.That(forEachStmt.Type.Identifier, Is.EqualTo("Contact"));
+            Assert.That(forEachStmt.Identifier, Is.EqualTo("c"));
+            Assert.That(forEachStmt.Expression.ExpressionString, Is.EqualTo("contacts"));
 
             blockStmt = forEachStmt.Statement as BlockSyntax;
-            Assert.NotNull(blockStmt);
-            Assert.AreEqual(1, blockStmt.Statements.Count);
-            Assert.AreEqual("System.debug(c.Email)", blockStmt.Statements[0].Body);
+            Assert.That(blockStmt, Is.Not.Null);
+            Assert.That(blockStmt.Statements.Count, Is.EqualTo(1));
+            Assert.That(blockStmt.Statements[0].Body, Is.EqualTo("System.debug(c.Email)"));
 
             stmt = Apex.ForStatement.Parse(@"
             for (;;)
@@ -1683,16 +1683,16 @@ namespace ApexSharp.ApexParser.Tests.Parser
                 System.debug(c.Email);
             }");
             var forStmt = stmt as ForStatementSyntax;
-            Assert.NotNull(forStmt);
-            Assert.IsNull(forStmt.Declaration);
-            Assert.IsNull(forStmt.Condition);
-            Assert.NotNull(forStmt.Incrementors);
-            Assert.False(forStmt.Incrementors.Any());
+            Assert.That(forStmt, Is.Not.Null);
+            Assert.That(forStmt.Declaration, Is.Null);
+            Assert.That(forStmt.Condition, Is.Null);
+            Assert.That(forStmt.Incrementors, Is.Not.Null);
+            Assert.That(forStmt.Incrementors.Any(), Is.False);
 
             blockStmt = forStmt.Statement as BlockSyntax;
-            Assert.NotNull(blockStmt);
-            Assert.AreEqual(1, blockStmt.Statements.Count);
-            Assert.AreEqual("System.debug(c.Email)", blockStmt.Statements[0].Body);
+            Assert.That(blockStmt, Is.Not.Null);
+            Assert.That(blockStmt.Statements.Count, Is.EqualTo(1));
+            Assert.That(blockStmt.Statements[0].Body, Is.EqualTo("System.debug(c.Email)"));
 
             stmt = Apex.Statement.Parse(@"
             do
@@ -1702,14 +1702,14 @@ namespace ApexSharp.ApexParser.Tests.Parser
             while (list.isEmpty());");
 
             var doWhileStmt = stmt as DoStatementSyntax;
-            Assert.NotNull(doWhileStmt);
-            Assert.AreEqual("list.isEmpty()", doWhileStmt.Expression.ExpressionString);
+            Assert.That(doWhileStmt, Is.Not.Null);
+            Assert.That(doWhileStmt.Expression.ExpressionString, Is.EqualTo("list.isEmpty()"));
 
             blockStmt = doWhileStmt.Statement as BlockSyntax;
-            Assert.NotNull(blockStmt);
-            Assert.AreEqual(1, blockStmt.Statements.Count);
+            Assert.That(blockStmt, Is.Not.Null);
+            Assert.That(blockStmt.Statements.Count, Is.EqualTo(1));
             var breakStmt = blockStmt.Statements[0] as BreakStatementSyntax;
-            Assert.NotNull(breakStmt);
+            Assert.That(breakStmt, Is.Not.Null);
 
             stmt = Apex.Statement.Parse(@"
             while (list.isEmpty())
@@ -1718,60 +1718,60 @@ namespace ApexSharp.ApexParser.Tests.Parser
             }");
 
             var whileStmt = stmt as WhileStatementSyntax;
-            Assert.NotNull(whileStmt);
-            Assert.AreEqual("list.isEmpty()", whileStmt.Expression.ExpressionString);
+            Assert.That(whileStmt, Is.Not.Null);
+            Assert.That(whileStmt.Expression.ExpressionString, Is.EqualTo("list.isEmpty()"));
 
             blockStmt = whileStmt.Statement as BlockSyntax;
-            Assert.NotNull(blockStmt);
-            Assert.AreEqual(1, blockStmt.Statements.Count);
-            Assert.AreEqual("list.add(c.Email)", blockStmt.Statements[0].Body);
+            Assert.That(blockStmt, Is.Not.Null);
+            Assert.That(blockStmt.Statements.Count, Is.EqualTo(1));
+            Assert.That(blockStmt.Statements[0].Body, Is.EqualTo("list.add(c.Email)"));
 
             stmt = Apex.Statement.Parse(@" int x = 10;");
             var varDecl = stmt as VariableDeclarationSyntax;
-            Assert.NotNull(varDecl);
+            Assert.That(varDecl, Is.Not.Null);
 
             stmt = Apex.Statement.Parse(@"
             System.RunAs(new Version(1, 0)) {
                 System.debug('wow!');
             }");
             var runAs = stmt as RunAsStatementSyntax;
-            Assert.NotNull(runAs);
-            Assert.AreEqual("new Version(1, 0)", runAs.Expression.ExpressionString);
+            Assert.That(runAs, Is.Not.Null);
+            Assert.That(runAs.Expression.ExpressionString, Is.EqualTo("new Version(1, 0)"));
             var block = runAs.Statement as BlockSyntax;
-            Assert.NotNull(block);
-            Assert.AreEqual(1, block.Statements.Count);
-            Assert.AreEqual("System.debug('wow!')", block.Statements[0].Body);
+            Assert.That(block, Is.Not.Null);
+            Assert.That(block.Statements.Count, Is.EqualTo(1));
+            Assert.That(block.Statements[0].Body, Is.EqualTo("System.debug('wow!')"));
 
             stmt = Apex.Statement.Parse("  insert contact; ");
             ins = stmt as InsertStatementSyntax;
-            Assert.NotNull(ins);
-            Assert.AreEqual("contact", ins.Expression.ExpressionString);
+            Assert.That(ins, Is.Not.Null);
+            Assert.That(ins.Expression.ExpressionString, Is.EqualTo("contact"));
 
             stmt = Apex.Statement.Parse("  delete\tuser;");
             var del = stmt as DeleteStatementSyntax;
-            Assert.NotNull(del);
-            Assert.AreEqual("user", del.Expression.ExpressionString);
+            Assert.That(del, Is.Not.Null);
+            Assert.That(del.Expression.ExpressionString, Is.EqualTo("user"));
 
             stmt = Apex.Statement.Parse("  update \r\n items;");
             var upd = stmt as UpdateStatementSyntax;
-            Assert.NotNull(upd);
-            Assert.AreEqual("items", upd.Expression.ExpressionString);
+            Assert.That(upd, Is.Not.Null);
+            Assert.That(upd.Expression.ExpressionString, Is.EqualTo("items"));
 
             stmt = Apex.Statement.Parse("  upsert contact; ");
             var ups = stmt as UpsertStatementSyntax;
-            Assert.NotNull(ups);
-            Assert.AreEqual("contact", ups.Expression.ExpressionString);
+            Assert.That(ups, Is.Not.Null);
+            Assert.That(ups.Expression.ExpressionString, Is.EqualTo("contact"));
 
             stmt = Apex.Statement.Parse(" throw new NotImplementedException('Oops');");
             var thr = stmt as ThrowStatementSyntax;
-            Assert.NotNull(thr);
-            Assert.AreEqual("new NotImplementedException('Oops')", thr.Expression.ExpressionString);
+            Assert.That(thr, Is.Not.Null);
+            Assert.That(thr.Expression.ExpressionString, Is.EqualTo("new NotImplementedException('Oops')"));
 
             stmt = Apex.Statement.Parse(" switch on x { when y { return; } when else { return; } }");
             var swst = stmt as SwitchStatementSyntax;
-            Assert.NotNull(swst);
-            Assert.AreEqual("x", swst.Expression.ExpressionString);
-            Assert.AreEqual(2, swst.WhenClauses.Count);
+            Assert.That(swst, Is.Not.Null);
+            Assert.That(swst.Expression.ExpressionString, Is.EqualTo("x"));
+            Assert.That(swst.WhenClauses.Count, Is.EqualTo(2));
         }
 
         [Test]
@@ -1781,111 +1781,111 @@ namespace ApexSharp.ApexParser.Tests.Parser
             // this is a dumb comment
             if (false) return 'yes'; else return 'no';");
             var ifstmt = stmt as IfStatementSyntax;
-            Assert.NotNull(ifstmt);
-            Assert.AreEqual("false", ifstmt.Expression.ExpressionString);
-            Assert.AreEqual("'yes'", (ifstmt.ThenStatement as ReturnStatementSyntax).Expression.ExpressionString);
-            Assert.AreEqual("'no'", (ifstmt.ElseStatement as ReturnStatementSyntax).Expression.ExpressionString);
+            Assert.That(ifstmt, Is.Not.Null);
+            Assert.That(ifstmt.Expression.ExpressionString, Is.EqualTo("false"));
+            Assert.That((ifstmt.ThenStatement as ReturnStatementSyntax).Expression.ExpressionString, Is.EqualTo("'yes'"));
+            Assert.That((ifstmt.ElseStatement as ReturnStatementSyntax).Expression.ExpressionString, Is.EqualTo("'no'"));
 
             stmt = Apex.Statement.Parse("/* here goes the block statement */ { return x; }");
             var blockStmt = stmt as BlockSyntax;
-            Assert.NotNull(blockStmt);
-            Assert.AreEqual(1, blockStmt.Statements.Count);
-            Assert.AreEqual("x", (blockStmt.Statements[0] as ReturnStatementSyntax).Expression.ExpressionString);
+            Assert.That(blockStmt, Is.Not.Null);
+            Assert.That(blockStmt.Statements.Count, Is.EqualTo(1));
+            Assert.That((blockStmt.Statements[0] as ReturnStatementSyntax).Expression.ExpressionString, Is.EqualTo("x"));
 
             stmt = Apex.Statement.Parse("/* greeting //*/ return 'Hello World';");
-            Assert.AreEqual("'Hello World'", (stmt as ReturnStatementSyntax).Expression.ExpressionString);
+            Assert.That((stmt as ReturnStatementSyntax).Expression.ExpressionString, Is.EqualTo("'Hello World'"));
         }
 
         [Test]
         public void CatchExpressionClauseIsATypeAndNameInBraces()
         {
             var cexpr = Apex.CatchExpressionTypeName.Parse(" ( exception )");
-            Assert.AreEqual("Exception", cexpr.Type.Identifier);
-            Assert.IsNull(cexpr.Identifier);
+            Assert.That(cexpr.Type.Identifier, Is.EqualTo("Exception"));
+            Assert.That(cexpr.Identifier, Is.Null);
 
             cexpr = Apex.CatchExpressionTypeName.Parse("(NullReferenceException ex   )");
-            Assert.AreEqual("NullReferenceException", cexpr.Type.Identifier);
-            Assert.AreEqual("ex", cexpr.Identifier);
+            Assert.That(cexpr.Type.Identifier, Is.EqualTo("NullReferenceException"));
+            Assert.That(cexpr.Identifier, Is.EqualTo("ex"));
 
-            Assert.Throws<ParseException>(() => Apex.CatchExpressionTypeName.Parse("()"));
+            Assert.That(() => Apex.CatchExpressionTypeName.Parse("()"), Throws.TypeOf<ParseException>());
         }
 
         [Test]
         public void CatchExpressionClauseCanHaveTypeNameOrNothing()
         {
             var cexpr = Apex.CatchClause.Parse("catch ( exception ) { return; }");
-            Assert.AreEqual("Exception", cexpr.Type.Identifier);
-            Assert.IsNull(cexpr.Identifier);
-            Assert.NotNull(cexpr.Block);
-            Assert.AreEqual(1, cexpr.Block.Statements.Count);
+            Assert.That(cexpr.Type.Identifier, Is.EqualTo("Exception"));
+            Assert.That(cexpr.Identifier, Is.Null);
+            Assert.That(cexpr.Block, Is.Not.Null);
+            Assert.That(cexpr.Block.Statements.Count, Is.EqualTo(1));
 
             cexpr = Apex.CatchClause.Parse("catch (NullReferenceException ex   ) { break; }");
-            Assert.AreEqual("NullReferenceException", cexpr.Type.Identifier);
-            Assert.AreEqual("ex", cexpr.Identifier);
-            Assert.NotNull(cexpr.Block);
-            Assert.AreEqual(1, cexpr.Block.Statements.Count);
+            Assert.That(cexpr.Type.Identifier, Is.EqualTo("NullReferenceException"));
+            Assert.That(cexpr.Identifier, Is.EqualTo("ex"));
+            Assert.That(cexpr.Block, Is.Not.Null);
+            Assert.That(cexpr.Block.Statements.Count, Is.EqualTo(1));
 
             cexpr = Apex.CatchClause.Parse("catch { throw; }");
-            Assert.IsNull(cexpr.Type);
-            Assert.IsNull(cexpr.Identifier);
-            Assert.NotNull(cexpr.Block);
-            Assert.AreEqual(1, cexpr.Block.Statements.Count);
+            Assert.That(cexpr.Type, Is.Null);
+            Assert.That(cexpr.Identifier, Is.Null);
+            Assert.That(cexpr.Block, Is.Not.Null);
+            Assert.That(cexpr.Block.Statements.Count, Is.EqualTo(1));
 
-            Assert.Throws<ParseException>(() => Apex.CatchClause.Parse("catch () {}"));
+            Assert.That(() => Apex.CatchClause.Parse("catch () {}"), Throws.TypeOf<ParseException>());
         }
 
         [Test]
         public void FinallyClauseIsParsed()
         {
             var fc = Apex.FinallyClause.Parse("   finally { /* nothing here */ return; } ");
-            Assert.NotNull(fc.Block);
-            Assert.AreEqual(1, fc.Block.Statements.Count);
+            Assert.That(fc.Block, Is.Not.Null);
+            Assert.That(fc.Block.Statements.Count, Is.EqualTo(1));
 
-            Assert.Throws<ParseException>(() => Apex.FinallyClause.Parse("finally () {}"));
+            Assert.That(() => Apex.FinallyClause.Parse("finally () {}"), Throws.TypeOf<ParseException>());
         }
 
         [Test]
         public void TryCatchStatementCanHaveTypeNameOrNothing()
         {
             var ts = Apex.TryCatchFinallyStatement.Parse(" try { break; } catch ( exception ) { return; }");
-            Assert.NotNull(ts.Block);
-            Assert.AreEqual(1, ts.Block.Statements.Count);
-            Assert.AreEqual(1, ts.Catches.Count);
+            Assert.That(ts.Block, Is.Not.Null);
+            Assert.That(ts.Block.Statements.Count, Is.EqualTo(1));
+            Assert.That(ts.Catches.Count, Is.EqualTo(1));
             var cexpr = ts.Catches[0];
-            Assert.AreEqual("Exception", cexpr.Type.Identifier);
-            Assert.IsNull(cexpr.Identifier);
-            Assert.NotNull(cexpr.Block);
-            Assert.AreEqual(1, cexpr.Block.Statements.Count);
+            Assert.That(cexpr.Type.Identifier, Is.EqualTo("Exception"));
+            Assert.That(cexpr.Identifier, Is.Null);
+            Assert.That(cexpr.Block, Is.Not.Null);
+            Assert.That(cexpr.Block.Statements.Count, Is.EqualTo(1));
 
             ts = Apex.TryCatchFinallyStatement.Parse("try { /* nothing */ } catch (NullReferenceException ex) { break; } catch { throw; }");
-            Assert.NotNull(ts.Block);
-            Assert.AreEqual(0, ts.Block.Statements.Count);
-            Assert.AreEqual(2, ts.Catches.Count);
+            Assert.That(ts.Block, Is.Not.Null);
+            Assert.That(ts.Block.Statements.Count, Is.EqualTo(0));
+            Assert.That(ts.Catches.Count, Is.EqualTo(2));
 
             cexpr = ts.Catches[0];
-            Assert.AreEqual("NullReferenceException", cexpr.Type.Identifier);
-            Assert.AreEqual("ex", cexpr.Identifier);
-            Assert.NotNull(cexpr.Block);
-            Assert.AreEqual(1, cexpr.Block.Statements.Count);
+            Assert.That(cexpr.Type.Identifier, Is.EqualTo("NullReferenceException"));
+            Assert.That(cexpr.Identifier, Is.EqualTo("ex"));
+            Assert.That(cexpr.Block, Is.Not.Null);
+            Assert.That(cexpr.Block.Statements.Count, Is.EqualTo(1));
 
             cexpr = ts.Catches[1];
-            Assert.IsNull(cexpr.Type);
-            Assert.IsNull(cexpr.Identifier);
-            Assert.NotNull(cexpr.Block);
-            Assert.AreEqual(1, cexpr.Block.Statements.Count);
+            Assert.That(cexpr.Type, Is.Null);
+            Assert.That(cexpr.Identifier, Is.Null);
+            Assert.That(cexpr.Block, Is.Not.Null);
+            Assert.That(cexpr.Block.Statements.Count, Is.EqualTo(1));
 
             ts = Apex.TryCatchFinallyStatement.Parse(" try { break; } catch { return; } finally { throw; }");
-            Assert.NotNull(ts.Block);
-            Assert.AreEqual(1, ts.Block.Statements.Count);
-            Assert.AreEqual(1, ts.Catches.Count);
+            Assert.That(ts.Block, Is.Not.Null);
+            Assert.That(ts.Block.Statements.Count, Is.EqualTo(1));
+            Assert.That(ts.Catches.Count, Is.EqualTo(1));
             cexpr = ts.Catches[0];
-            Assert.IsNull(cexpr.Type);
-            Assert.IsNull(cexpr.Identifier);
-            Assert.NotNull(cexpr.Block);
-            Assert.AreEqual(1, cexpr.Block.Statements.Count);
-            Assert.NotNull(ts.Finally);
-            Assert.NotNull(ts.Finally.Block);
-            Assert.AreEqual(1, ts.Finally.Block.Statements.Count);
+            Assert.That(cexpr.Type, Is.Null);
+            Assert.That(cexpr.Identifier, Is.Null);
+            Assert.That(cexpr.Block, Is.Not.Null);
+            Assert.That(cexpr.Block.Statements.Count, Is.EqualTo(1));
+            Assert.That(ts.Finally, Is.Not.Null);
+            Assert.That(ts.Finally.Block, Is.Not.Null);
+            Assert.That(ts.Finally.Block.Statements.Count, Is.EqualTo(1));
 
             ts = Apex.TryCatchFinallyStatement.Parse(@"
             try // leading for block
@@ -1902,20 +1902,20 @@ namespace ApexSharp.ApexParser.Tests.Parser
             { // inside the block
             } // trailing for the block");
 
-            Assert.Throws<ParseException>(() => Apex.TryCatchFinallyStatement.Parse("try {}"));
+            Assert.That(() => Apex.TryCatchFinallyStatement.Parse("try {}"), Throws.TypeOf<ParseException>());
         }
 
         [Test]
         public void TryFinallyStatementCanBeWithoutAnyCatches()
         {
             var ts = Apex.TryCatchFinallyStatement.Parse("try {} finally {}");
-            Assert.NotNull(ts.Block);
-            Assert.False(ts.Block.Statements.Any());
-            Assert.NotNull(ts.Finally);
-            Assert.NotNull(ts.Finally.Block);
-            Assert.False(ts.Finally.Block.Statements.Any());
+            Assert.That(ts.Block, Is.Not.Null);
+            Assert.That(ts.Block.Statements.Any(), Is.False);
+            Assert.That(ts.Finally, Is.Not.Null);
+            Assert.That(ts.Finally.Block, Is.Not.Null);
+            Assert.That(ts.Finally.Block.Statements.Any(), Is.False);
 
-            Assert.Throws<ParseException>(() => Apex.TryCatchFinallyStatement.Parse("try {} finally"));
+            Assert.That(() => Apex.TryCatchFinallyStatement.Parse("try {} finally"), Throws.TypeOf<ParseException>());
         }
 
         [Test]
@@ -1927,12 +1927,12 @@ namespace ApexSharp.ApexParser.Tests.Parser
                 return new List<string>(); /* comments */
             }");
 
-            Assert.AreEqual(2, stmt.Statements.Count);
-            Assert.AreEqual("final string methodSig = 'Something'", stmt.Statements[0].Body);
+            Assert.That(stmt.Statements.Count, Is.EqualTo(2));
+            Assert.That(stmt.Statements[0].Body, Is.EqualTo("final string methodSig = 'Something'"));
             var ret = stmt.Statements[1] as ReturnStatementSyntax;
-            Assert.NotNull(ret);
-            Assert.NotNull(ret.Expression);
-            Assert.AreEqual("new List<String>()", ret.Expression.ExpressionString);
+            Assert.That(ret, Is.Not.Null);
+            Assert.That(ret.Expression, Is.Not.Null);
+            Assert.That(ret.Expression.ExpressionString, Is.EqualTo("new List<String>()"));
         }
 
         [Test]
@@ -1947,16 +1947,16 @@ namespace ApexSharp.ApexParser.Tests.Parser
                 return new List<string>(); /* comments */
             }");
 
-            Assert.AreEqual(3, stmt.LeadingComments.Count);
-            Assert.AreEqual(2, stmt.Statements.Count);
-            Assert.AreEqual("final string methodSig = 'Something'", stmt.Statements[0].Body);
-            Assert.AreEqual(1, stmt.Statements[0].TrailingComments.Count);
-            Assert.AreEqual("method contents might not be valid", stmt.Statements[0].TrailingComments[0].Trim());
+            Assert.That(stmt.LeadingComments.Count, Is.EqualTo(3));
+            Assert.That(stmt.Statements.Count, Is.EqualTo(2));
+            Assert.That(stmt.Statements[0].Body, Is.EqualTo("final string methodSig = 'Something'"));
+            Assert.That(stmt.Statements[0].TrailingComments.Count, Is.EqualTo(1));
+            Assert.That(stmt.Statements[0].TrailingComments[0].Trim(), Is.EqualTo("method contents might not be valid"));
             var ret = stmt.Statements[1] as ReturnStatementSyntax;
-            Assert.AreEqual("new List<String>()", ret.Expression.ExpressionString);
-            Assert.AreEqual(1, stmt.Statements[1].TrailingComments.Count);
-            Assert.AreEqual("comments", stmt.Statements[1].TrailingComments[0].Trim());
-            Assert.AreEqual(0, stmt.TrailingComments.Count);
+            Assert.That(ret.Expression.ExpressionString, Is.EqualTo("new List<String>()"));
+            Assert.That(stmt.Statements[1].TrailingComments.Count, Is.EqualTo(1));
+            Assert.That(stmt.Statements[1].TrailingComments[0].Trim(), Is.EqualTo("comments"));
+            Assert.That(stmt.TrailingComments.Count, Is.EqualTo(0));
         }
 
         // [Test] // TODO: Try to improve the diagnostics
@@ -1978,7 +1978,7 @@ namespace ApexSharp.ApexParser.Tests.Parser
             }
             catch (ParseExceptionCustom ex)
             {
-                Assert.AreEqual(5, ex.LineNumber);
+                Assert.That(ex.LineNumber, Is.EqualTo(5));
             }
         }
 
@@ -1991,9 +1991,9 @@ namespace ApexSharp.ApexParser.Tests.Parser
                     delete x;
                 }");
 
-            Assert.NotNull(stmt);
-            Assert.NotNull(stmt.Block);
-            Assert.AreEqual(1, stmt.Block.Statements.Count);
+            Assert.That(stmt, Is.Not.Null);
+            Assert.That(stmt.Block, Is.Not.Null);
+            Assert.That(stmt.Block.Statements.Count, Is.EqualTo(1));
         }
 
         [Test]
@@ -2004,32 +2004,32 @@ namespace ApexSharp.ApexParser.Tests.Parser
                     insert x;
                 }");
 
-            Assert.NotNull(stmt);
-            Assert.NotNull(stmt.Block);
-            Assert.AreEqual(1, stmt.Block.Statements.Count);
+            Assert.That(stmt, Is.Not.Null);
+            Assert.That(stmt.Block, Is.Not.Null);
+            Assert.That(stmt.Block.Statements.Count, Is.EqualTo(1));
         }
 
         [Test]
         public void SwitchExpression()
         {
-            Assert.AreEqual("1", Apex.SwitchExpression.Parse("  1 "));
-            Assert.AreEqual("1 + 2 + 3.0", Apex.SwitchExpression.Parse("  1 + 2 + 3.0 // hoho "));
-            Assert.AreEqual("'two'", Apex.SwitchExpression.Parse("  'two' "));
-            Assert.AreEqual("SUNDAY", Apex.SwitchExpression.Parse("  SUNDAY "));
-            Assert.AreEqual("WeekDays . Friday", Apex.SwitchExpression.Parse("  WeekDays . Friday "));
+            Assert.That(Apex.SwitchExpression.Parse("  1 "), Is.EqualTo("1"));
+            Assert.That(Apex.SwitchExpression.Parse("  1 + 2 + 3.0 // hoho "), Is.EqualTo("1 + 2 + 3.0"));
+            Assert.That(Apex.SwitchExpression.Parse("  'two' "), Is.EqualTo("'two'"));
+            Assert.That(Apex.SwitchExpression.Parse("  SUNDAY "), Is.EqualTo("SUNDAY"));
+            Assert.That(Apex.SwitchExpression.Parse("  WeekDays . Friday "), Is.EqualTo("WeekDays . Friday"));
         }
 
         [Test]
         public void WhenExpressionListWithAFewItems()
         {
             var exprs = Apex.WhenExpressions.Parse("  1, 'two', 1+2+3.0 ");
-            Assert.NotNull(exprs);
+            Assert.That(exprs, Is.Not.Null);
 
             var xl = exprs.ToList();
-            Assert.AreEqual(3, xl.Count);
-            Assert.AreEqual("1", xl[0].ExpressionString);
-            Assert.AreEqual("'two'", xl[1].ExpressionString);
-            Assert.AreEqual("1+2+3.0", xl[2].ExpressionString);
+            Assert.That(xl.Count, Is.EqualTo(3));
+            Assert.That(xl[0].ExpressionString, Is.EqualTo("1"));
+            Assert.That(xl[1].ExpressionString, Is.EqualTo("'two'"));
+            Assert.That(xl[2].ExpressionString, Is.EqualTo("1+2+3.0"));
         }
 
         [Test]
@@ -2040,9 +2040,9 @@ namespace ApexSharp.ApexParser.Tests.Parser
                     return null;
                 }");
 
-            Assert.NotNull(stmt);
-            Assert.NotNull(stmt.Block);
-            Assert.AreEqual(1, stmt.Block.Statements.Count);
+            Assert.That(stmt, Is.Not.Null);
+            Assert.That(stmt.Block, Is.Not.Null);
+            Assert.That(stmt.Block.Statements.Count, Is.EqualTo(1));
         }
 
         [Test]
@@ -2057,9 +2057,9 @@ namespace ApexSharp.ApexParser.Tests.Parser
             foreach (var s in samples)
             {
                 var stmt = Apex.WhenClause.Parse(s);
-                Assert.NotNull(stmt);
-                Assert.NotNull(stmt.Block);
-                Assert.AreEqual(0, stmt.Block.Statements.Count);
+                Assert.That(stmt, Is.Not.Null);
+                Assert.That(stmt.Block, Is.Not.Null);
+                Assert.That(stmt.Block.Statements.Count, Is.EqualTo(0));
             }
 
             // invalid samples — all these are parsed as when expression { }
@@ -2093,152 +2093,152 @@ namespace ApexSharp.ApexParser.Tests.Parser
                     }
                 }");
 
-            Assert.NotNull(stmt);
-            Assert.AreEqual("a + x[10]* 5 + 'two'", stmt.Expression.ExpressionString);
-            Assert.NotNull(stmt.WhenClauses);
-            Assert.AreEqual(3, stmt.WhenClauses.Count);
+            Assert.That(stmt, Is.Not.Null);
+            Assert.That(stmt.Expression.ExpressionString, Is.EqualTo("a + x[10]* 5 + 'two'"));
+            Assert.That(stmt.WhenClauses, Is.Not.Null);
+            Assert.That(stmt.WhenClauses.Count, Is.EqualTo(3));
 
             var wx = stmt.WhenClauses[0] as WhenExpressionsClauseSyntax;
-            Assert.IsNotNull(wx);
-            Assert.AreEqual(1, wx.LeadingComments.Count);
-            Assert.AreEqual(0, wx.TrailingComments.Count);
-            Assert.AreEqual(3, wx.Expressions.Count);
-            Assert.IsNotNull(wx.Block);
-            Assert.AreEqual(1, wx.Block.Statements.Count);
-            Assert.AreEqual(0, wx.Block.LeadingComments.Count);
-            Assert.AreEqual(0, wx.Block.TrailingComments.Count);
+            Assert.That(wx, Is.Not.Null);
+            Assert.That(wx.LeadingComments.Count, Is.EqualTo(1));
+            Assert.That(wx.TrailingComments.Count, Is.EqualTo(0));
+            Assert.That(wx.Expressions.Count, Is.EqualTo(3));
+            Assert.That(wx.Block, Is.Not.Null);
+            Assert.That(wx.Block.Statements.Count, Is.EqualTo(1));
+            Assert.That(wx.Block.LeadingComments.Count, Is.EqualTo(0));
+            Assert.That(wx.Block.TrailingComments.Count, Is.EqualTo(0));
 
             var wt = stmt.WhenClauses[1] as WhenTypeClauseSyntax;
-            Assert.IsNotNull(wt);
-            Assert.AreEqual(1, wt.LeadingComments.Count);
-            Assert.AreEqual(0, wt.TrailingComments.Count);
-            Assert.AreEqual("String", wt.Type.Identifier);
-            Assert.IsNotNull(wt.Block);
-            Assert.AreEqual(2, wt.Block.Statements.Count);
-            Assert.AreEqual(0, wt.Block.LeadingComments.Count);
-            Assert.AreEqual(1, wt.Block.TrailingComments.Count);
+            Assert.That(wt, Is.Not.Null);
+            Assert.That(wt.LeadingComments.Count, Is.EqualTo(1));
+            Assert.That(wt.TrailingComments.Count, Is.EqualTo(0));
+            Assert.That(wt.Type.Identifier, Is.EqualTo("String"));
+            Assert.That(wt.Block, Is.Not.Null);
+            Assert.That(wt.Block.Statements.Count, Is.EqualTo(2));
+            Assert.That(wt.Block.LeadingComments.Count, Is.EqualTo(0));
+            Assert.That(wt.Block.TrailingComments.Count, Is.EqualTo(1));
 
             var we = stmt.WhenClauses[2] as WhenElseClauseSyntax;
-            Assert.IsNotNull(we);
-            Assert.AreEqual(1, we.LeadingComments.Count);
-            Assert.AreEqual(0, we.TrailingComments.Count);
-            Assert.IsNotNull(we.Block);
-            Assert.AreEqual(3, we.Block.Statements.Count);
-            Assert.AreEqual(0, we.Block.LeadingComments.Count);
-            Assert.AreEqual(0, we.Block.TrailingComments.Count);
+            Assert.That(we, Is.Not.Null);
+            Assert.That(we.LeadingComments.Count, Is.EqualTo(1));
+            Assert.That(we.TrailingComments.Count, Is.EqualTo(0));
+            Assert.That(we.Block, Is.Not.Null);
+            Assert.That(we.Block.Statements.Count, Is.EqualTo(3));
+            Assert.That(we.Block.LeadingComments.Count, Is.EqualTo(0));
+            Assert.That(we.Block.TrailingComments.Count, Is.EqualTo(0));
         }
 
         [Test]
         public void DecimalLiteralExpression()
         {
             var expr = Apex.DecimalLiteralExpression.Parse("1.23");
-            Assert.NotNull(expr);
-            Assert.AreEqual("1.23", expr.Token);
+            Assert.That(expr, Is.Not.Null);
+            Assert.That(expr.Token, Is.EqualTo("1.23"));
 
             expr = Apex.DecimalLiteralExpression.Parse(".234567890");
-            Assert.NotNull(expr);
-            Assert.AreEqual(".234567890", expr.Token);
+            Assert.That(expr, Is.Not.Null);
+            Assert.That(expr.Token, Is.EqualTo(".234567890"));
 
-            Assert.Throws<ParseException>(() => Apex.DecimalLiteralExpression.Parse(""));
-            Assert.Throws<ParseException>(() => Apex.DecimalLiteralExpression.Parse("'123'"));
-            Assert.Throws<ParseException>(() => Apex.DecimalLiteralExpression.Parse("true"));
+            Assert.That(() => Apex.DecimalLiteralExpression.Parse(""), Throws.TypeOf<ParseException>());
+            Assert.That(() => Apex.DecimalLiteralExpression.Parse("'123'"), Throws.TypeOf<ParseException>());
+            Assert.That(() => Apex.DecimalLiteralExpression.Parse("true"), Throws.TypeOf<ParseException>());
         }
 
         [Test]
         public void StringLiteralExpression()
         {
             var expr = Apex.StringLiteralExpression.Parse("'hi there'");
-            Assert.NotNull(expr);
-            Assert.AreEqual("'hi there'", expr.Token);
+            Assert.That(expr, Is.Not.Null);
+            Assert.That(expr.Token, Is.EqualTo("'hi there'"));
 
             expr = Apex.StringLiteralExpression.Parse("'oh great!\\r\\n'");
-            Assert.NotNull(expr);
-            Assert.AreEqual("'oh great!\\r\\n'", expr.Token);
+            Assert.That(expr, Is.Not.Null);
+            Assert.That(expr.Token, Is.EqualTo("'oh great!\\r\\n'"));
 
-            Assert.Throws<ParseException>(() => Apex.StringLiteralExpression.Parse(""));
-            Assert.Throws<ParseException>(() => Apex.StringLiteralExpression.Parse("123"));
-            Assert.Throws<ParseException>(() => Apex.StringLiteralExpression.Parse("true"));
+            Assert.That(() => Apex.StringLiteralExpression.Parse(""), Throws.TypeOf<ParseException>());
+            Assert.That(() => Apex.StringLiteralExpression.Parse("123"), Throws.TypeOf<ParseException>());
+            Assert.That(() => Apex.StringLiteralExpression.Parse("true"), Throws.TypeOf<ParseException>());
         }
 
         [Test]
         public void BooleanLiteralExpression()
         {
             var expr = Apex.BooleanLiteralExpression.Parse("true");
-            Assert.NotNull(expr);
-            Assert.AreEqual("true", expr.Token);
+            Assert.That(expr, Is.Not.Null);
+            Assert.That(expr.Token, Is.EqualTo("true"));
 
             expr = Apex.BooleanLiteralExpression.Parse("false");
-            Assert.NotNull(expr);
-            Assert.AreEqual("false", expr.Token);
+            Assert.That(expr, Is.Not.Null);
+            Assert.That(expr.Token, Is.EqualTo("false"));
 
             // keywords are normalized
             expr = Apex.BooleanLiteralExpression.Parse("True");
-            Assert.NotNull(expr);
-            Assert.AreEqual("true", expr.Token);
+            Assert.That(expr, Is.Not.Null);
+            Assert.That(expr.Token, Is.EqualTo("true"));
 
             expr = Apex.BooleanLiteralExpression.Parse("FALSE");
-            Assert.NotNull(expr);
-            Assert.AreEqual("false", expr.Token);
+            Assert.That(expr, Is.Not.Null);
+            Assert.That(expr.Token, Is.EqualTo("false"));
 
-            Assert.Throws<ParseException>(() => Apex.BooleanLiteralExpression.Parse(""));
-            Assert.Throws<ParseException>(() => Apex.BooleanLiteralExpression.Parse("123"));
-            Assert.Throws<ParseException>(() => Apex.BooleanLiteralExpression.Parse("'true'"));
+            Assert.That(() => Apex.BooleanLiteralExpression.Parse(""), Throws.TypeOf<ParseException>());
+            Assert.That(() => Apex.BooleanLiteralExpression.Parse("123"), Throws.TypeOf<ParseException>());
+            Assert.That(() => Apex.BooleanLiteralExpression.Parse("'true'"), Throws.TypeOf<ParseException>());
         }
 
         [Test]
         public void LiteralExpression()
         {
             var expr = Apex.LiteralExpression.Parse("true");
-            Assert.NotNull(expr);
-            Assert.AreEqual("true", expr.Token);
+            Assert.That(expr, Is.Not.Null);
+            Assert.That(expr.Token, Is.EqualTo("true"));
 
             expr = Apex.LiteralExpression.Parse("1.23");
-            Assert.NotNull(expr);
-            Assert.AreEqual("1.23", expr.Token);
-            Assert.AreEqual(LiteralType.Numeric, expr.LiteralType);
+            Assert.That(expr, Is.Not.Null);
+            Assert.That(expr.Token, Is.EqualTo("1.23"));
+            Assert.That(expr.LiteralType, Is.EqualTo(LiteralType.Numeric));
 
             expr = Apex.LiteralExpression.Parse("FALSE");
-            Assert.NotNull(expr);
-            Assert.AreEqual("false", expr.Token);
-            Assert.AreEqual(LiteralType.Boolean, expr.LiteralType);
+            Assert.That(expr, Is.Not.Null);
+            Assert.That(expr.Token, Is.EqualTo("false"));
+            Assert.That(expr.LiteralType, Is.EqualTo(LiteralType.Boolean));
 
             expr = Apex.LiteralExpression.Parse("NULL");
-            Assert.NotNull(expr);
-            Assert.AreEqual("null", expr.Token);
-            Assert.AreEqual(LiteralType.Null, expr.LiteralType);
+            Assert.That(expr, Is.Not.Null);
+            Assert.That(expr.Token, Is.EqualTo("null"));
+            Assert.That(expr.LiteralType, Is.EqualTo(LiteralType.Null));
 
             expr = Apex.LiteralExpression.Parse("'foo\\rbar\\n'");
-            Assert.NotNull(expr);
-            Assert.AreEqual("'foo\\rbar\\n'", expr.Token);
+            Assert.That(expr, Is.Not.Null);
+            Assert.That(expr.Token, Is.EqualTo("'foo\\rbar\\n'"));
 
             expr = Apex.LiteralExpression.Parse(@"// behold!
                 'cool' // a cool string");
-            Assert.NotNull(expr);
-            Assert.AreEqual("'cool'", expr.Token);
-            Assert.AreEqual(1, expr.LeadingComments.Count);
-            Assert.AreEqual("behold!", expr.LeadingComments.First().Trim());
-            Assert.AreEqual(1, expr.TrailingComments.Count);
-            Assert.AreEqual("a cool string", expr.TrailingComments.First().Trim());
+            Assert.That(expr, Is.Not.Null);
+            Assert.That(expr.Token, Is.EqualTo("'cool'"));
+            Assert.That(expr.LeadingComments.Count, Is.EqualTo(1));
+            Assert.That(expr.LeadingComments.First().Trim(), Is.EqualTo("behold!"));
+            Assert.That(expr.TrailingComments.Count, Is.EqualTo(1));
+            Assert.That(expr.TrailingComments.First().Trim(), Is.EqualTo("a cool string"));
 
-            Assert.Throws<ParseException>(() => Apex.LiteralExpression.End().Parse(""));
-            Assert.Throws<ParseException>(() => Apex.LiteralExpression.End().Parse("123+345"));
-            Assert.Throws<ParseException>(() => Apex.LiteralExpression.End().Parse("true | false"));
+            Assert.That(() => Apex.LiteralExpression.End().Parse(""), Throws.TypeOf<ParseException>());
+            Assert.That(() => Apex.LiteralExpression.End().Parse("123+345"), Throws.TypeOf<ParseException>());
+            Assert.That(() => Apex.LiteralExpression.End().Parse("true | false"), Throws.TypeOf<ParseException>());
         }
 
         [Test]
         public void FactorExpression()
         {
             var expr = Apex.FactorExpression.Parse("true") as LiteralExpressionSyntax;
-            Assert.NotNull(expr);
-            Assert.AreEqual("true", expr.Token);
-            Assert.AreEqual(LiteralType.Boolean, expr.LiteralType);
+            Assert.That(expr, Is.Not.Null);
+            Assert.That(expr.Token, Is.EqualTo("true"));
+            Assert.That(expr.LiteralType, Is.EqualTo(LiteralType.Boolean));
 
             var pexpr = Apex.FactorExpression.Parse("(1+2)");
-            Assert.NotNull(pexpr);
-            Assert.AreEqual("(1+2)", pexpr.ExpressionString);
+            Assert.That(pexpr, Is.Not.Null);
+            Assert.That(pexpr.ExpressionString, Is.EqualTo("(1+2)"));
 
-            Assert.Throws<ParseException>(() => Apex.FactorExpression.End().Parse(""));
-            Assert.Throws<ParseException>(() => Apex.FactorExpression.End().Parse("123+345"));
+            Assert.That(() => Apex.FactorExpression.End().Parse(""), Throws.TypeOf<ParseException>());
+            Assert.That(() => Apex.FactorExpression.End().Parse("123+345"), Throws.TypeOf<ParseException>());
         }
     }
 }

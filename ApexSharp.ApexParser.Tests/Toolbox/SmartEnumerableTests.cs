@@ -15,91 +15,91 @@ namespace ApexSharp.ApexParser.Tests.Toolbox
         public void SmartEnumerableForNullDoesntThrowExceptions()
         {
             var enumerable = default(string[]);
-            Assert.DoesNotThrow(() =>
+            Assert.That(() =>
             {
                 var smart = enumerable.AsSmartEnumerable();
-                Assert.NotNull(smart);
-                Assert.IsFalse(smart.Any());
+                Assert.That(smart, Is.Not.Null);
+                Assert.That(smart.Any(), Is.False);
 
                 smart = enumerable.AsSmart();
-                Assert.NotNull(smart);
-                Assert.IsFalse(smart.Any());
-            });
+                Assert.That(smart, Is.Not.Null);
+                Assert.That(smart.Any(), Is.False);
+            }, Throws.Nothing);
         }
 
         [Test]
         public void SmartEnumerableWorksForEmptyCollection()
         {
             var enumerable = new string[0];
-            Assert.DoesNotThrow(() =>
+            Assert.That(() =>
             {
                 var smart = enumerable.AsSmartEnumerable();
-                Assert.NotNull(smart);
-                Assert.IsFalse(smart.Any());
+                Assert.That(smart, Is.Not.Null);
+                Assert.That(smart.Any(), Is.False);
 
                 smart = enumerable.AsSmart();
-                Assert.NotNull(smart);
-                Assert.IsFalse(smart.Any());
-            });
+                Assert.That(smart, Is.Not.Null);
+                Assert.That(smart.Any(), Is.False);
+            }, Throws.Nothing);
         }
 
         [Test]
         public void SmartEnumerableWorksForCollectionWithASingleElement()
         {
             var enumerable = new string[] { "Hello" };
-            Assert.DoesNotThrow(() =>
+            Assert.That(() =>
             {
                 var smart = enumerable.AsSmartEnumerable();
-                Assert.NotNull(smart);
-                Assert.IsTrue(smart.Any());
-                Assert.AreEqual(1, smart.Count());
+                Assert.That(smart, Is.Not.Null);
+                Assert.That(smart.Any(), Is.True);
+                Assert.That(smart.Count(), Is.EqualTo(1));
 
                 foreach (var item in smart)
                 {
-                    Assert.IsTrue(item.IsFirst);
-                    Assert.IsTrue(item.IsLast);
-                    Assert.AreEqual(0, item.Index);
-                    Assert.AreEqual("Hello", item.Value);
+                    Assert.That(item.IsFirst, Is.True);
+                    Assert.That(item.IsLast, Is.True);
+                    Assert.That(item.Index, Is.EqualTo(0));
+                    Assert.That(item.Value, Is.EqualTo("Hello"));
                 }
-            });
+            }, Throws.Nothing);
         }
 
         [Test]
         public void SmartEnumerableWorksForCollectionWithMultipleElement()
         {
             var enumerable = new string[] { "Hello", "Cruel", "World" };
-            Assert.DoesNotThrow(() =>
+            Assert.That(() =>
             {
                 var smart = enumerable.AsSmartEnumerable();
-                Assert.NotNull(smart);
-                Assert.IsTrue(smart.Any());
-                Assert.AreEqual(3, smart.Count());
+                Assert.That(smart, Is.Not.Null);
+                Assert.That(smart.Any(), Is.True);
+                Assert.That(smart.Count(), Is.EqualTo(3));
 
                 var items = smart.ToArray();
                 var enumerator = smart.GetEnumerator();
-                Assert.IsTrue(enumerator.MoveNext());
+                Assert.That(enumerator.MoveNext(), Is.True);
 
                 var item = enumerator.Current;
-                Assert.AreEqual("Hello", item.Value);
-                Assert.AreEqual(0, item.Index);
-                Assert.IsTrue(item.IsFirst);
-                Assert.IsFalse(item.IsLast);
-                Assert.IsTrue(enumerator.MoveNext());
+                Assert.That(item.Value, Is.EqualTo("Hello"));
+                Assert.That(item.Index, Is.EqualTo(0));
+                Assert.That(item.IsFirst, Is.True);
+                Assert.That(item.IsLast, Is.False);
+                Assert.That(enumerator.MoveNext(), Is.True);
 
                 item = enumerator.Current;
-                Assert.AreEqual("Cruel", item.Value);
-                Assert.AreEqual(1, item.Index);
-                Assert.IsFalse(item.IsFirst);
-                Assert.IsFalse(item.IsLast);
-                Assert.IsTrue(enumerator.MoveNext());
+                Assert.That(item.Value, Is.EqualTo("Cruel"));
+                Assert.That(item.Index, Is.EqualTo(1));
+                Assert.That(item.IsFirst, Is.False);
+                Assert.That(item.IsLast, Is.False);
+                Assert.That(enumerator.MoveNext(), Is.True);
 
                 item = enumerator.Current;
-                Assert.AreEqual("World", item.Value);
-                Assert.AreEqual(2, item.Index);
-                Assert.IsFalse(item.IsFirst);
-                Assert.IsTrue(item.IsLast);
-                Assert.IsFalse(enumerator.MoveNext());
-            });
+                Assert.That(item.Value, Is.EqualTo("World"));
+                Assert.That(item.Index, Is.EqualTo(2));
+                Assert.That(item.IsFirst, Is.False);
+                Assert.That(item.IsLast, Is.True);
+                Assert.That(enumerator.MoveNext(), Is.False);
+            }, Throws.Nothing);
         }
     }
 }

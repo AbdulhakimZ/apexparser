@@ -29,21 +29,21 @@ namespace ApexSharp.ApexParser.Tests.Parser
 
             var method = Apex.MethodDeclaration.Parse(methodSig);
 
-            Assert.AreEqual(2, method.Modifiers.Count);
-            Assert.AreEqual("public", method.Modifiers[0]);
-            Assert.AreEqual("static", method.Modifiers[1]);
-            Assert.AreEqual("void", method.ReturnType.Identifier);
-            Assert.AreEqual("GetNumber", method.Identifier);
+            Assert.That(method.Modifiers.Count, Is.EqualTo(2));
+            Assert.That(method.Modifiers[0], Is.EqualTo("public"));
+            Assert.That(method.Modifiers[1], Is.EqualTo("static"));
+            Assert.That(method.ReturnType.Identifier, Is.EqualTo("void"));
+            Assert.That(method.Identifier, Is.EqualTo("GetNumber"));
 
-            Assert.AreEqual(1, method.Parameters.Count);
-            Assert.AreEqual("String", method.Parameters[0].Type.Identifier);
-            Assert.AreEqual("name", method.Parameters[0].Identifier);
+            Assert.That(method.Parameters.Count, Is.EqualTo(1));
+            Assert.That(method.Parameters[0].Type.Identifier, Is.EqualTo("String"));
+            Assert.That(method.Parameters[0].Identifier, Is.EqualTo("name"));
 
             var block = method.Body as BlockSyntax;
-            Assert.NotNull(block);
-            Assert.False(block.Statements.Any());
-            Assert.AreEqual(1, block.InnerComments.Count);
-            Assert.AreEqual(" Comment ", block.InnerComments[0]);
+            Assert.That(block, Is.Not.Null);
+            Assert.That(block.Statements.Any(), Is.False);
+            Assert.That(block.InnerComments.Count, Is.EqualTo(1));
+            Assert.That(block.InnerComments[0], Is.EqualTo(" Comment "));
         }
 
         [Test]
@@ -57,19 +57,19 @@ namespace ApexSharp.ApexParser.Tests.Parser
 
             var method = Apex.MethodDeclaration.Parse(methodSig);
 
-            Assert.AreEqual(2, method.Modifiers.Count);
-            Assert.AreEqual("public", method.Modifiers[0]);
-            Assert.AreEqual("testMethod", method.Modifiers[1]);
-            Assert.AreEqual("void", method.ReturnType.Identifier);
-            Assert.AreEqual("MethodWithSomeDummyBody", method.Identifier);
+            Assert.That(method.Modifiers.Count, Is.EqualTo(2));
+            Assert.That(method.Modifiers[0], Is.EqualTo("public"));
+            Assert.That(method.Modifiers[1], Is.EqualTo("testMethod"));
+            Assert.That(method.ReturnType.Identifier, Is.EqualTo("void"));
+            Assert.That(method.Identifier, Is.EqualTo("MethodWithSomeDummyBody"));
 
-            Assert.False(method.Parameters.Any());
+            Assert.That(method.Parameters.Any(), Is.False);
 
             var block = method.Body as BlockSyntax;
-            Assert.NotNull(block);
-            Assert.AreEqual(2, block.Statements.Count);
-            Assert.AreEqual("final string methodSig = 'Something'", block.Statements[0].Body);
-            Assert.AreEqual("new List<String>()", (block.Statements[1] as ReturnStatementSyntax).Expression.ExpressionString);
+            Assert.That(block, Is.Not.Null);
+            Assert.That(block.Statements.Count, Is.EqualTo(2));
+            Assert.That(block.Statements[0].Body, Is.EqualTo("final string methodSig = 'Something'"));
+            Assert.That((block.Statements[1] as ReturnStatementSyntax).Expression.ExpressionString, Is.EqualTo("new List<String>()"));
         }
     }
 }

@@ -36,10 +36,10 @@ namespace ApexSharp.ApexParser.Tests
                     }
                 }");
 
-            Assert.NotNull(unit);
+            Assert.That(unit, Is.Not.Null);
 
             var txt = CSharpToApexHelpers.ConvertToCSharp(unit);
-            Assert.NotNull(txt);
+            Assert.That(txt, Is.Not.Null);
         }
 
         [Test]
@@ -67,7 +67,7 @@ namespace ApexSharp.ApexParser.Tests
             unit.Accept(walker);
 
             var tree = walker.ToString();
-            Assert.False(string.IsNullOrWhiteSpace(tree));
+            Assert.That(string.IsNullOrWhiteSpace(tree), Is.False);
         }
 
         [Test]
@@ -75,7 +75,7 @@ namespace ApexSharp.ApexParser.Tests
         {
             var csharp = "class Test1 { public Test1(int x) { } } class Test2 : Test1 { private int x = 10; }";
             var apexClasses = CSharpToApexHelpers.ConvertToApex(csharp);
-            Assert.AreEqual(2, apexClasses.Length);
+            Assert.That(apexClasses.Length, Is.EqualTo(2));
 
             CompareLineByLine(
                 @"class Test1
@@ -101,7 +101,7 @@ namespace ApexSharp.ApexParser.Tests
                 enum SomeEnum { None, Unknown, Default }";
 
             var apexClasses = CSharpToApexHelpers.ConvertToApexCode(csharp);
-            Assert.AreEqual(3, apexClasses.Count);
+            Assert.That(apexClasses.Count, Is.EqualTo(3));
 
             CompareLineByLine(
                 @"class Test1

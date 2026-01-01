@@ -19,18 +19,18 @@ namespace ApexSharp.ApexParser.Tests.Parser
         public void AccountDaoExtendsBaseDaoIsParsed()
         {
             var cd = Apex.ClassDeclaration.Parse("public with sharing class AccountDAO extends BaseDAO { }");
-            Assert.AreEqual("AccountDAO", cd.Identifier);
-            Assert.AreEqual("BaseDAO", cd.BaseType.Identifier);
+            Assert.That(cd.Identifier, Is.EqualTo("AccountDAO"));
+            Assert.That(cd.BaseType.Identifier, Is.EqualTo("BaseDAO"));
         }
 
         [Test]
         public void AccountDaoTestIsParsed()
         {
             var cd = Apex.ClassDeclaration.Parse("@IsTest(seeAllData = false) private class AccountDAOTest { }");
-            Assert.AreEqual("AccountDAOTest", cd.Identifier);
-            Assert.AreEqual(1, cd.Annotations.Count);
-            Assert.AreEqual("IsTest", cd.Annotations[0].Identifier);
-            Assert.AreEqual("seeAllData = false", cd.Annotations[0].Parameters);
+            Assert.That(cd.Identifier, Is.EqualTo("AccountDAOTest"));
+            Assert.That(cd.Annotations.Count, Is.EqualTo(1));
+            Assert.That(cd.Annotations[0].Identifier, Is.EqualTo("IsTest"));
+            Assert.That(cd.Annotations[0].Parameters, Is.EqualTo("seeAllData = false"));
         }
 
         [Test]
@@ -40,29 +40,29 @@ namespace ApexSharp.ApexParser.Tests.Parser
             var pt = Apex.TypeReference.Parse("Database.batchable<sObject>");
 
             var cd = Apex.ClassDeclaration.Parse("global class AccountTeamBatchClass implements Database.batchable<sObject> { }");
-            Assert.AreEqual("AccountTeamBatchClass", cd.Identifier);
-            Assert.AreEqual(1, cd.Interfaces.Count);
-            Assert.AreEqual(1, cd.Interfaces[0].Namespaces.Count);
-            Assert.AreEqual("Database", cd.Interfaces[0].Namespaces[0]);
-            Assert.AreEqual("batchable", cd.Interfaces[0].Identifier);
+            Assert.That(cd.Identifier, Is.EqualTo("AccountTeamBatchClass"));
+            Assert.That(cd.Interfaces.Count, Is.EqualTo(1));
+            Assert.That(cd.Interfaces[0].Namespaces.Count, Is.EqualTo(1));
+            Assert.That(cd.Interfaces[0].Namespaces[0], Is.EqualTo("Database"));
+            Assert.That(cd.Interfaces[0].Identifier, Is.EqualTo("batchable"));
         }
 
         [Test]
         public void TestMethodMyUnitTestIsParsed()
         {
             var md = Apex.MethodDeclaration.Parse("static testMethod void myUnitTest() { }");
-            Assert.AreEqual("void", md.ReturnType.Identifier);
-            Assert.AreEqual("myUnitTest", md.Identifier);
+            Assert.That(md.ReturnType.Identifier, Is.EqualTo("void"));
+            Assert.That(md.Identifier, Is.EqualTo("myUnitTest"));
         }
 
         [Test]
         public void AccountTeamScheduleBatchIsParsed()
         {
             var cd = Apex.ClassDeclaration.Parse("global class AccountTeamschduleBatch implements Schedulable { }");
-            Assert.AreEqual("AccountTeamschduleBatch", cd.Identifier);
-            Assert.AreEqual(1, cd.Interfaces.Count);
-            Assert.False(cd.Interfaces[0].Namespaces.Any());
-            Assert.AreEqual("Schedulable", cd.Interfaces[0].Identifier);
+            Assert.That(cd.Identifier, Is.EqualTo("AccountTeamschduleBatch"));
+            Assert.That(cd.Interfaces.Count, Is.EqualTo(1));
+            Assert.That(cd.Interfaces[0].Namespaces.Any(), Is.False);
+            Assert.That(cd.Interfaces[0].Identifier, Is.EqualTo("Schedulable"));
         }
 
         [Test]
@@ -75,7 +75,7 @@ namespace ApexSharp.ApexParser.Tests.Parser
                 static bool recurring = false;
             }");
 
-            Assert.AreEqual(1, cd.Fields.Count);
+            Assert.That(cd.Fields.Count, Is.EqualTo(1));
         }
 
         [Test]
@@ -87,19 +87,19 @@ namespace ApexSharp.ApexParser.Tests.Parser
                 Public String strVIN { get;set; }
             }");
 
-            Assert.AreEqual(1, cd.Properties.Count);
-            Assert.AreEqual("strVIN", cd.Properties[0].Identifier);
-            Assert.AreEqual("String", cd.Properties[0].Type.Identifier);
+            Assert.That(cd.Properties.Count, Is.EqualTo(1));
+            Assert.That(cd.Properties[0].Identifier, Is.EqualTo("strVIN"));
+            Assert.That(cd.Properties[0].Type.Identifier, Is.EqualTo("String"));
         }
 
         [Test]
         public void PostPaymentResponseExtendsExampleCompanyApi2ResponseObjectsResponseIsParsed()
         {
             var cd = Apex.ClassDeclaration.Parse("global class PostPaymentResponse extends ExampleCompany_API2_ResponseObjects.Response {}");
-            Assert.AreEqual("PostPaymentResponse", cd.Identifier);
-            Assert.AreEqual(1, cd.BaseType.Namespaces.Count);
-            Assert.AreEqual("ExampleCompany_API2_ResponseObjects", cd.BaseType.Namespaces[0]);
-            Assert.AreEqual("Response", cd.BaseType.Identifier);
+            Assert.That(cd.Identifier, Is.EqualTo("PostPaymentResponse"));
+            Assert.That(cd.BaseType.Namespaces.Count, Is.EqualTo(1));
+            Assert.That(cd.BaseType.Namespaces[0], Is.EqualTo("ExampleCompany_API2_ResponseObjects"));
+            Assert.That(cd.BaseType.Identifier, Is.EqualTo("Response"));
         }
 
         [Test]
@@ -115,8 +115,8 @@ namespace ApexSharp.ApexParser.Tests.Parser
                 }
             }");
 
-            Assert.AreEqual(1, cd.Methods.Count);
-            Assert.AreEqual(1, cd.Methods[0].Body.Statements.Count);
+            Assert.That(cd.Methods.Count, Is.EqualTo(1));
+            Assert.That(cd.Methods[0].Body.Statements.Count, Is.EqualTo(1));
         }
 
         [Test]
@@ -130,8 +130,8 @@ namespace ApexSharp.ApexParser.Tests.Parser
                 }
             }");
 
-            Assert.AreEqual(1, cd.Methods.Count);
-            Assert.AreEqual("testMethodForAgreementControllerX", cd.Methods[0].Identifier);
+            Assert.That(cd.Methods.Count, Is.EqualTo(1));
+            Assert.That(cd.Methods[0].Identifier, Is.EqualTo("testMethodForAgreementControllerX"));
         }
 
         [Test]
@@ -144,7 +144,7 @@ namespace ApexSharp.ApexParser.Tests.Parser
                 private integer batchSize = 0;
             }");
 
-            Assert.AreEqual(2, cd.Fields.Count);
+            Assert.That(cd.Fields.Count, Is.EqualTo(2));
         }
 
         [Test]
@@ -158,13 +158,13 @@ namespace ApexSharp.ApexParser.Tests.Parser
                 }
             }");
 
-            Assert.AreEqual("AppShopPublishingQueueDAO", cd.Identifier);
-            Assert.AreEqual(1, cd.Methods.Count);
-            Assert.AreEqual("getRecordsByVersionIdsStatusType", cd.Methods[0].Identifier);
-            Assert.AreEqual(3, cd.Methods[0].Parameters.Count);
-            Assert.AreEqual("mmyvIds", cd.Methods[0].Parameters[0].Identifier);
-            Assert.AreEqual("jobStatus", cd.Methods[0].Parameters[1].Identifier);
-            Assert.AreEqual("jobType", cd.Methods[0].Parameters[2].Identifier);
+            Assert.That(cd.Identifier, Is.EqualTo("AppShopPublishingQueueDAO"));
+            Assert.That(cd.Methods.Count, Is.EqualTo(1));
+            Assert.That(cd.Methods[0].Identifier, Is.EqualTo("getRecordsByVersionIdsStatusType"));
+            Assert.That(cd.Methods[0].Parameters.Count, Is.EqualTo(3));
+            Assert.That(cd.Methods[0].Parameters[0].Identifier, Is.EqualTo("mmyvIds"));
+            Assert.That(cd.Methods[0].Parameters[1].Identifier, Is.EqualTo("jobStatus"));
+            Assert.That(cd.Methods[0].Parameters[2].Identifier, Is.EqualTo("jobType"));
         }
 
         [Test]
@@ -245,7 +245,7 @@ namespace ApexSharp.ApexParser.Tests.Parser
         {
             var str = @"'{ ""SegmentationFault"" : [ { ""key"" : ""Age"", ""value"" : ""25 - 34"" }, { ""key"" : ""Species"", ""value"" : ""Beaver"" } ] }'";
             var result = Apex.StringLiteral.Parse(str);
-            Assert.AreEqual(result, str);
+            Assert.That(result, Is.EqualTo(str));
         }
 
         [Test]
@@ -253,7 +253,7 @@ namespace ApexSharp.ApexParser.Tests.Parser
         {
             var text = "  'ho /* not a comment */' // it's a quote, a comma, and a semicolon; all within an expression";
             var expr = Apex.GenericExpression.End().Parse(text);
-            Assert.AreEqual("'ho /* not a comment */'", expr);
+            Assert.That(expr, Is.EqualTo("'ho /* not a comment */'"));
         }
 
         [Test]
@@ -286,7 +286,7 @@ namespace ApexSharp.ApexParser.Tests.Parser
                 }
             }";
 
-            Assert.DoesNotThrow(() => Apex.ClassDeclaration.Parse(text));
+            Assert.That(() => Apex.ClassDeclaration.Parse(text), Throws.Nothing);
         }
 
         [Test]
@@ -298,7 +298,7 @@ namespace ApexSharp.ApexParser.Tests.Parser
                 private Map<String, Object> availableFields = new Map<String, Object>();
             }";
 
-            Assert.DoesNotThrow(() => Apex.ClassDeclaration.Parse(text));
+            Assert.That(() => Apex.ClassDeclaration.Parse(text), Throws.Nothing);
         }
 
         [Test]
@@ -313,7 +313,7 @@ namespace ApexSharp.ApexParser.Tests.Parser
                 public string commas = 'a,b,c', semicolons = 'c;d;e;'; // comments
             }";
 
-            Assert.DoesNotThrow(() => Apex.ClassDeclaration.Parse(text));
+            Assert.That(() => Apex.ClassDeclaration.Parse(text), Throws.Nothing);
         }
 
         [Test]
@@ -339,19 +339,19 @@ namespace ApexSharp.ApexParser.Tests.Parser
                 }
             }";
 
-            Assert.DoesNotThrow(() => Apex.ClassDeclaration.Parse(text));
+            Assert.That(() => Apex.ClassDeclaration.Parse(text), Throws.Nothing);
         }
 
         [Test]
         public void SystemTodayExpressionIsAllowed()
         {
-            Assert.DoesNotThrow(() => Apex.ClassDeclaration.Parse(@"class Text { DateTime t = System.today(); }"));
+            Assert.That(() => Apex.ClassDeclaration.Parse(@"class Text { DateTime t = System.today(); }"), Throws.Nothing);
         }
 
         [Test]
         public void SetKeywordCanBeUsedAsName()
         {
-            Assert.DoesNotThrow(() => Apex.ClassDeclaration.Parse(@"class Set { }"));
+            Assert.That(() => Apex.ClassDeclaration.Parse(@"class Set { }"), Throws.Nothing);
         }
 
         [Test]
@@ -377,7 +377,7 @@ namespace ApexSharp.ApexParser.Tests.Parser
                 }  */
             }";
 
-            Assert.DoesNotThrow(() => Apex.ClassDeclaration.Parse(text));
+            Assert.That(() => Apex.ClassDeclaration.Parse(text), Throws.Nothing);
         }
 
         [Test]
@@ -397,7 +397,7 @@ namespace ApexSharp.ApexParser.Tests.Parser
                 }
             }";
 
-            Assert.DoesNotThrow(() => Apex.ClassDeclaration.Parse(text));
+            Assert.That(() => Apex.ClassDeclaration.Parse(text), Throws.Nothing);
         }
 
         [Test]
@@ -425,7 +425,7 @@ namespace ApexSharp.ApexParser.Tests.Parser
               }
             }";
 
-            Assert.DoesNotThrow(() => Apex.ClassDeclaration.Parse(text));
+            Assert.That(() => Apex.ClassDeclaration.Parse(text), Throws.Nothing);
         }
 
         [Test]
@@ -450,7 +450,7 @@ namespace ApexSharp.ApexParser.Tests.Parser
                 }
             }";
 
-            Assert.DoesNotThrow(() => Apex.ClassDeclaration.Parse(text));
+            Assert.That(() => Apex.ClassDeclaration.Parse(text), Throws.Nothing);
         }
 
         [Test]
@@ -463,7 +463,7 @@ namespace ApexSharp.ApexParser.Tests.Parser
                 }
             }";
 
-            Assert.DoesNotThrow(() => Apex.ClassDeclaration.Parse(text));
+            Assert.That(() => Apex.ClassDeclaration.Parse(text), Throws.Nothing);
         }
 
         [Test]
@@ -479,7 +479,7 @@ namespace ApexSharp.ApexParser.Tests.Parser
                 }
             }";
 
-            Assert.DoesNotThrow(() => Apex.ClassDeclaration.Parse(text));
+            Assert.That(() => Apex.ClassDeclaration.Parse(text), Throws.Nothing);
         }
 
         [Test]
@@ -494,7 +494,7 @@ namespace ApexSharp.ApexParser.Tests.Parser
              }
             ";
 
-            Assert.DoesNotThrow(() => Apex.ClassDeclaration.Parse(text));
+            Assert.That(() => Apex.ClassDeclaration.Parse(text), Throws.Nothing);
         }
 
         [Test]
@@ -513,7 +513,7 @@ namespace ApexSharp.ApexParser.Tests.Parser
                 }
             }";
 
-            Assert.DoesNotThrow(() => Apex.ClassDeclaration.Parse(text));
+            Assert.That(() => Apex.ClassDeclaration.Parse(text), Throws.Nothing);
         }
 
         [Test]
@@ -536,7 +536,7 @@ namespace ApexSharp.ApexParser.Tests.Parser
                     }
                 }
             }";
-            Assert.DoesNotThrow(() => Apex.ClassDeclaration.Parse(text));
+            Assert.That(() => Apex.ClassDeclaration.Parse(text), Throws.Nothing);
         }
 
         [Test]
@@ -554,7 +554,7 @@ namespace ApexSharp.ApexParser.Tests.Parser
                 }
             }";
 
-            Assert.DoesNotThrow(() => Apex.ClassDeclaration.Parse(text));
+            Assert.That(() => Apex.ClassDeclaration.Parse(text), Throws.Nothing);
         }
 
         [Test]
@@ -572,7 +572,7 @@ namespace ApexSharp.ApexParser.Tests.Parser
                 }
             }";
 
-            Assert.DoesNotThrow(() => Apex.ClassDeclaration.Parse(text));
+            Assert.That(() => Apex.ClassDeclaration.Parse(text), Throws.Nothing);
         }
 
         [Test]
@@ -591,7 +591,7 @@ namespace ApexSharp.ApexParser.Tests.Parser
                 }
             }";
 
-            Assert.DoesNotThrow(() => Apex.ClassDeclaration.Parse(text));
+            Assert.That(() => Apex.ClassDeclaration.Parse(text), Throws.Nothing);
         }
 
         [Test]
@@ -620,7 +620,7 @@ namespace ApexSharp.ApexParser.Tests.Parser
                 }
             }";
 
-            Assert.DoesNotThrow(() => Apex.ClassDeclaration.Parse(text));
+            Assert.That(() => Apex.ClassDeclaration.Parse(text), Throws.Nothing);
         }
 
         [Test]
@@ -635,7 +635,7 @@ namespace ApexSharp.ApexParser.Tests.Parser
                 }
             }";
 
-            Assert.DoesNotThrow(() => Apex.ClassDeclaration.Parse(text));
+            Assert.That(() => Apex.ClassDeclaration.Parse(text), Throws.Nothing);
         }
 
         [Test]
@@ -652,7 +652,7 @@ namespace ApexSharp.ApexParser.Tests.Parser
                 }
             }";
 
-            Assert.DoesNotThrow(() => Apex.ClassDeclaration.Parse(text));
+            Assert.That(() => Apex.ClassDeclaration.Parse(text), Throws.Nothing);
         }
 
         [Test]
@@ -667,11 +667,11 @@ namespace ApexSharp.ApexParser.Tests.Parser
             }";
 
             var cd = Apex.ClassDeclaration.Parse(text);
-            Assert.AreEqual(1, cd.Members.Count);
-            Assert.AreEqual(1, cd.InnerClasses.Count);
+            Assert.That(cd.Members.Count, Is.EqualTo(1));
+            Assert.That(cd.InnerClasses.Count, Is.EqualTo(1));
 
             var inner = cd.Members.OfType<InterfaceDeclarationSyntax>().FirstOrDefault();
-            Assert.NotNull(inner);
+            Assert.That(inner, Is.Not.Null);
         }
 
         [Test]
@@ -690,9 +690,9 @@ namespace ApexSharp.ApexParser.Tests.Parser
             }";
 
             var cd = Apex.ClassDeclaration.Parse(text);
-            Assert.AreEqual(1, cd.Methods.Count);
+            Assert.That(cd.Methods.Count, Is.EqualTo(1));
             var md = cd.Methods[0];
-            Assert.AreEqual(1, md.LeadingComments.Count);
+            Assert.That(md.LeadingComments.Count, Is.EqualTo(1));
         }
 
         [Test]
@@ -711,13 +711,13 @@ namespace ApexSharp.ApexParser.Tests.Parser
             }";
 
             var cd = Apex.ClassDeclaration.Parse(text);
-            Assert.AreEqual(1, cd.InnerClasses.Count);
-            Assert.AreEqual(1, cd.InnerComments.Count);
+            Assert.That(cd.InnerClasses.Count, Is.EqualTo(1));
+            Assert.That(cd.InnerComments.Count, Is.EqualTo(1));
 
             cd = cd.InnerClasses[0];
-            Assert.AreEqual(1, cd.LeadingComments.Count);
-            Assert.AreEqual(1, cd.InnerComments.Count);
-            Assert.AreEqual(1, cd.TrailingComments.Count);
+            Assert.That(cd.LeadingComments.Count, Is.EqualTo(1));
+            Assert.That(cd.InnerComments.Count, Is.EqualTo(1));
+            Assert.That(cd.TrailingComments.Count, Is.EqualTo(1));
         }
 
         [Test]
@@ -747,7 +747,7 @@ namespace ApexSharp.ApexParser.Tests.Parser
             }";
 
             var cd = Apex.ClassDeclaration.Parse(text);
-            Assert.AreEqual("BatchCleanLandingZoneCharts", cd.Identifier);
+            Assert.That(cd.Identifier, Is.EqualTo("BatchCleanLandingZoneCharts"));
         }
 
         [Test]
@@ -760,7 +760,7 @@ namespace ApexSharp.ApexParser.Tests.Parser
                         b = '321';
                 }");
 
-            Assert.AreEqual("Sample", cd.Identifier);
+            Assert.That(cd.Identifier, Is.EqualTo("Sample"));
         }
     }
 }

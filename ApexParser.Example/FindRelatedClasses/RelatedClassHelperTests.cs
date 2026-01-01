@@ -11,16 +11,16 @@ namespace ApexSharpDemo.FindRelatedClasses
         [Test]
         public void InvalidRelatedClasses()
         {
-            Assert.DoesNotThrow(() =>
+            Assert.That(() =>
             {
-                Assert.IsFalse(RelatedClassHelper.IsRelated(null, null));
-                Assert.IsFalse(RelatedClassHelper.IsRelated(null, string.Empty));
-                Assert.IsFalse(RelatedClassHelper.IsRelated(string.Empty, null));
-                Assert.IsFalse(RelatedClassHelper.IsRelated(string.Empty, string.Empty));
-                Assert.IsFalse(RelatedClassHelper.IsRelated(null, "   "));
-                Assert.IsFalse(RelatedClassHelper.IsRelated("   ", null));
-                Assert.IsFalse(RelatedClassHelper.IsRelated("   ", "  "));
-            });
+                Assert.That(RelatedClassHelper.IsRelated(null, null), Is.False);
+                Assert.That(RelatedClassHelper.IsRelated(null, string.Empty), Is.False);
+                Assert.That(RelatedClassHelper.IsRelated(string.Empty, null), Is.False);
+                Assert.That(RelatedClassHelper.IsRelated(string.Empty, string.Empty), Is.False);
+                Assert.That(RelatedClassHelper.IsRelated(null, "   "), Is.False);
+                Assert.That(RelatedClassHelper.IsRelated("   ", null), Is.False);
+                Assert.That(RelatedClassHelper.IsRelated("   ", "  "), Is.False);
+            }, Throws.Nothing);
         }
 
         private string SampleClass { get; } = @"
@@ -42,28 +42,28 @@ namespace ApexSharpDemo.FindRelatedClasses
         public void RelatedClassUseCases()
         {
             // positives
-            Assert.IsTrue(RelatedClassHelper.IsRelated(SampleClass, "GreatUtility")); // variable
-            Assert.IsTrue(RelatedClassHelper.IsRelated(SampleClass, "CoolStuff")); // expression
-            Assert.IsTrue(RelatedClassHelper.IsRelated(SampleClass, "Object")); // variable
-            Assert.IsTrue(RelatedClassHelper.IsRelated(SampleClass, "Something")); // property
-            Assert.IsTrue(RelatedClassHelper.IsRelated(SampleClass, "AwesomeStuff")); // expression
-            Assert.IsTrue(RelatedClassHelper.IsRelated(SampleClass, "ThatsPerfect")); // annotation
-            Assert.IsTrue(RelatedClassHelper.IsRelated(SampleClass, "WhatElse")); // parameter
+            Assert.That(RelatedClassHelper.IsRelated(SampleClass, "GreatUtility"), Is.True); // variable
+            Assert.That(RelatedClassHelper.IsRelated(SampleClass, "CoolStuff"), Is.True); // expression
+            Assert.That(RelatedClassHelper.IsRelated(SampleClass, "Object"), Is.True); // variable
+            Assert.That(RelatedClassHelper.IsRelated(SampleClass, "Something"), Is.True); // property
+            Assert.That(RelatedClassHelper.IsRelated(SampleClass, "AwesomeStuff"), Is.True); // expression
+            Assert.That(RelatedClassHelper.IsRelated(SampleClass, "ThatsPerfect"), Is.True); // annotation
+            Assert.That(RelatedClassHelper.IsRelated(SampleClass, "WhatElse"), Is.True); // parameter
 
             // incomplete matches
-            Assert.IsFalse(RelatedClassHelper.IsRelated(SampleClass, "Great")); // partial name
-            Assert.IsFalse(RelatedClassHelper.IsRelated(SampleClass, "Utility")); // partial name
-            Assert.IsFalse(RelatedClassHelper.IsRelated(SampleClass, "Awesome")); // partial name
-            Assert.IsFalse(RelatedClassHelper.IsRelated(SampleClass, "Perfect")); // partial name
+            Assert.That(RelatedClassHelper.IsRelated(SampleClass, "Great"), Is.False); // partial name
+            Assert.That(RelatedClassHelper.IsRelated(SampleClass, "Utility"), Is.False); // partial name
+            Assert.That(RelatedClassHelper.IsRelated(SampleClass, "Awesome"), Is.False); // partial name
+            Assert.That(RelatedClassHelper.IsRelated(SampleClass, "Perfect"), Is.False); // partial name
 
             // negatives
-            Assert.IsFalse(RelatedClassHelper.IsRelated(SampleClass, "IsTest")); // string constant
-            Assert.IsFalse(RelatedClassHelper.IsRelated(SampleClass, "global")); // keyword
-            Assert.IsFalse(RelatedClassHelper.IsRelated(SampleClass, "Hello")); // string constant
-            Assert.IsFalse(RelatedClassHelper.IsRelated(SampleClass, "BadStuff")); // commented out
-            Assert.IsFalse(RelatedClassHelper.IsRelated(SampleClass, "main")); // method name
-            Assert.IsFalse(RelatedClassHelper.IsRelated(SampleClass, "SomethingGreat")); // itself
-            Assert.IsFalse(RelatedClassHelper.IsRelated(SampleClass, "Else")); // property name
+            Assert.That(RelatedClassHelper.IsRelated(SampleClass, "IsTest"), Is.False); // string constant
+            Assert.That(RelatedClassHelper.IsRelated(SampleClass, "global"), Is.False); // keyword
+            Assert.That(RelatedClassHelper.IsRelated(SampleClass, "Hello"), Is.False); // string constant
+            Assert.That(RelatedClassHelper.IsRelated(SampleClass, "BadStuff"), Is.False); // commented out
+            Assert.That(RelatedClassHelper.IsRelated(SampleClass, "main"), Is.False); // method name
+            Assert.That(RelatedClassHelper.IsRelated(SampleClass, "SomethingGreat"), Is.False); // itself
+            Assert.That(RelatedClassHelper.IsRelated(SampleClass, "Else"), Is.False); // property name
         }
     }
 }

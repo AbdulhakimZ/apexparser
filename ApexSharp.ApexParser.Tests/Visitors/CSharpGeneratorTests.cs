@@ -206,10 +206,10 @@ namespace ApexSharp.ApexParser.Tests.Visitors
         public void ApexTypesGetConvertedToCSharpTypes()
         {
             var apexVoid = new TypeSyntax(ApexKeywords.Void);
-            Assert.AreEqual("void", apexVoid.ToCSharp());
+            Assert.That(apexVoid.ToCSharp(), Is.EqualTo("void"));
 
             var apexContact = new TypeSyntax("MyApp", "Dto", "Contact");
-            Assert.AreEqual("MyApp.Dto.Contact", apexContact.ToCSharp());
+            Assert.That(apexContact.ToCSharp(), Is.EqualTo("MyApp.Dto.Contact"));
 
             var apexList = new TypeSyntax("List")
             {
@@ -219,10 +219,10 @@ namespace ApexSharp.ApexParser.Tests.Visitors
                 }
             };
 
-            Assert.AreEqual("List<Custom.Class>", apexList.ToCSharp());
+            Assert.That(apexList.ToCSharp(), Is.EqualTo("List<Custom.Class>"));
 
             var apexArray = new TypeSyntax("String") { IsArray = true };
-            Assert.AreEqual("string[]", apexArray.ToCSharp());
+            Assert.That(apexArray.ToCSharp(), Is.EqualTo("string[]"));
         }
 
         [Test]
@@ -289,7 +289,7 @@ namespace ApexSharp.ApexParser.Tests.Visitors
         public void UnknownGenericStatementIsEmittedAsIs()
         {
             var st = new StatementSyntax("UnknownGenericStatement()");
-            Assert.AreEqual("UnknownGenericStatement();", st.ToCSharp().Trim());
+            Assert.That(st.ToCSharp().Trim(), Is.EqualTo("UnknownGenericStatement();"));
         }
 
         [Test]
@@ -638,10 +638,10 @@ namespace ApexSharp.ApexParser.Tests.Visitors
         {
             var annotation = new AnnotationSyntax { Identifier = ApexKeywords.IsTest };
             var attribute = CSharpCodeGenerator.ConvertUnitTestAnnotation(annotation, new ClassDeclarationSyntax());
-            Assert.AreEqual("TestFixture", attribute.Identifier);
+            Assert.That(attribute.Identifier, Is.EqualTo("TestFixture"));
 
             attribute = CSharpCodeGenerator.ConvertUnitTestAnnotation(annotation, new MethodDeclarationSyntax());
-            Assert.AreEqual("Test", attribute.Identifier);
+            Assert.That(attribute.Identifier, Is.EqualTo("Test"));
         }
 
         [Test]
@@ -1027,8 +1027,8 @@ namespace ApexSharp.ApexParser.Tests.Visitors
             string Normalize(string id) =>
                 new CSharpCodeGenerator().NormalizeTypeName(id);
 
-            Assert.AreEqual("string", Normalize(ApexKeywords.String));
-            Assert.AreEqual("bool", Normalize(ApexKeywords.Boolean));
+            Assert.That(Normalize(ApexKeywords.String), Is.EqualTo("string"));
+            Assert.That(Normalize(ApexKeywords.Boolean), Is.EqualTo("bool"));
 
             // not anymore: Apex.System.Datetime is used instead of System.DateTime
             //Assert.AreEqual(nameof(DateTime), Normalize(ApexKeywords.Datetime));
@@ -1486,10 +1486,10 @@ namespace ApexSharp.ApexParser.Tests.Visitors
         {
             Func<IEnumerable<string>, string, IEnumerable<string>> loc = CSharpCodeGenerator.LocalizeSObjectNamespace;
 
-            Assert.AreEqual(new string[0], loc(null, null));
-            Assert.AreEqual(new string[0], loc(new string[0], null));
-            Assert.AreEqual(new[] { "Hello" }, loc(new[] { "Hello" }, null));
-            Assert.AreEqual(new[] { "SObjects" }, loc(new[] { "SObjects" }, null));
+            Assert.That(loc(null, null), Is.EqualTo(new string[0]));
+            Assert.That(loc(new string[0], null), Is.EqualTo(new string[0]));
+            Assert.That(loc(new[] { "Hello" }, null), Is.EqualTo(new[] { "Hello" }));
+            Assert.That(loc(new[] { "SObjects" }, null), Is.EqualTo(new[] { "SObjects" }));
         }
 
         [Test]
@@ -1497,11 +1497,11 @@ namespace ApexSharp.ApexParser.Tests.Visitors
         {
             Func<IEnumerable<string>, string, IEnumerable<string>> loc = CSharpCodeGenerator.LocalizeSObjectNamespace;
 
-            Assert.AreEqual(new string[0], loc(null, "Hello"));
-            Assert.AreEqual(new[] { "World" }, loc(new[] { "World" }, "Hello"));
-            Assert.AreEqual(new[] { "Hello.SObjects" }, loc(new[] { "SObjects" }, "Hello"));
-            Assert.AreEqual(new[] { "Something", "Hello.SObjects" }, loc(new[] { "Something", "SObjects" }, "Hello"));
-            Assert.AreEqual(new[] { "Something", "Hello.SObjects" }, loc(new[] { "Something", "SObjects" }, "Hello.There"));
+            Assert.That(loc(null, "Hello"), Is.EqualTo(new string[0]));
+            Assert.That(loc(new[] { "World" }, "Hello"), Is.EqualTo(new[] { "World" }));
+            Assert.That(loc(new[] { "SObjects" }, "Hello"), Is.EqualTo(new[] { "Hello.SObjects" }));
+            Assert.That(loc(new[] { "Something", "SObjects" }, "Hello"), Is.EqualTo(new[] { "Something", "Hello.SObjects" }));
+            Assert.That(loc(new[] { "Something", "SObjects" }, "Hello.There"), Is.EqualTo(new[] { "Something", "Hello.SObjects" }));
         }
 
         [Test]
@@ -1574,25 +1574,25 @@ namespace ApexSharp.ApexParser.Tests.Visitors
             var gen = new CSharpCodeGenerator();
             var cls = new ClassDeclarationSyntax { Identifier = "MyEx" };
             var all = gen.GetExceptionConstructors(cls);
-            Assert.AreEqual(4, all.Count());
+            Assert.That(all.Count(), Is.EqualTo(4));
 
             var missing = gen.GetMissingConstructors(null, all);
-            Assert.AreEqual(4, missing.Count());
+            Assert.That(missing.Count(), Is.EqualTo(4));
 
             missing = gen.GetMissingConstructors(null, null);
-            Assert.AreEqual(0, missing.Count());
+            Assert.That(missing.Count(), Is.EqualTo(0));
 
             missing = gen.GetMissingConstructors(Enumerable.Empty<ConstructorDeclarationSyntax>(), all);
-            Assert.AreEqual(4, missing.Count());
+            Assert.That(missing.Count(), Is.EqualTo(4));
 
             missing = gen.GetMissingConstructors(all, all);
-            Assert.AreEqual(0, missing.Count());
+            Assert.That(missing.Count(), Is.EqualTo(0));
 
             missing = gen.GetMissingConstructors(all.Skip(1), all);
-            Assert.AreEqual(1, missing.Count());
+            Assert.That(missing.Count(), Is.EqualTo(1));
 
             missing = gen.GetMissingConstructors(all.Skip(2).Take(1), all);
-            Assert.AreEqual(3, missing.Count());
+            Assert.That(missing.Count(), Is.EqualTo(3));
         }
 
         [Test]
@@ -1703,7 +1703,7 @@ namespace ApexSharp.ApexParser.Tests.Visitors
             ".Replace("`", "\""));
 
             var csharp = apex.ToCSharp();
-            Assert.NotNull(csharp);
+            Assert.That(csharp, Is.Not.Null);
         }
     }
 }

@@ -114,24 +114,24 @@ namespace ApexSharp.ApexParser.Tests.Toolbox
         {
             // multiple results
             List<Customer> list = Soql.Query<Customer>("select * from Customer where email = :email and name = :name and age > :age", "jay@jayonsoftware.com", "jay", 20);
-            Assert.NotNull(list);
-            Assert.AreEqual(3, list.Count);
+            Assert.That(list, Is.Not.Null);
+            Assert.That(list.Count, Is.EqualTo(3));
 
             // single result
             Customer customer = Soql.Query<Customer>("select * from Customer where email = :email and name = :name and age > :age", "jay@jayonsoftware.com", "jay", 20);
-            Assert.NotNull(customer);
-            Assert.AreEqual("Jay", customer.Name);
-            Assert.AreEqual("jay@jayonsoftware.com", customer.Email);
+            Assert.That(customer, Is.Not.Null);
+            Assert.That(customer.Name, Is.EqualTo("Jay"));
+            Assert.That(customer.Email, Is.EqualTo("jay@jayonsoftware.com"));
 
             // query text
             string query = Soql.Query<Customer>("select * from Customer where email = :email and name = :name and age > :age", "jay@jayonsoftware.com", "jay", 20);
-            Assert.NotNull(query);
-            Assert.AreEqual("select * from Customer where email = :email and name = :name and age > :age", query);
+            Assert.That(query, Is.Not.Null);
+            Assert.That(query, Is.EqualTo("select * from Customer where email = :email and name = :name and age > :age"));
 
             // Database.getQueryLocator(query)
             var result = Database.GetQueryLocator(Soql.Query<Customer>("select * from Customer where email = :email and name = :name and age > :age", "jay@jayonsoftware.com", "jay", 20));
-            Assert.NotNull(result);
-            Assert.AreEqual("select * from Customer where email = :email and name = :name and age > :age", result);
+            Assert.That(result, Is.Not.Null);
+            Assert.That(result, Is.EqualTo("select * from Customer where email = :email and name = :name and age > :age"));
         }
     }
 }

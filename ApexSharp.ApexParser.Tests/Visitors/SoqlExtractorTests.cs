@@ -16,7 +16,7 @@ namespace ApexSharp.ApexParser.Tests.Visitors
         public void SoqlExtractorExtractsAllSoqlDemo2Queries()
         {
             var queries = SoqlExtractor.ExtractAllQueries(SoqlDemo2);
-            Assert.AreEqual(23, queries.Length);
+            Assert.That(queries.Length, Is.EqualTo(23));
         }
     }
 }

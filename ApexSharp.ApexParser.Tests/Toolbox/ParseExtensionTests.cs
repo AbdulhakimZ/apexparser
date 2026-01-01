@@ -28,8 +28,8 @@ namespace ApexSharp.ApexParser.Tests.Toolbox
             {
                 // check that the error message contains the complete invalid code line
                 var exc = ex as ParseExceptionCustom;
-                Assert.NotNull(exc);
-                Assert.True(exc.Apexcode.Contains(errorLine));
+                Assert.That(exc, Is.Not.Null);
+                Assert.That(exc.Apexcode.Contains(errorLine), Is.True);
             }
         }
 
@@ -41,7 +41,7 @@ namespace ApexSharp.ApexParser.Tests.Toolbox
         public void ForStaticParserTokenNullModifierWorksLikeOrdinaryToken()
         {
             var result = Identifier1.Parse("    \t hello123   \t\r\n  ");
-            Assert.AreEqual("hello123", result);
+            Assert.That(result, Is.EqualTo("hello123"));
         }
 
         public IComment CommentParser { get; } = new CommentParser();
@@ -55,17 +55,17 @@ namespace ApexSharp.ApexParser.Tests.Toolbox
         {
             // whitespace only
             var result = Identifier2.Parse("    \t hello123   \t\r\n  ");
-            Assert.AreEqual("hello123", result);
+            Assert.That(result, Is.EqualTo("hello123"));
 
             // trailing comments
             result = Identifier2.End().Parse("    \t hello123   // what's that? ");
-            Assert.AreEqual("hello123", result);
+            Assert.That(result, Is.EqualTo("hello123"));
 
             // leading and trailing comments
             result = Identifier2.Parse(@" // leading comments!
             helloWorld
             // trailing comments! ");
-            Assert.AreEqual("helloWorld", result);
+            Assert.That(result, Is.EqualTo("helloWorld"));
 
             // multiple leading and trailing comments
             result = Identifier2.Parse(@" // leading comments!
@@ -77,7 +77,7 @@ namespace ApexSharp.ApexParser.Tests.Toolbox
 
             // trailing comments!
             /* --==-- */");
-            Assert.AreEqual("test321", result);
+            Assert.That(result, Is.EqualTo("test321"));
         }
 
         private Parser<BreakStatementSyntax> BreakStatement1 =>
@@ -90,21 +90,21 @@ namespace ApexSharp.ApexParser.Tests.Toolbox
         {
             // whitespace only
             var @break = BreakStatement1.Parse("    \t break;   \t\r\n  ");
-            Assert.AreEqual(0, @break.LeadingComments.Count);
-            Assert.AreEqual(0, @break.TrailingComments.Count);
+            Assert.That(@break.LeadingComments.Count, Is.EqualTo(0));
+            Assert.That(@break.TrailingComments.Count, Is.EqualTo(0));
 
             // leading comments
             @break = BreakStatement1.Parse(@"
             // this is a break statement
             break;");
-            Assert.AreEqual(0, @break.LeadingComments.Count);
-            Assert.AreEqual(0, @break.TrailingComments.Count);
+            Assert.That(@break.LeadingComments.Count, Is.EqualTo(0));
+            Assert.That(@break.TrailingComments.Count, Is.EqualTo(0));
 
             // trailing comments
             @break = BreakStatement1.Parse(@"
             break /* a comment before the semicolon */; // this is ignored");
-            Assert.AreEqual(0, @break.LeadingComments.Count);
-            Assert.AreEqual(0, @break.TrailingComments.Count);
+            Assert.That(@break.LeadingComments.Count, Is.EqualTo(0));
+            Assert.That(@break.TrailingComments.Count, Is.EqualTo(0));
         }
 
         private Parser<BreakStatementSyntax> BreakStatement2 =>
@@ -121,8 +121,8 @@ namespace ApexSharp.ApexParser.Tests.Toolbox
         {
             // whitespace only
             var @break = BreakStatement2.Parse("    \t break;   \t\r\n  ");
-            Assert.AreEqual(0, @break.LeadingComments.Count);
-            Assert.AreEqual(0, @break.TrailingComments.Count);
+            Assert.That(@break.LeadingComments.Count, Is.EqualTo(0));
+            Assert.That(@break.TrailingComments.Count, Is.EqualTo(0));
 
             // leading comments
             @break = BreakStatement2.Parse(@"
@@ -130,27 +130,27 @@ namespace ApexSharp.ApexParser.Tests.Toolbox
             // this is a break statement
             break;
             ");
-            Assert.AreEqual(1, @break.LeadingComments.Count);
-            Assert.AreEqual("this is a break statement", @break.LeadingComments[0].Trim());
-            Assert.AreEqual(0, @break.TrailingComments.Count);
+            Assert.That(@break.LeadingComments.Count, Is.EqualTo(1));
+            Assert.That(@break.LeadingComments[0].Trim(), Is.EqualTo("this is a break statement"));
+            Assert.That(@break.TrailingComments.Count, Is.EqualTo(0));
 
             // trailing comments
             @break = BreakStatement2.Parse(@"
             break /* this is ignored */; // a comment after the semicolon");
-            Assert.AreEqual(0, @break.LeadingComments.Count);
-            Assert.AreEqual(1, @break.TrailingComments.Count);
-            Assert.AreEqual("a comment after the semicolon", @break.TrailingComments[0].Trim());
+            Assert.That(@break.LeadingComments.Count, Is.EqualTo(0));
+            Assert.That(@break.TrailingComments.Count, Is.EqualTo(1));
+            Assert.That(@break.TrailingComments[0].Trim(), Is.EqualTo("a comment after the semicolon"));
 
             // both leading trailing comments
             @break = BreakStatement2.Parse(@"
             // leading1
             /* leading2 */
             break /* this is ignored */; // a comment after the semicolon");
-            Assert.AreEqual(2, @break.LeadingComments.Count);
-            Assert.AreEqual("leading1", @break.LeadingComments[0].Trim());
-            Assert.AreEqual("leading2", @break.LeadingComments[1].Trim());
-            Assert.AreEqual(1, @break.TrailingComments.Count);
-            Assert.AreEqual("a comment after the semicolon", @break.TrailingComments[0].Trim());
+            Assert.That(@break.LeadingComments.Count, Is.EqualTo(2));
+            Assert.That(@break.LeadingComments[0].Trim(), Is.EqualTo("leading1"));
+            Assert.That(@break.LeadingComments[1].Trim(), Is.EqualTo("leading2"));
+            Assert.That(@break.TrailingComments.Count, Is.EqualTo(1));
+            Assert.That(@break.TrailingComments[0].Trim(), Is.EqualTo("a comment after the semicolon"));
         }
 
         private Parser<ITextSpan<string>> IdentifierSpan =>
@@ -161,24 +161,24 @@ namespace ApexSharp.ApexParser.Tests.Toolbox
         public void SourceSpanOfIdentifierReturnsProperValues()
         {
             var id = IdentifierSpan.Parse("  HelloThere  ");
-            Assert.AreEqual(1, id.Start.Line);
-            Assert.AreEqual(3, id.Start.Column);
-            Assert.AreEqual(2, id.Start.Pos);
-            Assert.AreEqual(1, id.End.Line);
-            Assert.AreEqual(13, id.End.Column);
-            Assert.AreEqual(12, id.End.Pos);
-            Assert.AreEqual(10, id.Length);
-            Assert.AreEqual("HelloThere", id.Value);
+            Assert.That(id.Start.Line, Is.EqualTo(1));
+            Assert.That(id.Start.Column, Is.EqualTo(3));
+            Assert.That(id.Start.Pos, Is.EqualTo(2));
+            Assert.That(id.End.Line, Is.EqualTo(1));
+            Assert.That(id.End.Column, Is.EqualTo(13));
+            Assert.That(id.End.Pos, Is.EqualTo(12));
+            Assert.That(id.Length, Is.EqualTo(10));
+            Assert.That(id.Value, Is.EqualTo("HelloThere"));
 
             id = IdentifierSpan.Parse(@" // comment
             /* another comment */
             MyIdentifier // test");
-            Assert.AreEqual(3, id.Start.Line);
-            Assert.AreEqual(13, id.Start.Column);
-            Assert.AreEqual(3, id.End.Line);
-            Assert.AreEqual(25, id.End.Column);
-            Assert.AreEqual(12, id.Length);
-            Assert.AreEqual("MyIdentifier", id.Value);
+            Assert.That(id.Start.Line, Is.EqualTo(3));
+            Assert.That(id.Start.Column, Is.EqualTo(13));
+            Assert.That(id.End.Line, Is.EqualTo(3));
+            Assert.That(id.End.Column, Is.EqualTo(25));
+            Assert.That(id.Length, Is.EqualTo(12));
+            Assert.That(id.Value, Is.EqualTo("MyIdentifier"));
         }
 
         private Parser<string> PreviewParserDemo =>
@@ -190,7 +190,7 @@ namespace ApexSharp.ApexParser.Tests.Toolbox
         public void PreviewVersionOfAParserDoesntConsumeAnyInput()
         {
             var testMethod = PreviewParserDemo.Parse("   testMethod  ");
-            Assert.AreEqual("testMethod", testMethod);
+            Assert.That(testMethod, Is.EqualTo("testMethod"));
         }
 
         private Parser<ICommented<string>> Identifier4 =>
@@ -202,28 +202,28 @@ namespace ApexSharp.ApexParser.Tests.Toolbox
         {
             // whitespace only
             var result = Identifier4.Parse("    \t hello123   \t\r\n  ");
-            Assert.AreEqual("hello123", result.Value);
-            Assert.False(result.LeadingComments.Any());
-            Assert.False(result.TrailingComments.Any());
+            Assert.That(result.Value, Is.EqualTo("hello123"));
+            Assert.That(result.LeadingComments.Any(), Is.False);
+            Assert.That(result.TrailingComments.Any(), Is.False);
 
             // trailing comments
             result = Identifier4.End().Parse("    \t hello123   // what's that? ");
-            Assert.AreEqual("hello123", result.Value);
-            Assert.False(result.LeadingComments.Any());
-            Assert.True(result.TrailingComments.Any());
-            Assert.AreEqual("what's that?", result.TrailingComments.First().Trim());
+            Assert.That(result.Value, Is.EqualTo("hello123"));
+            Assert.That(result.LeadingComments.Any(), Is.False);
+            Assert.That(result.TrailingComments.Any(), Is.True);
+            Assert.That(result.TrailingComments.First().Trim(), Is.EqualTo("what's that?"));
 
             // leading and trailing comments
             result = Identifier4.Parse(@" // leading comments!
             /* more leading comments! */
             helloWorld // trailing comments!
             // more trailing comments! (that don't belong to the parsed value)");
-            Assert.AreEqual("helloWorld", result.Value);
-            Assert.AreEqual(2, result.LeadingComments.Count());
-            Assert.AreEqual("leading comments!", result.LeadingComments.First().Trim());
-            Assert.AreEqual("more leading comments!", result.LeadingComments.Last().Trim());
-            Assert.AreEqual(1, result.TrailingComments.Count());
-            Assert.AreEqual("trailing comments!", result.TrailingComments.First().Trim());
+            Assert.That(result.Value, Is.EqualTo("helloWorld"));
+            Assert.That(result.LeadingComments.Count(), Is.EqualTo(2));
+            Assert.That(result.LeadingComments.First().Trim(), Is.EqualTo("leading comments!"));
+            Assert.That(result.LeadingComments.Last().Trim(), Is.EqualTo("more leading comments!"));
+            Assert.That(result.TrailingComments.Count(), Is.EqualTo(1));
+            Assert.That(result.TrailingComments.First().Trim(), Is.EqualTo("trailing comments!"));
 
             // multiple leading and trailing comments
             result = Identifier4.Parse(@" // leading comments!
@@ -235,12 +235,12 @@ namespace ApexSharp.ApexParser.Tests.Toolbox
 
             // trailing comments!
             /* --==-- */");
-            Assert.AreEqual("test321", result.Value);
-            Assert.AreEqual(2, result.LeadingComments.Count());
-            Assert.AreEqual("leading comments!", result.LeadingComments.First().Trim());
-            Assert.True(result.LeadingComments.Last().Trim().StartsWith("multiline leading comments"));
-            Assert.True(result.LeadingComments.Last().Trim().EndsWith("this is the second line"));
-            Assert.False(result.TrailingComments.Any());
+            Assert.That(result.Value, Is.EqualTo("test321"));
+            Assert.That(result.LeadingComments.Count(), Is.EqualTo(2));
+            Assert.That(result.LeadingComments.First().Trim(), Is.EqualTo("leading comments!"));
+            Assert.That(result.LeadingComments.Last().Trim().StartsWith("multiline leading comments"), Is.True);
+            Assert.That(result.LeadingComments.Last().Trim().EndsWith("this is the second line"), Is.True);
+            Assert.That(result.TrailingComments.Any(), Is.False);
         }
 
         [Test]
@@ -250,30 +250,30 @@ namespace ApexSharp.ApexParser.Tests.Toolbox
             var result = Identifier4.Parse("    \t hello123   /* one */ /* two */ /* " + @"
                 three */ // this is not a trailing comment
                 // neither this");
-            Assert.AreEqual("hello123", result.Value);
-            Assert.False(result.LeadingComments.Any());
-            Assert.True(result.TrailingComments.Any());
+            Assert.That(result.Value, Is.EqualTo("hello123"));
+            Assert.That(result.LeadingComments.Any(), Is.False);
+            Assert.That(result.TrailingComments.Any(), Is.True);
 
             var trailing = result.TrailingComments.ToArray();
-            Assert.AreEqual(3, trailing.Length);
-            Assert.AreEqual("one", trailing[0].Trim());
-            Assert.AreEqual("two", trailing[1].Trim());
-            Assert.AreEqual("three", trailing[2].Trim());
+            Assert.That(trailing.Length, Is.EqualTo(3));
+            Assert.That(trailing[0].Trim(), Is.EqualTo("one"));
+            Assert.That(trailing[1].Trim(), Is.EqualTo("two"));
+            Assert.That(trailing[2].Trim(), Is.EqualTo("three"));
 
             // leading and trailing comments
             result = Identifier4.Parse(@" // leading comments!
             /* more leading comments! */
             helloWorld /* one*/ // two!
             // more trailing comments! (that don't belong to the parsed value)");
-            Assert.AreEqual("helloWorld", result.Value);
-            Assert.AreEqual(2, result.LeadingComments.Count());
-            Assert.AreEqual("leading comments!", result.LeadingComments.First().Trim());
-            Assert.AreEqual("more leading comments!", result.LeadingComments.Last().Trim());
+            Assert.That(result.Value, Is.EqualTo("helloWorld"));
+            Assert.That(result.LeadingComments.Count(), Is.EqualTo(2));
+            Assert.That(result.LeadingComments.First().Trim(), Is.EqualTo("leading comments!"));
+            Assert.That(result.LeadingComments.Last().Trim(), Is.EqualTo("more leading comments!"));
 
             trailing = result.TrailingComments.ToArray();
-            Assert.AreEqual(2, trailing.Length);
-            Assert.AreEqual("one", trailing[0].Trim());
-            Assert.AreEqual("two!", trailing[1].Trim());
+            Assert.That(trailing.Length, Is.EqualTo(2));
+            Assert.That(trailing[0].Trim(), Is.EqualTo("one"));
+            Assert.That(trailing[1].Trim(), Is.EqualTo("two!"));
         }
 
         private Parser<string> OptionalTestParser =>
@@ -292,21 +292,21 @@ namespace ApexSharp.ApexParser.Tests.Toolbox
         public void XOptionalParserFailsIfSomeInputIsConsumed()
         {
             var result = OptionalTestParser.Parse("testmethod");
-            Assert.AreEqual("testmethod", result);
+            Assert.That(result, Is.EqualTo("testmethod"));
 
             XOptionalTestParser.Parse("testmethod");
-            Assert.AreEqual("testmethod", result);
+            Assert.That(result, Is.EqualTo("testmethod"));
 
             result = OptionalTestParser.Parse("method");
-            Assert.AreEqual("method", result);
+            Assert.That(result, Is.EqualTo("method"));
 
             result = XOptionalTestParser.Parse("method");
-            Assert.AreEqual("method", result);
+            Assert.That(result, Is.EqualTo("method"));
 
             result = OptionalTestParser.Parse("tmethod");
-            Assert.AreEqual("tmethod", result);
+            Assert.That(result, Is.EqualTo("tmethod"));
 
-            Assert.Throws<ParseException>(() => XOptionalTestParser.Parse("tmethod"));
+            Assert.That(() => XOptionalTestParser.Parse("tmethod"), Throws.TypeOf<ParseException>());
         }
 
         private Parser<string> DummyNewExpressionTestParser(bool failByDefault) =>
@@ -324,15 +324,15 @@ namespace ApexSharp.ApexParser.Tests.Toolbox
         public void PrevCharParserTests()
         {
             var result = DummyNewExpressionTestParserWithLeadingChar.Parse(".new Ex");
-            Assert.AreEqual("new Ex", result);
+            Assert.That(result, Is.EqualTo("new Ex"));
 
             result = DummyNewExpressionTestParserWithLeadingChar.Parse("?new    Ex    ");
-            Assert.AreEqual("new Ex", result);
+            Assert.That(result, Is.EqualTo("new Ex"));
 
-            Assert.Throws<ParseException>(() => DummyNewExpressionTestParserWithLeadingChar.Parse("xnew Ex"));
-            Assert.Throws<ParseException>(() => DummyNewExpressionTestParserWithLeadingChar.Parse("1new Ex"));
-            Assert.Throws<ParseException>(() => DummyNewExpressionTestParser(true).Parse("new Ex"));
-            Assert.DoesNotThrow(() => DummyNewExpressionTestParser(false).Parse("new Ex"));
+            Assert.That(() => DummyNewExpressionTestParserWithLeadingChar.Parse("xnew Ex"), Throws.TypeOf<ParseException>());
+            Assert.That(() => DummyNewExpressionTestParserWithLeadingChar.Parse("1new Ex"), Throws.TypeOf<ParseException>());
+            Assert.That(() => DummyNewExpressionTestParser(true).Parse("new Ex"), Throws.TypeOf<ParseException>());
+            Assert.That(() => DummyNewExpressionTestParser(false).Parse("new Ex"), Throws.Nothing);
         }
     }
 }
