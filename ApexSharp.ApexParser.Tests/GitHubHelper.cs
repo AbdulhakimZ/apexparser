@@ -21,24 +21,29 @@ namespace ApexSharp.ApexParser.Tests
         {
             Dictionary<string, string> codeFromGit = new Dictionary<string, string>();
 
-            var client = new RestClient("https://api.github.com/");
-            var request = new RestRequest(gitResource, Method.GET);
-            var response = client.Execute<List<GitHubFile>>(request);
+            var options = new RestClientOptions("https://api.github.com/");
+            var client = new RestClient(options);
+            var request = new RestRequest(gitResource, Method.Get);
+            var response = client.ExecuteAsync<List<GitHubFile>>(request).GetAwaiter().GetResult();
 
             if (response.StatusCode != System.Net.HttpStatusCode.OK)
             {
                 Assert.Warn($"Cannot download the code from url: {gitResource}. Error code: {response.StatusCode}");
+                return codeFromGit;
             }
 
-            List<GitHubFile> newFilteredList = response.Data.Where(x => x?.Name?.EndsWith(extension) ?? false).ToList();
+            List<GitHubFile> newFilteredList = response.Data?.Where(x => x?.Name?.EndsWith(extension) ?? false).ToList() ?? new List<GitHubFile>();
 
             foreach (var gitHubFile in newFilteredList)
             {
-                client = new RestClient(gitHubFile.download_url);
-                request = new RestRequest(Method.GET);
-                var code = client.Execute(request).Content;
+                var fileRequest = new RestRequest(gitHubFile.download_url, Method.Get);
+                var fileResponse = client.ExecuteAsync(fileRequest).GetAwaiter().GetResult();
 
-                codeFromGit.Add(gitHubFile.download_url, code);
+
+                if (fileResponse.IsSuccessful)
+                {
+                    codeFromGit.Add(gitHubFile.download_url, fileResponse.Content);
+                }
             }
 
             return codeFromGit;
