@@ -11,7 +11,7 @@
     <PackageTags>Apex, Parser, Roslyn</PackageTags>
     <RepositoryUrl>https://github.com/ApexSharp/ApexParser</RepositoryUrl>
     <PackageTags>Apex, Parser, Roslyn</PackageTags>
-    <TargetFrameworks>net5.0</TargetFrameworks>
+    <TargetFrameworks>net10.0</TargetFrameworks>
   </PropertyGroup>
 
   <PropertyGroup>
@@ -33,10 +33,10 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="16.0.1" />
-    <PackageReference Include="NUnit" Version="3.11.0" />
-    <PackageReference Include="NUnit3TestAdapter" Version="3.13.0" />
-    <PackageReference Include="RestSharp" Version="106.6.9" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.0.1" />
+    <PackageReference Include="NUnit" Version="4.4.0" />
+    <PackageReference Include="NUnit3TestAdapter" Version="6.0.1" />
+    <PackageReference Include="RestSharp" Version="113.0.0" />
   </ItemGroup>
 
   <ItemGroup>
